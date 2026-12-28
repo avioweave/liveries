@@ -1,0 +1,17 @@
+[
+  {
+    "id": "B1",
+    "name": "Fleet: Classic and Original collections for five aircraft types",
+    "added": "2026-12-28",
+    "source": "AvioWeave-Fleet.zip from Lewis Moten (format version 2; 90 designs, 21 surface pictures each; sha256 dc17db8b16d1dae22da699e799ba1bda2a2ece52b03b5b59281aacbdef3c6c77)",
+    "supersedes": "AvioWeave-Liveries.zip (format version 1: the same 90 IDs, airplane only)",
+    "provenance": "Generated with ChatGPT by Lewis Moten. He asked for an unknown aircraft shape painted in base, primary and accent colors with room for the aircraft's identity, then had the paint adapted to rectangular surfaces and extended to helicopter, paraglider, balloon and blimp. Classic (C01-C45) follows the red and blue classic sheets and uses the original vector motifs. Original (O01-O45) follows the original collection, including its own nine classic designs; its motifs were redrawn from illustrated designs and can differ in detail. sourceName and sourceFile keep the original names. Every design ships in the key colors (red primary, blue accent, white base) plus a colorful palette per aircraft type."
+  },
+  {
+    "id": "TOOLS",
+    "name": "Tools: test patterns",
+    "added": "2026-12-28",
+    "source": "Drawn for this repository by scripts/make-figures.mjs",
+    "provenance": "UV check pattern drawn for this repository (MIT). Arrows and edge labels in the three key colors so you can confirm a model's UV layout."
+  }
+]

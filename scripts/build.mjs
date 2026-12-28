@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+// npm run build: make the publishable site in dist/ (git-ignored). This is what GitHub Pages and the demo serve.
+//
+//   dist/index.html, dist/demo/, dist/src/        the paint factory gallery and the library modules
+//   dist/catalog.json                             every design; file paths are relative to this file
+//   dist/liveries/<folder>/livery.json, *.svg     copied from liveries/
+//   dist/liveries/<folder>/<asset>.png            default palette (the key colors), sRGB
+//   dist/liveries/<folder>/<asset>-colorful.png   the colorful palette, sRGB (only with --colorful, see below)
+//   dist/liveries/<folder>/<asset>-mask.png       the mask (R = primary, G = accent, B = base), linear data
+//   dist/liveries/<folder>/canopy-strip*.png      paraglider canopy over underside, 2048 x 1280
+//   dist/liveries/<folder>/thumbs/<type>.webp     a small picture per aircraft type for pickers (256 px)
+//   dist/templates/                               blank drawing templates
+//
+//   npm run build                  everything (PNGs that are already up to date are kept)
+//   npm run build -- C01 O37       only these designs (the catalog still lists all)
+//   npm run build -- --force       redraw every PNG
+//   npm run build -- --colorful    also draw the colorful-palette PNGs. Off by default: they would add about a third
+//                                  to the site, and the mask plus the palette's three colors already make them, so
+//                                  the published catalog leaves the `colorful` file names out.
+import fs from 'node:fs'
+import path from 'node:path'
+import { parseArgs } from 'node:util'
+import sharp from 'sharp'
+import { LIVERIES, REPO, designFolders, readJson, writeCatalog, catalogText } from './lib/catalog-file.mjs'
+import { renderSvg, encodePng, stackRows, eachLimited } from './lib/raster.mjs'
+import { maskSvg, recolorSvg } from '../src/svg.js'
+import { ASSETS, AIRCRAFT_TYPES, CANOPY_STRIP } from '../src/types.js'
+import { THUMBNAILS, THUMB_SIZE } from './lib/thumbnails.mjs'
+
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { force: { type: 'boolean' }, out: { type: 'string' }, colorful: { type: 'boolean' } } })
+const OUT = path.resolve(values.out ?? path.join(REPO, 'dist'))
+const wanted = new Set(positionals.map(id => id.toUpperCase()))
+const started = Date.now()
+const COLORFUL = Boolean(values.colorful)
+const stats = { pngs: 0, pngBytes: 0, thumbs: 0, thumbBytes: 0, skipped: 0 }
+
+function copyTree (from, to, filter = () => true) {
+  fs.mkdirSync(to, { recursive: true })
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    const a = path.join(from, entry.name)
+    const b = path.join(to, entry.name)
+    if (!filter(entry.name)) continue
+    if (entry.isDirectory()) copyTree(a, b, filter)
+    else fs.copyFileSync(a, b)
+  }
+}
+
+const isFresh = (target, sources) => !values.force && fs.existsSync(target) &&
+  sources.every(source => fs.statSync(source).mtimeMs <= fs.statSync(target).mtimeMs)
+
+async function buildDesign (folder) {
+  const src = path.join(LIVERIES, folder)
+  const dest = path.join(OUT, 'liveries', folder)
+  fs.mkdirSync(path.join(dest, 'thumbs'), { recursive: true })
+  const record = readJson(path.join(src, 'livery.json'))
+  fs.copyFileSync(path.join(src, 'livery.json'), path.join(dest, 'livery.json'))
+  const defaults = {}
+  const sourcesOf = asset => [path.join(src, asset.vector), path.join(src, 'livery.json')]
+  for (const [name, asset] of Object.entries(record.assets)) {
+    if (!ASSETS[name]) continue
+    fs.copyFileSync(path.join(src, asset.vector), path.join(dest, asset.vector))
+    const svg = fs.readFileSync(path.join(src, asset.vector), 'utf8')
+    const palettes = record.aircraftPalettes[asset.paletteSource]
+    const { width, height } = ASSETS[name]
+    const jobs = [[asset.mask, maskSvg(svg)], [asset.texture, recolorSvg(svg, palettes.default)]]
+    if (COLORFUL) jobs.push([asset.colorful, recolorSvg(svg, palettes.colorful)])
+    else fs.rmSync(path.join(dest, asset.colorful), { force: true })
+    for (const [file, text] of jobs) {
+      const target = path.join(dest, file)
+      if (isFresh(target, sourcesOf(asset))) { stats.skipped++; continue }
+      const rgb = await renderSvg(text, width, height)
+      if (file === asset.texture) defaults[name] = rgb // reused by the canopy strip and the thumbnails
+      const png = await encodePng(rgb, width, height)
+      fs.writeFileSync(target, png)
+      stats.pngs++
+      stats.pngBytes += png.length
+    }
+  }
+  // Paraglider canopy strip: canopy over underside, as stored (default, colorful, mask).
+  if (record.assets.canopy && record.assets.underside) {
+    const svgs = ['canopy', 'underside'].map(n => fs.readFileSync(path.join(src, record.assets[n].vector), 'utf8'))
+    const pal = record.aircraftPalettes.paraglider
+    if (!COLORFUL) fs.rmSync(path.join(dest, CANOPY_STRIP.files.colorful), { force: true })
+    for (const [kind, recolor] of [['texture', s => recolorSvg(s, pal.default)], ['colorful', s => recolorSvg(s, pal.colorful)], ['mask', maskSvg]]) {
+      if (kind === 'colorful' && !COLORFUL) continue
+      const target = path.join(dest, CANOPY_STRIP.files[kind])
+      if (isFresh(target, [...['canopy', 'underside'].flatMap(n => sourcesOf(record.assets[n]))])) { stats.skipped++; continue }
+      const parts = kind === 'texture' && defaults.canopy && defaults.underside
+        ? [defaults.canopy, defaults.underside]
+        : await Promise.all(svgs.map(s => renderSvg(recolor(s), 2048, 640)))
+      const { rgb, width, height } = stackRows(parts, 2048)
+      const png = await encodePng(rgb, width, height)
+      fs.writeFileSync(target, png)
+      stats.pngs++
+      stats.pngBytes += png.length
+    }
+  }
+  // Thumbnails: one per aircraft type, in the key colors.
+  const thumbs = {}
+  for (const [type, layout] of Object.entries(THUMBNAILS)) {
+    if (!record.types?.[type]) continue
+    const file = `thumbs/${type}.webp`
+    thumbs[type] = file
+    const target = path.join(dest, file)
+    const parts = layout.parts.filter(p => record.assets[p.asset])
+    if (isFresh(target, parts.flatMap(p => sourcesOf(record.assets[p.asset])))) { stats.skipped++; continue }
+    const composites = []
+    for (const part of parts) {
+      const spec = ASSETS[part.asset]
+      let rgb = defaults[part.asset]
+      if (!rgb) {
+        const svg = fs.readFileSync(path.join(src, record.assets[part.asset].vector), 'utf8')
+        rgb = await renderSvg(recolorSvg(svg, record.aircraftPalettes[spec.paletteSource].default), spec.width, spec.height)
+        defaults[part.asset] = rgb
+      }
+      const input = await sharp(Buffer.from(rgb.buffer, rgb.byteOffset, rgb.byteLength), { raw: { width: spec.width, height: spec.height, channels: 3 } }).png({ compressionLevel: 1 }).toBuffer()
+      for (const left of part.repeat ? Array.from({ length: part.repeat }, (_, i) => part.left + i * spec.width) : [part.left]) composites.push({ input, left, top: part.top })
+    }
+    const webp = await sharp({ create: { width: layout.width, height: layout.height, channels: 3, background: layout.background } })
+      .composite(composites).png().toBuffer()
+      .then(png => sharp(png).resize({ width: THUMB_SIZE, height: THUMB_SIZE, fit: 'inside' }).webp({ quality: 82 }).toBuffer())
+    fs.writeFileSync(target, webp)
+    stats.thumbs++
+    stats.thumbBytes += webp.length
+  }
+  return { id: record.id, folder, thumbs }
+}
+
+// 1. The catalog in the repository (folder paths relative to liveries/catalog.json).
+writeCatalog()
+// 2. The site files.
+fs.mkdirSync(OUT, { recursive: true })
+fs.copyFileSync(path.join(REPO, 'index.html'), path.join(OUT, 'index.html'))
+for (const dir of ['demo', 'src', 'templates']) copyTree(path.join(REPO, dir), path.join(OUT, dir))
+copyTree(path.join(REPO, 'docs'), path.join(OUT, 'docs'))
+for (const file of ['LICENSE', 'README.md']) fs.copyFileSync(path.join(REPO, file), path.join(OUT, file))
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '')
+// 3. Designs: PNGs, strips and thumbnails, a few designs at a time.
+const folders = designFolders()
+const keep = new Set(folders)
+for (const old of fs.existsSync(path.join(OUT, 'liveries')) ? fs.readdirSync(path.join(OUT, 'liveries')) : []) {
+  if (!keep.has(old)) fs.rmSync(path.join(OUT, 'liveries', old), { recursive: true, force: true })
+}
+const todo = folders.filter(folder => !wanted.size || wanted.has(folder.split('-')[0]))
+let done = 0
+const built = await eachLimited(todo, 3, async folder => {
+  const result = await buildDesign(folder)
+  process.stdout.write(`\r${++done}/${todo.length} designs`)
+  return result
+})
+// 4. The public catalog at the site root: folder paths gain "liveries/", and each design lists its thumbnails.
+const catalog = JSON.parse(catalogText())
+const thumbsById = Object.fromEntries(built.map(b => [b.id, b.thumbs]))
+for (const entry of catalog.liveries) {
+  entry.folder = `liveries/${entry.folder}`
+  if (!COLORFUL) for (const asset of Object.values(entry.assets)) delete asset.colorful
+  entry.thumbnails = thumbsById[entry.id] ?? Object.fromEntries(Object.keys(THUMBNAILS).filter(t => entry.types?.[t]).map(t => [t, `thumbs/${t}.webp`]))
+}
+catalog.thumbnailSize = THUMB_SIZE
+catalog.colorfulPNGs = COLORFUL   // false: recolor the mask with aircraftPalettes.<type>.colorful instead
+const { liveries, ...head } = catalog
+fs.writeFileSync(path.join(OUT, 'catalog.json'), `${JSON.stringify(head, null, 1).replace(/\n}$/, '')},\n "liveries": [\n${liveries.map(e => '  ' + JSON.stringify(e)).join(',\n')}\n ]\n}\n`)
+// 5. Sizes.
+const sizeOf = (dir, test) => fs.readdirSync(dir, { withFileTypes: true, recursive: true })
+  .filter(e => e.isFile() && test(e.name)).reduce((sum, e) => sum + fs.statSync(path.join(e.parentPath ?? e.path, e.name)).size, 0)
+const total = { all: sizeOf(OUT, () => true), png: sizeOf(OUT, n => n.endsWith('.png')), webp: sizeOf(OUT, n => n.endsWith('.webp')) }
+const info = { version: JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'))).version, schemaVersion: catalog.schemaVersion, designs: liveries.length, types: Object.keys(AIRCRAFT_TYPES), bytes: total }
+fs.writeFileSync(path.join(OUT, 'build-info.json'), JSON.stringify(info, null, 1) + '\n')
+console.log(`\nDrew ${stats.pngs} PNGs (${(stats.pngBytes / 1e6).toFixed(1)} MB) and ${stats.thumbs} thumbnails (${(stats.thumbBytes / 1e3).toFixed(0)} kB); kept ${stats.skipped} up-to-date files.`)
+console.log(`dist/: ${(total.all / 1e6).toFixed(1)} MB in total; PNGs ${(total.png / 1e6).toFixed(1)} MB; thumbnails ${(total.webp / 1e6).toFixed(2)} MB. Took ${((Date.now() - started) / 1000).toFixed(0)} s.`)

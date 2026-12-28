@@ -1,0 +1,7 @@
+node_modules/
+# Made by `npm run build` from the SVGs; never committed (keeps the repository small).
+liveries/**/*.png
+dist/
+import-reports/
+test-shots/
+.DS_Store

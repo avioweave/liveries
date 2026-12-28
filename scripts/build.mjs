@@ -32,7 +32,7 @@ import { renderSvg, encodePng, stackRows, eachLimited } from './lib/raster.mjs'
 import { maskSvg, recolorSvg } from '../src/svg.js'
 import { ASSETS, AIRCRAFT_TYPES, CANOPY_STRIP } from '../src/types.js'
 import { THUMBNAILS, THUMB_SIZE } from './lib/thumbnails.mjs'
-import { cleanSvg, footprintSvg, regionFromFootprint, composite, regionBounds, scoreFill } from './lib/clean-body.mjs'
+import { cleanSvg, applyCleanFix, CLEAN_FIX_FILE, footprintSvg, regionFromFootprint, composite, regionBounds, scoreFill } from './lib/clean-body.mjs'
 import { OVERLAYS_FILE, readOverlays } from './derive-clean-bodies.mjs'
 import { writeReviewPage } from './lib/review-page.mjs'
 
@@ -42,6 +42,8 @@ const wanted = new Set(positionals.map(id => id.toUpperCase()))
 const started = Date.now()
 const COLORFUL = Boolean(values.colorful)
 const OVERLAYS = readOverlays()
+const REVIEW_FILE = path.join(LIVERIES, 'clean-body-review.json')
+const REVIEW = fs.existsSync(REVIEW_FILE) ? readJson(REVIEW_FILE).designs : {}
 const stats = { pngs: 0, pngBytes: 0, thumbs: 0, thumbBytes: 0, skipped: 0 }
 
 function copyTree (from, to, filter = () => true) {
@@ -146,34 +148,42 @@ async function buildCleanBody (record, src, dest) {
   if (!overlay || !asset) return null
   const { width: w, height: h } = ASSETS.body
   const svg = fs.readFileSync(path.join(src, asset.vector), 'utf8')
-  const clean = cleanSvg(svg, overlay.element)
+  const fixFile = path.join(src, CLEAN_FIX_FILE)
+  const unfixed = cleanSvg(svg, overlay.element)
+  const fixed = fs.existsSync(fixFile) ? applyCleanFix(svg, overlay.element, fs.readFileSync(fixFile, 'utf8')) : null
+  const clean = fixed ?? unfixed
   fs.writeFileSync(path.join(dest, 'body-clean.svg'), clean)
   const info = path.join(dest, 'body-clean.json')
   const crop = path.join(OUT, 'review', 'registration', `${record.id}.webp`)
   const outputs = [path.join(dest, 'body-clean-mask.png'), path.join(dest, 'body-clean.png'), info, crop]
-  const sources = [path.join(src, asset.vector), path.join(src, 'livery.json'), OVERLAYS_FILE]
+  const sources = [path.join(src, asset.vector), path.join(src, 'livery.json'), OVERLAYS_FILE, REVIEW_FILE, ...(fixed ? [fixFile] : [])]
   if (outputs.every(file => isFresh(file, sources))) { stats.skipped++; return readJson(info) }
   const region = regionFromFootprint(await renderSvg(maskSvg(footprintSvg(svg, overlay.element)), w, h), w, h)
   const palette = record.aircraftPalettes[asset.paletteSource].default
-  const cleanMask = composite(await readRaw(path.join(dest, asset.mask)), await renderSvg(maskSvg(clean), w, h), region)
-  const cleanColor = composite(await readRaw(path.join(dest, asset.texture)), await renderSvg(recolorSvg(clean, palette), w, h), region)
+  const originalMask = await readRaw(path.join(dest, asset.mask))
+  const originalColor = await readRaw(path.join(dest, asset.texture))
+  const cleanMask = composite(originalMask, await renderSvg(maskSvg(clean), w, h), region)
+  const cleanColor = composite(originalColor, await renderSvg(recolorSvg(clean, palette), w, h), region)
+  const unfixedColor = fixed ? composite(originalColor, await renderSvg(recolorSvg(unfixed, palette), w, h), region) : null
   fs.writeFileSync(outputs[0], await encodePng(cleanMask, w, h))
   fs.writeFileSync(outputs[1], await encodePng(cleanColor, w, h))
   stats.pngs += 2
   const bounds = regionBounds(region, w, h)
-  const result = { id: record.id, name: record.name, folder: path.basename(dest), overlayUncovers: overlay.uncovers, region: { ...bounds, pixels: region.reduce((a, b) => a + b, 0) }, ...scoreFill(cleanMask, region, w, h) }
+  const review = REVIEW[record.id] ?? null
+  const result = { id: record.id, name: record.name, folder: path.basename(dest), overlayUncovers: overlay.uncovers, region: { ...bounds, pixels: region.reduce((a, b) => a + b, 0) }, ...scoreFill(cleanMask, region, w, h), fixed: Boolean(fixed), review }
   fs.writeFileSync(info, JSON.stringify(result, null, 1) + '\n')
-  // Review crop: the footprint plus a margin, before (left) and after (right), in the key colors.
+  // Review crop: the footprint plus a margin, side by side in the key colors: original | clean (| fixed).
   const m = 40
   const box = { left: Math.max(0, bounds.x0 - m), top: Math.max(0, bounds.y0 - m) }
   box.width = Math.min(w, bounds.x1 + m + 1) - box.left
   box.height = Math.min(h, bounds.y1 + m + 1) - box.top
   const part = async rgb => sharp(Buffer.from(rgb.buffer, rgb.byteOffset, rgb.byteLength), { raw: { width: w, height: h, channels: 3 } }).extract(box).png().toBuffer()
+  const panels = [originalColor, ...(fixed ? [unfixedColor] : []), cleanColor]
   fs.mkdirSync(path.dirname(crop), { recursive: true })
-  const sideBySide = await sharp({ create: { width: box.width * 2 + 16, height: box.height, channels: 3, background: '#1b2330' } })
-    .composite([{ input: await part(await readRaw(path.join(dest, asset.texture))), left: 0, top: 0 }, { input: await part(cleanColor), left: box.width + 16, top: 0 }])
+  const sideBySide = await sharp({ create: { width: box.width * panels.length + 16 * (panels.length - 1), height: box.height, channels: 3, background: '#1b2330' } })
+    .composite(await Promise.all(panels.map(async (rgb, i) => ({ input: await part(rgb), left: i * (box.width + 16), top: 0 }))))
     .png().toBuffer()
-  await sharp(sideBySide).resize({ width: 900 }).webp({ quality: 80 }).toFile(crop)   // sharp resizes before compositing, so two steps
+  await sharp(sideBySide).resize({ width: 450 * panels.length }).webp({ quality: 80 }).toFile(crop)   // sharp resizes before compositing, so two steps
   return result
 }
 

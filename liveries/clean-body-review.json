@@ -1,0 +1,70 @@
+{
+ "about": "Lewis's review of the clean bodies (review/registration.html). Coordinates are in body.svg units (x 0-100 nose to tail on the left side, y 0-40 top to bottom). 'kept' = the questioned feature also appears where the art was always visible, so the clean body keeps it; 'fixed' = corrected by liveries/<folder>/body.clean-fix.svg inside the old plain area only. Approved without change: O12, UV01, C27, O25.",
+ "designs": {
+  "O09": {
+   "outcome": "fixed",
+   "question": "The white square at lower left should probably have a red or blue square in its upper-right quadrant; the design doesn't use 2x2 blocks.",
+   "note": "fixed: the 2x2 white block (x 32-46, y 20-40) came from mirroring the grid's white column 9 at the seam; no 2x2 blocks appear anywhere else on the body or the other pictures. Its upper-right cell (x 40-46, y 20-30) is now blue (red above and to the right)."
+  },
+  "O10": {
+   "outcome": "kept",
+   "question": "Hard edge on the blue where the two arcs meet in the center on the right side.",
+   "note": "kept: the corner is part of the blue ribbon's own path (where its two curves meet at picture point 52, 18). The same corner is visible on the wing, fin, cabin and envelope at about x 52, y 18 of each picture (the path is drawn on all 21 pictures)."
+  },
+  "O37": {
+   "outcome": "kept",
+   "question": "Some circles are doubled up. Is that part of the design elsewhere?",
+   "note": "kept: the spot chains end in a doubled circle; one doubled pair was always visible on the body's front half at about x 18-20, y 34-36 (outside the old plain area)."
+  },
+  "O27": {
+   "outcome": "kept",
+   "question": "Two arcs meet/join.",
+   "note": "kept: the nested arcs meet their mirror image in a point where the picture is mirrored, and that join appears on the skirt and basket (the blue arc's pointed top at the center) and on the gore. Also noted: inside the old plain area a red speed swoosh crosses and merges into the red arcs at about x 55, y 37 and x 88, y 24."
+  },
+  "C45": {
+   "outcome": "kept",
+   "question": "Joining arcs again; fine only if the design has them elsewhere.",
+   "note": "kept: the same join appears on the skirt and basket, where the bands meet their mirror image in a point (the peaked center) and on the gore, the same join as at the body's x 40, y 14-25."
+  },
+  "C26": {
+   "outcome": "fixed",
+   "question": "The horizontal blue line shouldn't be broken by white in between.",
+   "note": "fixed: the middle blue stripe (y 19-22.8) had a white gap at x 36.9-42.4 where the front and mirrored halves stop short; elsewhere (canopy, underside) the stripe runs unbroken. The gap is closed."
+  },
+  "O32": {
+   "outcome": "kept",
+   "question": "A heart at lower left has a third, pointy hump; make it a proper heart.",
+   "note": "kept: it is a heart merged with its mirror image (the blue heart at the seam, x 33-47, y 22-39). The same three-humped merged heart appears at the center of the skirt (small red heart) and two merged hearts at the center of the canopy and underside."
+  },
+  "C32": {
+   "outcome": "kept",
+   "question": "Are the round parts supposed to be that pointy? Match the rounded scallops elsewhere.",
+   "note": "kept: the bands end in the same pointed oval everywhere, including where the body was always visible (red at x 12-22, y 3-13 and blue at x 0-10, y 15-25 on the front half) and on the wing, envelope and canopy."
+  },
+  "O35": {
+   "outcome": "kept",
+   "question": "Confetti pieces meeting look like raindrops rising from water; hanging triangles, one odd and two in a row very odd.",
+   "note": "kept: two curls joining in a point with a round bulb (the 'raindrop', body x 39-40, y 0-5) also appear at the center of the skirt and the canopy; hanging triangles are part of the confetti on every picture, and a pair side by side appears at the top center of the canopy and underside."
+  },
+  "O12": {
+   "outcome": "approved",
+   "question": "Flagged by the fill score.",
+   "note": "approved: Lewis was happy with the clean body; no change."
+  },
+  "UV01": {
+   "outcome": "approved",
+   "question": "Flagged by the fill score (test pattern).",
+   "note": "approved: Lewis was happy with the clean body; no change."
+  },
+  "C27": {
+   "outcome": "approved",
+   "question": "Looked at on the review page.",
+   "note": "approved: Lewis was happy with the clean body; no change."
+  },
+  "O25": {
+   "outcome": "approved",
+   "question": "Looked at on the review page.",
+   "note": "approved: Lewis was happy with the clean body; no change."
+  }
+ }
+}

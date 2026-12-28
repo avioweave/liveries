@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="512" viewBox="0 0 100 40" preserveAspectRatio="none">
+<!-- Clean-body fix for C26 Streamliner (applied only inside the old plain registration area; body.svg is unchanged).
+     The middle blue stripe (y 19 to 22.8) stops short at x 36.9 in the front copy and starts at x 42.4 in the mirrored
+     aft copy, leaving a white gap. Where the halves are mirrored elsewhere (canopy, underside) the blue stripe runs
+     unbroken. Fix: close the gap. -->
+<rect x="36.6" y="19" width="6.1" height="3.8" fill="#1548AC" style="fill:var(--accent,#1548AC)"/>
+</svg>

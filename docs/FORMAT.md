@@ -283,6 +283,16 @@ provenance. In the published catalog:
 Use `assets.body.clean` when present (the gallery does by default) and fall back to the body's own files.
 `review/registration.html` on the site shows every design before and after, with a fill score.
 
+### Clean-body fixes (optional)
+
+The art under the old plain registration area was never meant to be seen, so a design may carry a small correction
+for its clean body: `liveries/<folder>/body.clean-fix.svg`. It is a standalone SVG in `body.svg`'s own coordinates
+(`viewBox="0 0 100 40"`) holding a few shapes painted with the three CSS variables. The build draws those shapes in
+place of the removed overlay (same coordinates and stacking) and clips them to the overlay's shape, so a fix can
+never change anything outside the old plain area; `body.svg` itself stays exactly as delivered. Each fix is explained
+in `liveries/clean-body-review.json` (`outcome`: `fixed`, `kept` or `approved`, with a note), and the review page
+(`review/registration.html`) shows original, clean and fixed side by side.
+
 ## livery.json fields
 
 Every design folder has one `livery.json`. File names inside it are relative to the folder.

@@ -24,7 +24,7 @@ export function checkDesignStructure (folder, record, { existingIds = new Set() 
   const notes = []
   const fail = (code, message) => errors.push({ code, message })
   const warn = (code, message) => warnings.push({ code, message })
-  const known = new Set(['livery.json', ...Object.values(CANOPY_STRIP.files)])
+  const known = new Set(['livery.json', 'body.clean-fix.svg', ...Object.values(CANOPY_STRIP.files)])
   const missingPngs = []
   for (const [name, asset] of assetsOf(record)) {
     const spec = ASSETS[name]

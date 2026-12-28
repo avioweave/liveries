@@ -50,8 +50,8 @@ test('every design validates and has every SVG it names; only livery.json and SV
     seen.add(record.id)
     assert.deepEqual(errors, [], `${record.id}: ${JSON.stringify(errors)}`)
     assert.deepEqual(warnings, [], `${record.id}: ${JSON.stringify(warnings)}`)
-    for (const file of fs.readdirSync(dir)) assert.match(file, /^(livery\.json|[a-zA-Z]+\.svg)$/, `${folder}/${file} should not be committed`)
-    assert.equal(fs.readdirSync(dir).filter(f => f.endsWith('.svg')).length, Object.keys(ASSETS).length)
+    for (const file of fs.readdirSync(dir)) assert.match(file, /^(livery\.json|[a-zA-Z]+\.svg|body\.clean-fix\.svg)$/, `${folder}/${file} should not be committed`)
+    assert.equal(fs.readdirSync(dir).filter(f => f.endsWith('.svg') && f !== 'body.clean-fix.svg').length, Object.keys(ASSETS).length)
   }
 })
 

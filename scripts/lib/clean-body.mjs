@@ -61,6 +61,23 @@ function locate (svg, element) {
 
 export const cleanSvg = (svg, element) => without(svg, locate(svg, element))
 
+// Clean-body fixes: liveries/<folder>/body.clean-fix.svg, a small standalone SVG in body.svg's own coordinates
+// (viewBox 0 0 100 40) with the shapes that tidy the art the overlay used to hide. Its shapes are drawn exactly where
+// the overlay was (same coordinates and stacking) and clipped to the overlay's shape, so a fix can never reach
+// outside the old plain area. Paint only with the three CSS variables, like every picture.
+export const CLEAN_FIX_FILE = 'body.clean-fix.svg'
+export function cleanFixShapes (fixText) {
+  const inner = fixText.replace(/^[\s\S]*?<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+  if (/<(script|image|foreignObject)\b|\son\w+=/i.test(inner)) throw new Error('a clean fix may only hold plain shapes')
+  return inner.replace(/<!--[\s\S]*?-->/g, '').trim()
+}
+export function applyCleanFix (svg, element, fixText) {
+  const el = locate(svg, element)
+  const clip = element.replace(/\s(fill|style)="[^"]*"/g, '')
+  const fix = `<clipPath id="clean-fix-clip">${clip}</clipPath><g clip-path="url(#clean-fix-clip)">${cleanFixShapes(fixText)}</g>`
+  return svg.slice(0, el.index) + fix + svg.slice(el.index + el.text.length)
+}
+
 // Only the overlay is painted primary; every other shape is base. Rendered as a mask, red = the overlay's coverage.
 export function footprintSvg (svg, element) {
   const el = locate(svg, element)

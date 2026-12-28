@@ -8,7 +8,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 import { REPO, LIVERIES } from '../scripts/lib/catalog-file.mjs'
 import { renderSvg } from '../scripts/lib/raster.mjs'
-import { footprintSvg, regionFromFootprint, cleanSvg, baseElements } from '../scripts/lib/clean-body.mjs'
+import { footprintSvg, regionFromFootprint, cleanSvg, baseElements, applyCleanFix, cleanFixShapes, CLEAN_FIX_FILE } from '../scripts/lib/clean-body.mjs'
 import { readOverlays } from '../scripts/derive-clean-bodies.mjs'
 import { maskSvg } from '../src/svg.js'
 
@@ -16,7 +16,10 @@ const DIST = path.join(REPO, 'dist', 'liveries')
 const overlays = readOverlays()
 const catalog = JSON.parse(fs.readFileSync(path.join(LIVERIES, 'catalog.json')))
 const designs = catalog.liveries.filter(e => overlays[e.id])
-const sample = process.env.CLEAN_ALL ? designs : designs.filter((_, i) => i % 6 === 0)
+const fixedDesigns = designs.filter(e => fs.existsSync(path.join(LIVERIES, e.folder, CLEAN_FIX_FILE)))
+// Every design with a clean fix is always checked, plus every 6th design (or all with CLEAN_ALL=1).
+const sample = process.env.CLEAN_ALL ? designs : designs.filter((e, i) => i % 6 === 0 || fixedDesigns.includes(e))
+const review = JSON.parse(fs.readFileSync(path.join(LIVERIES, 'clean-body-review.json'))).designs
 const raw = async file => new Uint8Array(await sharp(file).removeAlpha().raw().toBuffer())
 
 test('every design with a registration box was checked; each recorded overlay is exactly once in its body.svg', () => {
@@ -52,5 +55,32 @@ test(`clean masks equal the originals byte for byte outside the overlay (${sampl
     }
     assert.ok(outside > w * h * 0.4, `${e.id}: most of the picture is outside the overlay`)
     assert.ok(changedInside > 0, `${e.id}: the clean body changes something inside the overlay`)
+  }
+})
+
+test('clean fixes: each one is reviewed, holds only key-color shapes, and changes pixels only inside the footprint', async () => {
+  const { width: w, height: h } = catalog.liveries[0].assets.body
+  assert.deepEqual(fixedDesigns.map(e => e.id).sort(), Object.keys(review).filter(id => review[id].outcome === 'fixed').sort(), 'fix files and review notes agree')
+  for (const [id, r] of Object.entries(review)) {
+    assert.ok(['kept', 'fixed', 'approved'].includes(r.outcome), id)
+    assert.ok(r.note.startsWith(`${r.outcome}: `), `${id}: the note starts with its outcome`)
+    if (r.outcome === 'kept') assert.match(r.note, /appear|visible/, `${id}: says where the kept feature appears`)
+  }
+  assert.throws(() => cleanFixShapes('<svg><script>x</script></svg>'))
+  for (const e of fixedDesigns) {
+    const fixText = fs.readFileSync(path.join(LIVERIES, e.folder, CLEAN_FIX_FILE), 'utf8')
+    for (const m of cleanFixShapes(fixText).matchAll(/(?:fill|stroke)="([^"]+)"/g)) assert.match(m[1], /^(#D71928|#1548AC|#FFFFFF|none)$/, `${e.id}: key colors only`)
+    const svg = fs.readFileSync(path.join(LIVERIES, e.folder, 'body.svg'), 'utf8')
+    const element = overlays[e.id].element
+    const region = regionFromFootprint(await renderSvg(maskSvg(footprintSvg(svg, element)), w, h), w, h)
+    const [unfixed, fixed] = await Promise.all([cleanSvg(svg, element), applyCleanFix(svg, element, fixText)].map(s => renderSvg(maskSvg(s), w, h)))
+    let changed = 0
+    for (let i = 0; i < w * h; i++) {
+      const differs = [0, 1, 2].some(c => unfixed[i * 3 + c] !== fixed[i * 3 + c])
+      if (!differs) continue
+      assert.ok(region[i], `${e.id}: the fix changes pixel ${i % w},${Math.floor(i / w)} outside the footprint`)
+      changed++
+    }
+    assert.ok(changed > 100, `${e.id}: the fix changes something (${changed} px)`)
   }
 })

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.4
+
+- Clean-body fixes from Lewis's review of `review/registration.html`. Corrections live in small per-design files,
+  `liveries/<folder>/body.clean-fix.svg`, drawn in place of the removed overlay and clipped to it; the delivered
+  SVGs are unchanged. Fixed: **O09 Pixel Patch** (a 2x2 white block at the seam gets a blue upper-right cell) and
+  **C26 Streamliner** (the blue stripe's white gap is closed).
+- Kept, because the same feature appears elsewhere on the design: O10 (the blue ribbon's corner, on every picture),
+  O37 (doubled circles, also on the front of the body), O27 and C45 (arcs joining their mirror image, also on the
+  skirt, basket and gore), O32 (a heart merged with its mirror image, also on the skirt and canopy), C32 (pointed
+  oval band ends, also on the front of the body), O35 (joined curls and hanging triangles, also on the skirt and
+  canopy). Approved as is: O12, UV01, C27, O25.
+- `liveries/clean-body-review.json` records each outcome; the review page shows a "Reviewed" section with notes and
+  original / clean / fixed crops.
+- Tests: fixes change pixels only inside the overlay's footprint, use key colors only, and match the review notes;
+  fixed designs are always in the byte-identical check.
+
 ## 0.1.3
 
 - Two new designs in batch B2, adapted from the social preview (which Lewis Moten made with ChatGPT), for all five

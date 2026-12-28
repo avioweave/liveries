@@ -19,8 +19,9 @@ const designs = catalog.liveries.filter(e => overlays[e.id])
 const sample = process.env.CLEAN_ALL ? designs : designs.filter((_, i) => i % 6 === 0)
 const raw = async file => new Uint8Array(await sharp(file).removeAlpha().raw().toBuffer())
 
-test('every design with a registration box has exactly one recorded overlay, found in its body.svg', () => {
-  assert.equal(designs.length, catalog.liveries.filter(e => e.bodyID).length)
+test('every design with a registration box was checked; each recorded overlay is exactly once in its body.svg', () => {
+  for (const e of catalog.liveries.filter(e => e.bodyID)) assert.ok(e.id in overlays, `${e.id}: run npm run derive`)
+  assert.ok(designs.length >= 90)
   for (const e of designs) {
     const svg = fs.readFileSync(path.join(LIVERIES, e.folder, 'body.svg'), 'utf8')
     const clean = cleanSvg(svg, overlays[e.id].element)

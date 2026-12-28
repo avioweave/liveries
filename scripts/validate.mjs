@@ -53,6 +53,7 @@ const overlays = readOverlays()
 for (const { folder, record } of checked) {
   if (!record.bodyID || !record.assets?.body) continue
   const o = overlays[record.id]
+  if (o === null) continue   // checked: the body has no plain registration area (the current rule)
   if (!o) { console.log(`${record.id} warning W_NO_CLEAN_BODY: no registration overlay recorded; run npm run derive (or draw the body without a plain registration area)`); continue }
   const svg = fs.readFileSync(path.join(folder, record.assets.body.vector), 'utf8')
   if (svg.split(o.element).length !== 2) { console.log(`${record.id} ERROR E_CLEAN_BODY: the recorded overlay is not exactly once in body.svg; run npm run derive -- ${record.id}`); failed++ }

@@ -1,6 +1,6 @@
 {
   "name": "@lewismoten/avioweave-liveries",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "AvioWeave Liveries. Part of the AvioWeave family of browser-based flight simulator peripherals. 90 aircraft paint schemes for airplane, helicopter, paraglider, balloon and blimp as three-color masks (primary, accent, base), a searchable 'paint factory' gallery, a three.js material helper, a documented skin format and tools to add new designs.",
   "type": "module",
   "main": "src/index.js",

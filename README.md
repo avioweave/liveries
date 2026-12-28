@@ -9,7 +9,7 @@ cross-platform cockpit integration without manufacturer-specific desktop softwar
 **Docs: [Format spec](docs/FORMAT.md) · [Using liveries on your models](docs/USING.md) ·
 [Creating new liveries](docs/CREATING.md)** · Gallery: https://lewismoten.github.io/avioweave-liveries/
 
-This package holds **90 paint schemes for five kinds of aircraft** (airplane, helicopter, paraglider, hot-air
+This package holds **92 paint schemes for five kinds of aircraft** (airplane, helicopter, paraglider, hot-air
 balloon and blimp), a searchable gallery to try them (the "paint factory"), a small library to load them and paint
 three.js models with them, and tools to check and add new designs. Plain JavaScript modules, no dependencies.
 
@@ -175,13 +175,17 @@ the repository small.
 
 ## Provenance
 
-The 90 designs were generated with ChatGPT by Lewis Moten. He asked for an unknown aircraft shape painted in base,
+The first 90 designs (batch B1) were generated with ChatGPT by Lewis Moten. He asked for an unknown aircraft shape painted in base,
 primary and accent colors with room for the aircraft's identity, then had the paint adapted to rectangular surfaces
 and, in the second delivery ("Fleet", format version 2), extended to helicopter, paraglider, balloon and blimp.
 
 - **Classic** (C01-C45) follows the red and blue classic sheets and uses the original vector motifs.
 - **Original** (O01-O45) follows the original collection, including its own nine classic designs; its motifs were
   redrawn from illustrated designs and can differ in detail.
+- **O46 Rickrack** and **O47 Flying Geese** (batch B2) are adapted from the AvioWeave Liveries social preview
+  (`docs/social-preview.jpg`), which Lewis Moten made with ChatGPT: the yellow plane (red lightning bolt,
+  checkered fin) and the dark blue plane (cyan and lime shards, mosaic fin), drawn as SVG for every aircraft type by
+  `scripts/make-preview-designs.mjs`. The preview's colors are their colorful palettes.
 - `sourceName` and `sourceFile` keep each design's original name and file; `batches.json` records each delivery.
 - The UV check pattern (UV01), the templates and the diagrams were drawn for this repository.
 - three.js (`demo/vendor/`) is MIT licensed by the three.js authors; see `demo/vendor/three-LICENSE`.

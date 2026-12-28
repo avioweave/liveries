@@ -8,6 +8,13 @@
     "provenance": "Generated with ChatGPT by Lewis Moten. He asked for an unknown aircraft shape painted in base, primary and accent colors with room for the aircraft's identity, then had the paint adapted to rectangular surfaces and extended to helicopter, paraglider, balloon and blimp. Classic (C01-C45) follows the red and blue classic sheets and uses the original vector motifs. Original (O01-O45) follows the original collection, including its own nine classic designs; its motifs were redrawn from illustrated designs and can differ in detail. sourceName and sourceFile keep the original names. Every design ships in the key colors (red primary, blue accent, white base) plus a colorful palette per aircraft type."
   },
   {
+    "id": "B2",
+    "name": "Social preview: two planes from the AvioWeave Liveries banner",
+    "added": "2026-12-28",
+    "source": "docs/social-preview.jpg (the repository's social preview); drawn as SVG by scripts/make-preview-designs.mjs",
+    "provenance": "Adapted from the AvioWeave Liveries social preview, which Lewis Moten made with ChatGPT. O46 Rickrack is the yellow plane (red lightning bolt, black-and-yellow checkered fin); O47 Flying Geese is the dark blue plane (cyan and lime shards growing into a triangle mosaic fin). Mapped to the mask key: base = yellow / navy, primary = red / cyan, accent = black / lime; the preview's colors are each type's colorful palette. The third plane in the preview matches C11 Silk Ribbon / C15 Silver Saber. Drawn with the pattern running through the registration area (no plain box)."
+  },
+  {
     "id": "TOOLS",
     "name": "Tools: test patterns",
     "added": "2026-12-28",

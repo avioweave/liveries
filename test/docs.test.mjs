@@ -43,7 +43,7 @@ test('the docs link to every guide and figure that exists', () => {
 
 test('examples/find-designs.mjs runs', async () => {
   const result = await findExample(catalogURL, fileFetch)
-  assert.equal(result.count, 91)
+  assert.equal(result.count, 93)
   assert.ok(result.stripes.includes('C01 Running Stitch'))
   assert.deepEqual(result.palettes, ['Key colors', 'Colorful'])
   assert.match(result.boomMask, /O37-Monarch\/boom-mask\.png$/)

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.3
+
+- Two new designs in batch B2, adapted from the social preview (which Lewis Moten made with ChatGPT), for all five
+  aircraft types: **O46 Rickrack** (yellow base, red lightning bolt along the side, black-and-yellow checkered fin)
+  and **O47 Flying Geese** (navy base, cyan and lime shards growing aft into interlocking triangles and diamonds,
+  sweeping up into a triangle-mosaic fin). Key-color SVGs like every design; the preview's colors are their
+  colorful palettes. Drawn with the pattern through the registration area, so they need no clean body.
+- `scripts/make-preview-designs.mjs` draws them; `registration-overlays.json` records `null` for bodies with no
+  plain registration area.
+
 ## 0.1.2
 
 - Clean body pictures: every design's body without its plain registration area (the overlay shape is left out, so

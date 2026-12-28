@@ -34,11 +34,11 @@ export async function deriveOverlays ({ ids = [], all = false, onProgress = () =
     const box = sourceBox(record)
     onProgress(++done, folders.length)
     if (!box || !record.assets?.body) continue
-    if (overlays[record.id] && !all && !ids.length) continue
+    if (record.id in overlays && !all && !ids.length) continue
     const svg = fs.readFileSync(path.join(LIVERIES, folder, record.assets.body.vector), 'utf8')
     const found = await findOverlay(svg, box)
     if (found) overlays[record.id] = { element: found.element, uncovers: +found.share.toFixed(3) }
-    else { delete overlays[record.id]; missing.push(record.id) }
+    else { overlays[record.id] = null; missing.push(record.id) }   // null = checked: no plain area, nothing to clean
   }
   const sorted = Object.fromEntries(Object.keys(overlays).sort().map(id => [id, overlays[id]]))
   fs.writeFileSync(OVERLAYS_FILE, JSON.stringify(sorted, null, 1) + '\n')
@@ -48,5 +48,5 @@ export async function deriveOverlays ({ ids = [], all = false, onProgress = () =
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { all: { type: 'boolean' } } })
   const result = await deriveOverlays({ ids: positionals.map(id => id.toUpperCase()), all: values.all, onProgress: (d, t) => process.stderr.write(`\r${d}/${t}`) })
-  console.log(`\n${result.count} designs have a recorded overlay.${result.missing.length ? ` No overlay found (their box is part of the pattern; no clean body): ${result.missing.join(', ')}` : ''}`)
+  console.log(`\n${result.count} designs checked.${result.missing.length ? ` No overlay found (their box is part of the pattern; no clean body): ${result.missing.join(', ')}` : ''}`)
 }

@@ -25,6 +25,11 @@ test('catalog: schema version 2, 90 Fleet designs in batch B1 plus the UV check'
   assert.equal(b1.filter(e => /^O\d\d$/.test(e.id)).length, 45)
   assert.equal(new Set(catalog.liveries.map(e => e.id)).size, catalog.liveries.length, 'IDs are unique')
   assert.ok(catalog.liveries.some(e => e.id === 'UV01' && e.batch === 'TOOLS'))
+  // Batch B2: the two planes from the social preview.
+  assert.deepEqual(catalog.liveries.filter(e => e.batch === 'B2').map(e => `${e.id} ${e.name}`), ['O46 Rickrack', 'O47 Flying Geese'])
+  assert.match(catalog.batches.find(b => b.id === 'B2').provenance, /social preview, which Lewis Moten made with ChatGPT/)
+  const names = catalog.liveries.map(e => e.name.toLowerCase())
+  assert.equal(new Set(names).size, names.length, 'names are unique')
   assert.equal(catalog.batches.find(b => b.id === 'B1').count, 90)
   for (const e of b1) {
     assert.ok(e.sourceName && e.sourceFile, `${e.id} keeps its original name and file`)

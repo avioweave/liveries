@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.2
+
+- Clean body pictures: every design's body without its plain registration area (the overlay shape is left out, so
+  the pattern underneath shows). Outside that shape's footprint the bytes equal the originals (tested on all 91).
+  `npm run derive` records the overlays; the build makes `body-clean.svg`, `body-clean-mask.png`, `body-clean.png`
+  and `review/registration.html` (before/after crops with a fill score; 3 flagged: O09, O12, UV01).
+- Registration slots (registration version 1): the catalog describes where the registration goes
+  (`registration.slots`, display UV, same rects as `bodyID`) and how to letter it: `backing` none / auto / panel,
+  automatic text color by WCAG contrast (4.5:1), overrides. `bodyID` stays readable.
+- Library: `registrationSlots`, `layoutRegistration`, `paintShares`, `chooseRegistrationStyle`.
+- Gallery: clean bodies by default with an Original toggle, backing None / Auto / Panel, text color override, the
+  chosen color and contrast shown; the fallback shapes letter the registration the same way.
+- docs/registration-interface.md: the contract for models that draw the registration (AvioWeave Hangar).
+- README banner (the social preview).
+
 ## 0.1.1 (first public release)
 
 - Smooth, closed preview shapes for all five aircraft types (lofted bodies, airfoil wings and fins, rounded ends);

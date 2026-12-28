@@ -220,15 +220,68 @@ in U and clamp in V. Use mipmaps; when packing gore, skirt or basket into an atl
 
 ## The registration box
 
-`bodyID` marks an area of each body side that stays plain base paint, for the aircraft's registration (its tail
-number, like N123AW). It is in display UV of the body alone (not the nose): `[minU, minV, maxU, maxV]`.
+`bodyID` marks an area of each body side for the aircraft's registration (its tail number, like N123AW). It is in
+display UV of the body alone (not the nose): `[minU, minV, maxU, maxV]`.
 
 ```json
 "bodyID": { "left": [0.46, 0.23, 0.81, 0.73], "right": [0.19, 0.23, 0.54, 0.73], "format": "display UV [minU,minV,maxU,maxV]" }
 ```
 
-The right box is the mirror of the left one. Draw the letters **separately, after** the paint's mirroring, centered
-in the box, so they read left to right on both sides. Only airplanes have a registration box in version 2.
+The right box is the mirror of the left one. Only airplanes have a registration box in version 2. `bodyID` stays in
+every livery.json and stays readable; new readers use the registration slots below, which the catalog builds from it.
+
+## Registration slots (registration version 1)
+
+The first designs painted the registration area plain base color, which reads as a large empty slab on a model.
+Real aircraft letter the registration straight onto the scheme in a contrasting color, sometimes on a small panel.
+So the format now **describes** the slot and leaves the drawing to the model. Every catalog record with a `bodyID`
+carries:
+
+```json
+"registration": {
+  "version": 1,
+  "backing": "auto",
+  "textColor": "auto",
+  "minContrast": 4.5,
+  "padding": 0.15,
+  "textHeight": 0.5,
+  "slots": {
+    "body.left":  { "rect": [0.46, 0.23, 0.81, 0.73] },
+    "body.right": { "rect": [0.19, 0.23, 0.54, 0.73] }
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `version` | `1`, the version of this block. |
+| `slots` | Surface key -> `{ rect }`. `rect` is `[minU, minV, maxU, maxV]` in that surface's **display UV** (seen from outside, u to the right, v down, 0..1); the same numbers as `bodyID`. |
+| orientation | Not a field: text always reads along **+u** with its top toward **-v**, so it reads left to right from outside on both sides, although the paint itself is mirrored. |
+| `textHeight` | Letter (capital) height as a share of the slot height. Letters shrink when the text plus its padding is wider than the slot. Centered in the slot. |
+| `backing` | The default backing: `none` (letters straight on the paint), `auto` (none, unless the letters cannot reach `minContrast` on the paint under them: then a panel) or `panel` (always). |
+| `padding` | A panel is a rounded rectangle in the **base** color around the actual text box, with this share of the letter height added on every side; corner radius a quarter of the panel height. |
+| `textColor` | `auto` or a fixed `#RRGGBB`. Auto tries the design's primary, accent and base colors, then `#111111` and `#FFFFFF`, and takes the first whose WCAG contrast ratio reaches `minContrast` against **every** paint that is the largest share in at least 3% of the text box; if none does, the one with the best worst-case contrast. On a panel the text is chosen against the base color alone. |
+| `minContrast` | The WCAG 2 contrast ratio to reach, `(L1 + 0.05) / (L2 + 0.05)` with relative luminance L: 4.5. |
+
+Users and games may override `backing` and `textColor` per aircraft. `src/registration.js` implements all of it:
+`registrationSlots`, `layoutRegistration`, `paintShares`, `chooseRegistrationStyle`. The exact contract for model
+code is in [registration-interface.md](registration-interface.md).
+
+### Clean body pictures
+
+Because the letters are drawn on top, the build also makes a **clean** body for every design: the same picture with
+its plain registration area painted over by the pattern again. Every first-batch body.svg made that area with one
+base-colored shape drawn over the pattern; the clean picture leaves that shape out (recorded per design in
+`liveries/registration-overlays.json`, found by `npm run derive`), so the pattern underneath shows. Outside that
+shape's footprint every byte equals the original picture (tested). The originals are unchanged and stay the
+provenance. In the published catalog:
+
+```json
+"assets": { "body": { "mask": "body-mask.png", "...": "...", "clean": { "vector": "body-clean.svg", "texture": "body-clean.png", "mask": "body-clean-mask.png" } } }
+```
+
+Use `assets.body.clean` when present (the gallery does by default) and fall back to the body's own files.
+`review/registration.html` on the site shows every design before and after, with a fill score.
 
 ## livery.json fields
 
@@ -291,8 +344,9 @@ run it too). It holds:
 | `assets` | Every asset's size, stored edges, palette source and wrap. |
 | `types` | Every aircraft type's description and surfaces (asset, screenEdges, rotation, wrap). |
 | `canopyStrip` | The combined paraglider strip's size, rows and file names. |
+| `registrationVersion` | `1`: the version of the `registration` blocks (see "Registration slots"). |
 | `batches` | Where each batch came from, with a design count. |
-| `liveries` | Every design's full `livery.json` record plus `folder` (relative to `catalog.json`). |
+| `liveries` | Every design's full `livery.json` record plus `folder` (relative to `catalog.json`), `registration` (from `bodyID`) and `assets.body.clean` (the clean body files). |
 
 The published site's `catalog.json` is the same with `folder` paths starting `liveries/`, plus `thumbnails` per design
 and `thumbnailSize` (see below).
@@ -344,6 +398,9 @@ the message on a `BroadcastChannel` named **`avioweave-livery`** and stores the 
 | `palette` | yes | `default` (the key colors), `colorful` or `custom`. Readers should also accept `key` as `default`. |
 | `colors` | only for `custom` | `{ primary, accent, base }` as `#RRGGBB`. |
 | `registration` | no | Up to 8 capital letters, digits or `-` (airplanes). |
+| `backing` | no | Registration backing: `none`, `auto` or `panel`. |
+| `textColor` | no | Registration text color: `auto` or `#RRGGBB`. |
+| `body` | no | `clean` (the clean body pictures, the default) or `original`. |
 | `catalog` | no | The catalog the design came from. |
 | `sentAt` | no | When it was sent (ISO 8601). |
 
@@ -359,7 +416,8 @@ correct reader of the old version draw something wrong or fail:
 - changing an asset's size, stored edges, a surface's screenEdges, or the meaning of flips, rotation or masks;
 - changing a published path in the table above.
 
-These are **not** breaking and keep the version: new designs and batches; new optional fields; new palette names in
+These are **not** breaking and keep the version: new designs and batches; new optional fields (such as
+`registration` and `assets.body.clean`, added in package 0.1.2, which carry their own `version`); new palette names in
 `aircraftPalettes`; new aircraft types or surfaces that old readers can skip; new published files.
 
 The npm package follows semantic versioning on top: a new schema version is a new major version.

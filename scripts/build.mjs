@@ -9,6 +9,12 @@
 //   dist/liveries/<folder>/<asset>-mask.png       the mask (R = primary, G = accent, B = base), linear data
 //   dist/liveries/<folder>/canopy-strip*.png      paraglider canopy over underside, 2048 x 1280
 //   dist/liveries/<folder>/thumbs/<type>.webp     a small picture per aircraft type for pickers (256 px)
+//   dist/liveries/<folder>/body-clean.svg, body-clean-mask.png, body-clean.png
+//                                                 the body without its plain registration area (see
+//                                                 scripts/lib/clean-body.mjs); outside the overlay's footprint
+//                                                 the bytes equal body-mask.png / body.png exactly
+//   dist/liveries/<folder>/body-clean.json        the footprint's bounds and the fill score
+//   dist/review/registration.html                 before/after crops of every clean body, flagged ones first
 //   dist/templates/                               blank drawing templates
 //
 //   npm run build                  everything (PNGs that are already up to date are kept)
@@ -26,12 +32,16 @@ import { renderSvg, encodePng, stackRows, eachLimited } from './lib/raster.mjs'
 import { maskSvg, recolorSvg } from '../src/svg.js'
 import { ASSETS, AIRCRAFT_TYPES, CANOPY_STRIP } from '../src/types.js'
 import { THUMBNAILS, THUMB_SIZE } from './lib/thumbnails.mjs'
+import { cleanSvg, footprintSvg, regionFromFootprint, composite, regionBounds, scoreFill } from './lib/clean-body.mjs'
+import { OVERLAYS_FILE, readOverlays } from './derive-clean-bodies.mjs'
+import { writeReviewPage } from './lib/review-page.mjs'
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { force: { type: 'boolean' }, out: { type: 'string' }, colorful: { type: 'boolean' } } })
 const OUT = path.resolve(values.out ?? path.join(REPO, 'dist'))
 const wanted = new Set(positionals.map(id => id.toUpperCase()))
 const started = Date.now()
 const COLORFUL = Boolean(values.colorful)
+const OVERLAYS = readOverlays()
 const stats = { pngs: 0, pngBytes: 0, thumbs: 0, thumbBytes: 0, skipped: 0 }
 
 function copyTree (from, to, filter = () => true) {
@@ -123,7 +133,48 @@ async function buildDesign (folder) {
     stats.thumbs++
     stats.thumbBytes += webp.length
   }
-  return { id: record.id, folder, thumbs }
+  return { id: record.id, folder, thumbs, clean: await buildCleanBody(record, src, dest) }
+}
+
+const readRaw = async file => new Uint8Array(await sharp(file).removeAlpha().raw().toBuffer())
+
+// The clean body: body.svg without its registration overlay. Inside the overlay's footprint the pixels come from
+// the clean render; everywhere else they are the original PNG's bytes. Also a before/after crop for the review page.
+async function buildCleanBody (record, src, dest) {
+  const overlay = OVERLAYS[record.id]
+  const asset = record.assets.body
+  if (!overlay || !asset) return null
+  const { width: w, height: h } = ASSETS.body
+  const svg = fs.readFileSync(path.join(src, asset.vector), 'utf8')
+  const clean = cleanSvg(svg, overlay.element)
+  fs.writeFileSync(path.join(dest, 'body-clean.svg'), clean)
+  const info = path.join(dest, 'body-clean.json')
+  const crop = path.join(OUT, 'review', 'registration', `${record.id}.webp`)
+  const outputs = [path.join(dest, 'body-clean-mask.png'), path.join(dest, 'body-clean.png'), info, crop]
+  const sources = [path.join(src, asset.vector), path.join(src, 'livery.json'), OVERLAYS_FILE]
+  if (outputs.every(file => isFresh(file, sources))) { stats.skipped++; return readJson(info) }
+  const region = regionFromFootprint(await renderSvg(maskSvg(footprintSvg(svg, overlay.element)), w, h), w, h)
+  const palette = record.aircraftPalettes[asset.paletteSource].default
+  const cleanMask = composite(await readRaw(path.join(dest, asset.mask)), await renderSvg(maskSvg(clean), w, h), region)
+  const cleanColor = composite(await readRaw(path.join(dest, asset.texture)), await renderSvg(recolorSvg(clean, palette), w, h), region)
+  fs.writeFileSync(outputs[0], await encodePng(cleanMask, w, h))
+  fs.writeFileSync(outputs[1], await encodePng(cleanColor, w, h))
+  stats.pngs += 2
+  const bounds = regionBounds(region, w, h)
+  const result = { id: record.id, name: record.name, folder: path.basename(dest), overlayUncovers: overlay.uncovers, region: { ...bounds, pixels: region.reduce((a, b) => a + b, 0) }, ...scoreFill(cleanMask, region, w, h) }
+  fs.writeFileSync(info, JSON.stringify(result, null, 1) + '\n')
+  // Review crop: the footprint plus a margin, before (left) and after (right), in the key colors.
+  const m = 40
+  const box = { left: Math.max(0, bounds.x0 - m), top: Math.max(0, bounds.y0 - m) }
+  box.width = Math.min(w, bounds.x1 + m + 1) - box.left
+  box.height = Math.min(h, bounds.y1 + m + 1) - box.top
+  const part = async rgb => sharp(Buffer.from(rgb.buffer, rgb.byteOffset, rgb.byteLength), { raw: { width: w, height: h, channels: 3 } }).extract(box).png().toBuffer()
+  fs.mkdirSync(path.dirname(crop), { recursive: true })
+  const sideBySide = await sharp({ create: { width: box.width * 2 + 16, height: box.height, channels: 3, background: '#1b2330' } })
+    .composite([{ input: await part(await readRaw(path.join(dest, asset.texture))), left: 0, top: 0 }, { input: await part(cleanColor), left: box.width + 16, top: 0 }])
+    .png().toBuffer()
+  await sharp(sideBySide).resize({ width: 900 }).webp({ quality: 80 }).toFile(crop)   // sharp resizes before compositing, so two steps
+  return result
 }
 
 // 1. The catalog in the repository (folder paths relative to liveries/catalog.json).
@@ -160,6 +211,9 @@ catalog.thumbnailSize = THUMB_SIZE
 catalog.colorfulPNGs = COLORFUL   // false: recolor the mask with aircraftPalettes.<type>.colorful instead
 const { liveries, ...head } = catalog
 fs.writeFileSync(path.join(OUT, 'catalog.json'), `${JSON.stringify(head, null, 1).replace(/\n}$/, '')},\n "liveries": [\n${liveries.map(e => '  ' + JSON.stringify(e)).join(',\n')}\n ]\n}\n`)
+// The review page for the clean bodies.
+const reviewed = built.map(b => b.clean).filter(Boolean)
+if (reviewed.length) writeReviewPage(path.join(OUT, 'review', 'registration.html'), reviewed)
 // 5. Sizes.
 const sizeOf = (dir, test) => fs.readdirSync(dir, { withFileTypes: true, recursive: true })
   .filter(e => e.isFile() && test(e.name)).reduce((sum, e) => sum + fs.statSync(path.join(e.parentPath ?? e.path, e.name)).size, 0)
@@ -167,4 +221,5 @@ const total = { all: sizeOf(OUT, () => true), png: sizeOf(OUT, n => n.endsWith('
 const info = { version: JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'))).version, schemaVersion: catalog.schemaVersion, designs: liveries.length, types: Object.keys(AIRCRAFT_TYPES), bytes: total }
 fs.writeFileSync(path.join(OUT, 'build-info.json'), JSON.stringify(info, null, 1) + '\n')
 console.log(`\nDrew ${stats.pngs} PNGs (${(stats.pngBytes / 1e6).toFixed(1)} MB) and ${stats.thumbs} thumbnails (${(stats.thumbBytes / 1e3).toFixed(0)} kB); kept ${stats.skipped} up-to-date files.`)
+if (reviewed.length) console.log(`Clean bodies: ${reviewed.length}; flagged for review: ${reviewed.filter(r => r.flagged).map(r => r.id).join(', ') || 'none'} (review/registration.html).`)
 console.log(`dist/: ${(total.all / 1e6).toFixed(1)} MB in total; PNGs ${(total.png / 1e6).toFixed(1)} MB; thumbnails ${(total.webp / 1e6).toFixed(2)} MB. Took ${((Date.now() - started) / 1000).toFixed(0)} s.`)

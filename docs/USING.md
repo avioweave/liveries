@@ -263,6 +263,30 @@ export function listenForLiveries (onChoice, { Channel = globalThis.BroadcastCha
 }
 ```
 
+## Draw the registration
+
+Since package 0.1.2 the paint no longer needs a plain white area for the registration: use the clean body pictures
+(`assets.body.clean`, falling back to `assets.body`) and letter the registration on top from the record's
+`registration` slots (registration version 1, see [FORMAT.md](FORMAT.md#registration-slots-registration-version-1)).
+
+```js
+import { registrationSlots, layoutRegistration, paintShares, chooseRegistrationStyle } from '@lewismoten/avioweave-liveries'
+
+const reg = registrationSlots(design)                       // also works for older records with only bodyID
+for (const slot of Object.values(reg.slots)) {
+  const layout = layoutRegistration(slot, 'N123AW', { surfacePx: [2048, 512], textHeight: reg.textHeight, padding: reg.padding })
+  const shares = paintShares(maskPixels, 2048, 512, design.surfaces[slot.surface], layout.text)   // RGBA from the body mask
+  const style = chooseRegistrationStyle({ colors, shares, backing: 'auto' })
+  // style.textColor, style.backing ('none' | 'panel'), style.panelColor, style.contrast
+  // Draw a rounded panel (layout.panel, radius layout.radius x its height) if style.backing === 'panel',
+  // then the text centered in layout.text, on a decal over slot.rect that is NOT mirrored with the paint.
+}
+```
+
+`backing` is `none` (letters on the paint), `auto` (a panel only when no color reaches a 4.5:1 contrast ratio on the
+paint under the letters) or `panel` (always a small base-color panel hugging the text). The full contract for
+model code, with units and the contrast rule, is in [registration-interface.md](registration-interface.md).
+
 ## Previewing on AvioWeave Hangar models
 
 The gallery shows a design on [AvioWeave Hangar](https://github.com/lewismoten/avioweave-hangar)'s real models when

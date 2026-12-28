@@ -5,12 +5,23 @@
 //      hangar's models can wear (docs/USING.md, "Previewing on AvioWeave Hangar models").
 //   2. Our own simple shapes (shapes.js) for every other case. The gallery always works without the hangar.
 import * as THREE from 'three'
-import { createLiveryMaterial, setLiveryColors, maskSvg, svgToCanvas, bestTextColor } from '../src/index.js'
+import { createLiveryMaterial, setLiveryColors, maskSvg, svgToCanvas, registrationSlots, layoutRegistration, paintShares, chooseRegistrationStyle } from '../src/index.js'
 import { buildAircraft, registrationQuads, faceMesh, FRAMING } from './shapes.js'
 
 const VIEWS = {
   three: [1, 0.55, 1.2], left: [-1, 0.08, 0], right: [1, 0.08, 0], top: [0, 1, 0.0001], bottom: [0, -1, 0.0001], front: [0, 0.15, -1]
 }
+
+// The design with its clean body pictures in place of the original ones (when the site was built with them).
+export function withCleanBody (entry) {
+  const body = entry.assets?.body
+  if (!body?.clean) return entry
+  return { ...entry, assets: { ...entry.assets, body: { ...body, vector: body.clean.vector, mask: body.clean.mask, texture: body.clean.texture } } }
+}
+
+// Letters: a bold sans-serif whose capital letters are about 0.73 of the font size.
+const CAP_HEIGHT = 0.73
+const fontFor = letterPx => `700 ${letterPx / CAP_HEIGHT}px "DejaVu Sans", Arial, sans-serif`
 
 export function createPreview (canvas, { hangarBase = null } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true })
@@ -36,6 +47,8 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
   let current = null
   let hangar = undefined   // undefined = not tried yet, null = not available
   let hangarModel = null
+  const pixelCache = new Map()
+  const measureCtx = document.createElement('canvas').getContext('2d')
 
   function resize () {
     const w = canvas.clientWidth
@@ -82,7 +95,7 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
   async function loadMask (entry, assetName, { catalogURL, built }) {
     const asset = entry.assets[assetName]
     const base = new URL(`${entry.folder}/`, catalogURL)
-    const key = `${entry.id}/${assetName}`
+    const key = `${entry.id}/${assetName}/${asset.mask}`
     if (!maskCache.has(key)) {
       maskCache.set(key, (async () => {
         if (built) {
@@ -136,6 +149,7 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
     const { faces, parts, lines } = buildAircraft(entry, type, { basket: options.basket !== false })
     const masks = {}
     await Promise.all([...new Set(faces.map(f => f.asset))].map(async a => { masks[a] = await loadMask(entry, a, options) }))
+    const regPixels = type === 'airplane' && registration ? await bodyMaskPixels(entry, options) : null
     if (current?.token !== options.token) return
     clear()
     for (const face of faces) {
@@ -158,27 +172,75 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
       const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(lines.flat(2), 3))
       holder.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#c9d1d9' })))
     }
-    if (type === 'airplane') drawRegistration(entry, colors, registration)
+    if (type === 'airplane') drawRegistration(entry, colors, registration, current.selection, regPixels)
     state.using = 'shapes'
   }
 
-  // Registration letters: one small plane per side over the bodyID box, drawn AFTER the paint's mirroring, so the
-  // letters read left to right from outside on both sides.
-  function drawRegistration (entry, colors, text) {
+  // The body mask's pixels, for reading which paints lie under the letters.
+  async function bodyMaskPixels (entry, { catalogURL, built }) {
+    const asset = entry.assets.body
+    const base = new URL(`${entry.folder}/`, catalogURL)
+    const url = new URL(built ? asset.mask : asset.vector, base).href
+    if (!pixelCache.has(url)) {
+      pixelCache.set(url, (async () => {
+        let source
+        if (built) {
+          source = new Image()
+          source.crossOrigin = 'anonymous'
+          source.src = url
+          await source.decode()
+        } else source = await svgToCanvas(maskSvg(await (await fetch(url)).text()), asset.width, asset.height)
+        const c = document.createElement('canvas')
+        c.width = asset.width
+        c.height = asset.height
+        const ctx = c.getContext('2d', { willReadFrequently: true })
+        ctx.drawImage(source, 0, 0, asset.width, asset.height)
+        return { data: ctx.getImageData(0, 0, asset.width, asset.height).data, width: asset.width, height: asset.height }
+      })())
+    }
+    return pixelCache.get(url)
+  }
+
+  // Registration letters (registration slot version 1): one small plane per slot, drawn AFTER the paint's
+  // mirroring so the letters read left to right from outside on both sides. The text color and the backing panel
+  // follow chooseRegistrationStyle() from the paint under the letters.
+  function drawRegistration (entry, colors, text, selection = {}, pixels = null) {
     for (const d of decals) { holder.remove(d.mesh); d.mesh.geometry.dispose(); d.material.map?.dispose(); d.material.dispose() }
     decals = []
     if (!text) return
+    const reg = registrationSlots(entry)
+    const [W, H] = [entry.assets.body.width, entry.assets.body.height]
     for (const quad of registrationQuads(entry)) {
+      const slot = { rect: quad.box }
+      const layout = layoutRegistration(slot, text, {
+        surfacePx: [W, H], textHeight: reg.textHeight, padding: reg.padding,
+        measure: (t, h) => { measureCtx.font = fontFor(h); return measureCtx.measureText(t).width }
+      })
+      const surface = entry.surfaces[`body.${quad.side}`]
+      const shares = pixels ? paintShares(pixels.data, pixels.width, pixels.height, surface, layout.text) : { primary: 0, accent: 0, base: 1 }
+      const style = chooseRegistrationStyle({ colors, shares, backing: selection.backing ?? reg.backing, textColor: selection.textColor ?? reg.textColor, minContrast: reg.minContrast })
+      // A canvas over the whole slot, 2 canvas pixels per picture pixel.
+      const [u0, v0, u1, v1] = quad.box
+      const k = 2
       const canvas2 = document.createElement('canvas')
-      canvas2.width = 1024
-      canvas2.height = 256
+      canvas2.width = Math.round((u1 - u0) * W * k)
+      canvas2.height = Math.round((v1 - v0) * H * k)
       const ctx = canvas2.getContext('2d')
-      ctx.fillStyle = bestTextColor(colors.base, [colors.primary, colors.accent])
-      const size = Math.min(200, 1024 / (text.length * 0.66))
-      ctx.font = `700 ${size}px "DejaVu Sans", Arial, sans-serif`
+      const X = u => (u - u0) * W * k
+      const Y = v => (v - v0) * H * k
+      if (style.backing === 'panel') {
+        const [a, b, c, d] = layout.panel
+        const r = (Y(d) - Y(b)) * layout.radius
+        ctx.fillStyle = style.panelColor
+        ctx.beginPath()
+        ctx.roundRect(X(a), Y(b), X(c) - X(a), Y(d) - Y(b), r)
+        ctx.fill()
+      }
+      ctx.fillStyle = style.textColor
+      ctx.font = fontFor(layout.letterHeightPx * k)
       ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      ctx.fillText(text, 512, 132)
+      ctx.textBaseline = 'alphabetic'
+      ctx.fillText(text, (X(layout.text[0]) + X(layout.text[2])) / 2, Y(layout.text[3]))
       const texture = new THREE.CanvasTexture(canvas2)
       texture.colorSpace = THREE.SRGBColorSpace
       texture.anisotropy = 8
@@ -186,10 +248,22 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
       const mesh = new THREE.Mesh(toGeometry([faceMesh(quad.point, { columns: 8, rows: 8, offset: 0.006 })]), material)
       mesh.name = `registration.${quad.side}`
       mesh.userData.box = quad.box
+      mesh.userData.style = { ...style, layout, shares: { primary: +shares.primary.toFixed(3), accent: +shares.accent.toFixed(3), base: +shares.base.toFixed(3) } }
       holder.add(mesh)
-      decals.push({ mesh, material, side: quad.side })
+      decals.push({ mesh, material, side: quad.side, style })
     }
   }
+
+  async function redrawRegistration () {
+    if (!current || hangarModel || current.selection.type !== 'airplane') return
+    const { entry, selection, options } = current
+    const paint = paintEntry(entry, selection, options)
+    const pixels = selection.registration ? await bodyMaskPixels(paint, options) : null
+    drawRegistration(paint, selection.colors, selection.registration, selection, pixels)
+    render()
+  }
+
+  const paintEntry = (entry, selection, options) => (selection.clean !== false && options.built ? withCleanBody(entry) : entry)
 
   // The hangar: import its public module once; null when it can't be reached.
   async function loadHangar () {
@@ -235,14 +309,15 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
   // Show a design: selection = { type, palette, colors, registration }; options = { catalogURL, built }.
   async function show (entry, selection, options) {
     const token = Symbol('show')
-    current = { entry, selection, token }
+    current = { entry, selection, token, options }
     const opts = { ...options, token }
+    const paint = paintEntry(entry, selection, options)
     const type = selection.type
     state.framing = FRAMING[type]
     state.target.set(...state.framing.target)
     state.distance = state.framing.distance
-    const viaHangar = await showHangar(entry, type, selection, opts)
-    if (!viaHangar && current.token === token) await showShapes(entry, type, selection.colors, selection.registration, opts)
+    const viaHangar = await showHangar(paint, type, selection, opts)
+    if (!viaHangar && current.token === token) await showShapes(paint, type, selection.colors, selection.registration, opts)
     render()
     return state.using
   }
@@ -253,20 +328,24 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
     for (const m of materials) setLiveryColors(m, colors)
     if (plainMaterials.base) plainMaterials.base.color.set(colors.base)
     if (current) current.selection = { ...current.selection, colors }
-    if (current && !hangarModel && current.selection.type === 'airplane') drawRegistration(current.entry, colors, current.selection.registration)
     render()
+    redrawRegistration()
   }
   function setRegistration (text) {
     if (!current) return
     current.selection = { ...current.selection, registration: text }
-    if (hangarModel) hangarModel.setRegistration?.(text)
-    else if (current.selection.type === 'airplane') drawRegistration(current.entry, current.selection.colors, text)
-    render()
+    if (hangarModel) { hangarModel.setRegistration?.(text); render() } else return redrawRegistration()
+  }
+  function setRegistrationStyle ({ backing, textColor } = {}) {
+    if (!current) return
+    current.selection = { ...current.selection, backing, textColor }
+    return redrawRegistration()
   }
 
   resize()
   return {
-    show, setColors, setRegistration, setView, render,
+    show, setColors, setRegistration, setRegistrationStyle, setView, render,
+    registrationInfo: () => decals.map(d => ({ side: d.side, ...d.style })),
     get using () { return state.using },
     get hangarAvailable () { return hangar ? true : hangar === null ? false : undefined },
     loadHangar,

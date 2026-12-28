@@ -41,7 +41,9 @@ name, ID, series or the design's previous motif name, filter by collection and s
 3D. Choose the aircraft type, then **Key colors**, **Colorful** or your own colors (three color pickers, or
 **Shuffle** for a random readable scheme, often on a dark or colored base). For balloons, **Show the basket** turns the (optional) basket on
 or off. Type a registration for airplanes; it is
-lettered in the registration box on both sides and reads correctly on both. **Copy JSON** and **Download** give you
+lettered on top of the paint on both sides and reads correctly on both, in a color picked for contrast, with a
+backing of **None**, **Auto** (a panel only when needed) or **Panel**. Designs show their clean body by default
+(the pattern without the old plain registration area); **Original** shows them as delivered. **Copy JSON** and **Download** give you
 the design and colors; **Send to hangar** shows it in an open AvioWeave Hangar tab.
 
 The 3D view uses [AvioWeave Hangar](https://github.com/lewismoten/avioweave-hangar)'s real models when it can reach
@@ -100,7 +102,7 @@ engines, UV layout and the UV check pattern: [USING.md](docs/USING.md).
 | `findLiveries(catalog, { text, collection, series, aircraftType, batch })` | Search and filter designs. |
 | `resolveSurface(design, key, catalogURL, palette)` | File URLs, size, colors, wrap mode and the display-to-source transform (`sourceUV`, `matrix`) for one face. |
 | `createLiveryMaterial(THREE, { mask, colors, surface })` | A lit three.js material that mixes the three paints from a mask. `setLiveryColors` recolors it. |
-| `bodyIDRect(design, side)`, `registrationPlacement(...)` | Where to letter the registration on each body side. |
+| `registrationSlots`, `layoutRegistration`, `chooseRegistrationStyle`, `paintShares` | Where and how to letter the registration: slots, layout, text color by WCAG contrast, backing panel ([details](docs/registration-interface.md)). |
 | `designPalettes(design, type)` | Key colors, colorful and any other palettes. |
 | `recolorSvg`, `maskSvg`, `svgToCanvas`, `loadMaskCanvas` | Use the SVGs directly (no build step). |
 | `shuffleColors()` | A random, readable color scheme. |
@@ -121,7 +123,9 @@ liveries/<folder>/<asset>.svg                  source art
 liveries/<folder>/<asset>.png                  key colors (sRGB)
 liveries/<folder>/<asset>-mask.png             mask (linear data)
 liveries/<folder>/canopy-strip.png, -mask.png  paraglider canopy over underside
+liveries/<folder>/body-clean.svg, -mask.png    the clean body (no plain registration area), body-clean.png
 liveries/<folder>/thumbs/<type>.webp           256 px picture per aircraft type
+review/registration.html                       every clean body before and after, with its fill score
 src/index.js                                   this library
 templates/<type>/<asset>.svg                   blank drawing templates
 ```
@@ -164,6 +168,7 @@ the repository small.
 | `npm run validate` | Check every design, rendering every mask. |
 | `npm run import -- <zip-or-folder>` | Add a batch. |
 | `npm run catalog` | Rebuild `liveries/catalog.json`. |
+| `npm run derive` | Find each design's plain registration overlay for the clean bodies (`liveries/registration-overlays.json`). |
 | `npm run figures` | Redraw the templates, the UV check livery and the doc diagrams. |
 | `npm run docs` | Copy `examples/` into the docs. |
 | `npm run test:browser -- <url>` | The gallery in Chromium (Playwright). |

@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SCHEMA_VERSION, KEY_COLORS, AIRCRAFT_TYPES, ASSETS, PALETTE_NAMES, CANOPY_STRIP } from '../../src/types.js'
+import { registrationFromBodyID, REGISTRATION_VERSION } from '../../src/registration.js'
 
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const LIVERIES = path.join(REPO, 'liveries')
@@ -41,7 +42,9 @@ export function readBatches (dir = LIVERIES) {
 export function buildCatalog (dir = LIVERIES) {
   const batches = readBatches(dir)
   const order = new Map(batches.map((batch, i) => [batch.id, i]))
-  const liveries = designFolders(dir).map(folder => ({ ...readJson(path.join(dir, folder, 'livery.json')), folder }))
+  const overlaysFile = path.join(dir, 'registration-overlays.json')
+  const overlays = fs.existsSync(overlaysFile) ? readJson(overlaysFile) : {}
+  const liveries = designFolders(dir).map(folder => withRegistration({ ...readJson(path.join(dir, folder, 'livery.json')), folder }, overlays))
   liveries.sort((a, b) => (order.get(a.batch) ?? 999) - (order.get(b.batch) ?? 999) || a.id.localeCompare(b.id))
   return {
     schemaVersion: SCHEMA_VERSION,
@@ -50,9 +53,23 @@ export function buildCatalog (dir = LIVERIES) {
     assets: ASSETS,
     types: AIRCRAFT_TYPES,
     canopyStrip: CANOPY_STRIP,
+    registrationVersion: REGISTRATION_VERSION,
     batches: batches.map(batch => ({ ...batch, count: liveries.filter(entry => entry.batch === batch.id).length })),
     liveries
   }
+}
+
+// Catalog-only additions (livery.json files stay as delivered):
+//   registration          the registration slots (docs/FORMAT.md, "Registration slots"), made from bodyID
+//   assets.body.clean     the clean body pictures (the pattern without the plain registration area), made by the
+//                         build from body.svg minus the overlay recorded in registration-overlays.json
+export function withRegistration (record, overlays = {}) {
+  if (!record.bodyID) return record
+  const out = { ...record, registration: registrationFromBodyID(record.bodyID) }
+  if (overlays[record.id] && record.assets?.body) {
+    out.assets = { ...record.assets, body: { ...record.assets.body, clean: { vector: 'body-clean.svg', texture: 'body-clean.png', mask: 'body-clean-mask.png' } } }
+  }
+  return out
 }
 
 // The catalog text: readable header, then one design per line (keeps the file small and diffs readable).

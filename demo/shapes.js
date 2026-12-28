@@ -25,6 +25,8 @@
 //   checks with 3D vectors that the result obeys the viewing rules (outside view, nose up from above and below, roof
 //   up from the side, pilot's left and right), so a wrong screenEdges in a design shows up as a failed test.
 
+import { registrationSlots } from '../src/registration.js'
+
 const TAU = 2 * Math.PI
 const lerp = (a, b, t) => a + (b - a) * t
 const mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]
@@ -658,8 +660,9 @@ export function displayPoint (key, surface, instance = 0) {
 // Where the registration goes on each body side (airplane only): the bodyID box mapped onto the body face.
 export function registrationQuads (entry) {
   if (!entry.types?.airplane && !entry.surfaces?.['body.left']) return []
+  const { slots } = registrationSlots(entry)
   return ['left', 'right'].map(side => {
-    const box = entry.bodyID?.[side]
+    const box = slots[`body.${side}`]?.rect
     if (!box) return null
     const point = displayPoint(`body.${side}`, entry.surfaces[`body.${side}`])
     const [u0, v0, u1, v1] = box

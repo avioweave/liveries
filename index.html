@@ -51,7 +51,21 @@
     </fieldset>
     <fieldset>
       <legend id="details-legend">Registration</legend>
-      <input id="registration" maxlength="8" value="NAVIO" spellcheck="false" aria-label="Registration">
+      <div id="registration-row" class="reg-row">
+        <input id="registration" maxlength="8" value="NAVIO" spellcheck="false" aria-label="Registration">
+        <select id="text-color" aria-label="Registration text color" title="Text color: automatic picks the best contrast">
+          <option value="auto">Auto color</option><option value="primary">Primary</option><option value="accent">Accent</option>
+          <option value="base">Base</option><option value="#111111">Black</option><option value="#FFFFFF">White</option>
+        </select>
+      </div>
+      <div id="backing-row" class="reg-row">
+        <div id="backing" class="segmented three" title="Backing behind the registration">
+          <button type="button" data-backing="none" title="Letters straight on the paint">None</button>
+          <button type="button" data-backing="auto" title="A panel only when the letters would be hard to read">Auto</button>
+          <button type="button" data-backing="panel" title="Always a small panel in the base color">Panel</button>
+        </div>
+        <label class="note" title="Show the design as delivered, with its plain registration area"><input type="checkbox" id="original"> Original</label>
+      </div>
       <p id="registration-note" class="note">Drawn in the registration box on both body sides.</p>
       <label id="basket-row" class="note" hidden><input type="checkbox" id="basket" checked> Show the basket (optional: games may bring their own)</label>
     </fieldset>

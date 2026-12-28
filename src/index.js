@@ -2,7 +2,7 @@
 // plus the tools to load, search and render them. Plain ES modules, no dependencies; the three.js helpers take
 // THREE as an argument. Start with README.md; the format is specified in docs/FORMAT.md.
 
-export const VERSION = '0.1.1'
+export const VERSION = '0.1.2'
 
 export {
   SCHEMA_VERSION, KEY_COLORS, MASK_COLORS, PAINTS, PALETTE_NAMES, ASSETS, AIRCRAFT_TYPES, TYPE_NAMES,
@@ -11,7 +11,7 @@ export {
 export { loadCatalog, normalizeCatalog, designTypes, findLiveries, searchText, distinctValues, designPalettes, sameColors } from './catalog.js'
 export { resolveSurface, displayToSource, surfaceMatrix, threeTextureMatrix, displayedEdges, edgeAt, mirrorKey } from './surfaces.js'
 export { createLiveryMaterial, setLiveryColors, prepareMaskTexture } from './material.js'
-export { bodyIDRect, registrationPlacement } from './registration.js'
+export { bodyIDRect, registrationPlacement, registrationSlots, registrationFromBodyID, layoutRegistration, paintShares, worstContrast, chooseRegistrationStyle, REGISTRATION_VERSION, REGISTRATION_DEFAULTS, BACKINGS } from './registration.js'
 export { recolorSvg, maskSvg, svgPaintReport, svgToCanvas, loadMaskCanvas } from './svg.js'
 export {
   hexToRgb, rgbToHex, srgbToLinear, linearToSrgb, hexToLinear, mixPaint, luminance, contrastRatio, readableOn,

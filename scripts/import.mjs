@@ -124,6 +124,11 @@ export async function importBatch (source, options = {}) {
         })
       }
       writeJson(path.join(into, 'batches.json'), batches)
+      // Record the plain registration overlay of each new airplane design, for its clean body.
+      if (path.resolve(into) === path.resolve(LIVERIES)) {
+        const { deriveOverlays } = await import('./derive-clean-bodies.mjs')
+        await deriveOverlays({ ids: accepted.filter(r => r.record.bodyID).map(r => r.record.id) })
+      }
       writeCatalog(into)
     }
     return { source, into, dryRun: Boolean(options.dryRun), skipPixels: Boolean(options.skipPixels), topLevel, results }

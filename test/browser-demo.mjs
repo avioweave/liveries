@@ -113,6 +113,35 @@ if (!expectHangar) {
   }
 }
 
+// Clean body by default; Original shows the delivered picture. Backing none / auto / panel and contrast.
+{
+  const masks = () => page.evaluate(() => performance.getEntriesByType('resource').map(r => r.name).filter(n => /\/body(-clean)?-mask\.png$/.test(n)))
+  check('the clean body mask is used by default', (await masks()).some(n => n.endsWith('body-clean-mask.png')))
+  await page.check('#original')
+  await waitShown()
+  check('Original shows the delivered body mask', (await masks()).some(n => /C02-[^/]+\/body-mask\.png$/.test(n)))
+  await page.uncheck('#original')
+  await waitShown()
+  if (!expectHangar) {
+    await page.fill('#registration', 'N0AVW')
+    const info = async backing => { await page.click(`#backing [data-backing=${backing}]`); await page.waitForTimeout(300); return page.evaluate(() => window.paintFactory.preview.registrationInfo()) }
+    const panel = await info('panel')
+    check('backing panel draws a panel on both sides', panel.length === 2 && panel.every(s => s.backing === 'panel' && s.panelColor), JSON.stringify(panel.map(s => [s.backing, s.textColor, s.contrast])))
+    check('panel text reaches 4.5:1 on the base color', panel.every(s => s.contrast >= 4.5))
+    const none = await info('none')
+    check('backing none letters straight on the paint', none.every(s => s.backing === 'none'), JSON.stringify(none.map(s => [s.textColor, s.contrast])))
+    const auto = await info('auto')
+    check('backing auto: 4.5:1 on the paint, or a panel', auto.every(s => (s.backing === 'none' && s.contrast >= 4.5) || s.backing === 'panel'), JSON.stringify(auto.map(s => [s.backing, s.textColor, s.contrast])))
+    const note = await page.textContent('#registration-note')
+    check('the note reports color and contrast', /contrast [\d.]+:1/.test(note), note)
+    await page.selectOption('#text-color', '#FFFFFF')
+    await page.waitForTimeout(300)
+    check('the text color override wins', (await page.evaluate(() => window.paintFactory.preview.registrationInfo())).every(s => s.textColor === '#FFFFFF'))
+    await page.selectOption('#text-color', 'auto')
+    await page.waitForTimeout(200)
+  }
+}
+
 // Palettes, pickers, shuffle.
 await page.click('#palettes [data-palette=colorful]')
 const colorful = await page.evaluate(() => window.paintFactory.state)

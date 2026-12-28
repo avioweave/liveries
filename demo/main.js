@@ -18,11 +18,33 @@ const hangarBase = hangarParam === 'off' ? null : new URL(hangarParam || '../avi
 const state = {
   catalog: null, catalogURL: null, built: false, list: [], entry: null,
   type: TYPE_NAMES_OR(params.get('type')), palette: 'default', colors: { ...KEY_COLORS },
-  registration: (params.get('registration') || 'NAVIO').toUpperCase()
+  registration: (params.get('registration') || 'NAVIO').toUpperCase(),
+  backing: ['none', 'auto', 'panel'].includes(params.get('backing')) ? params.get('backing') : 'auto',
+  textColor: 'auto',
+  original: params.get('body') === 'original'
+}
+// The text color override: 'auto', a paint name (follows the colors) or a fixed #RRGGBB.
+const textColorValue = () => (['primary', 'accent', 'base'].includes(state.textColor) ? state.colors[state.textColor] : state.textColor)
+const registrationStyle = () => ({ backing: state.backing, textColor: textColorValue(), clean: !state.original })
+function renderBacking () {
+  for (const b of $('backing').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.backing === state.backing))
+  $('original').checked = state.original
+}
+function showRegistrationNote (info) {
+  if (state.type !== 'airplane') return
+  if (!info?.length) { $('registration-note').textContent = state.registration ? 'Drawn by the hangar model.' : 'Type a registration to letter it on both body sides.'; return }
+  const s = info[0]
+  $('registration-note').textContent = `${s.textColor} letters${s.backing === 'panel' ? ' on a base-color panel' : ' on the paint'}, contrast ${s.contrast}:1${s.contrast < 4.5 ? ' (low)' : ''}.`
 }
 function TYPE_NAMES_OR (value) { return Object.keys(AIRCRAFT_TYPES).includes(value) ? value : 'airplane' }
 
 const preview = createPreview($('view'), { hangarBase })
+const restyle = async () => { await preview.setRegistrationStyle(registrationStyle()); showRegistrationNote(preview.registrationInfo()) }
+{
+  // Colors change the automatic text color (and a paint-named override), so restyle after every recolor.
+  const setColors = preview.setColors
+  preview.setColors = (colors, palette) => { setColors(colors, palette); restyle() }
+}
 window.paintFactory = { state, preview }   // for tests and the curious
 
 // The built site has catalog.json beside this page (PNG masks and thumbnails); the repository has only the SVGs.
@@ -114,7 +136,8 @@ function renderDesign () {
   $('registration-note').textContent = airplane ? 'Drawn in the registration box on both body sides.' : 'Registration boxes exist on airplanes only.'
   const balloon = state.type === 'balloon'
   $('details-legend').textContent = balloon ? 'Basket' : 'Registration'
-  $('registration').hidden = balloon
+  $('registration-row').hidden = balloon
+  $('backing-row').hidden = !airplane
   $('registration-note').hidden = balloon
   $('basket-row').hidden = !balloon
 }
@@ -127,7 +150,8 @@ async function show () {
   url.searchParams.set('type', state.type)
   history.replaceState(null, '', url)
   $('status').textContent = 'Loading...'
-  const using = await preview.show(state.entry, { type: state.type, palette: state.palette, colors: state.colors, registration: state.registration }, { catalogURL: state.catalogURL, built: state.built, basket: $('basket').checked })
+  const using = await preview.show(state.entry, { type: state.type, palette: state.palette, colors: state.colors, registration: state.registration, ...registrationStyle() }, { catalogURL: state.catalogURL, built: state.built, basket: $('basket').checked })
+  showRegistrationNote(preview.registrationInfo())
   $('status').textContent = using.startsWith('hangar:')
     ? `Shown on AvioWeave Hangar's ${using.slice(7)[0].toUpperCase()}${using.slice(8)} model.`
     : `Shown on a simple ${state.type} shape${preview.hangarAvailable ? ' (no hangar model wears this type yet)' : ''}.`
@@ -150,7 +174,8 @@ function selectionDocument () {
   const files = {}
   for (const key of e.types[state.type]) {
     const asset = e.assets[e.surfaces[key].asset]
-    files[e.surfaces[key].asset] = { vector: new URL(asset.vector, base).href, mask: new URL(asset.mask, base).href, texture: new URL(state.palette === 'colorful' ? asset.colorful : asset.texture, base).href }
+    files[e.surfaces[key].asset] = { vector: new URL(asset.vector, base).href, mask: new URL(asset.mask, base).href, texture: state.palette === 'default' ? new URL(asset.texture, base).href : null }
+    if (asset.clean && !state.original) Object.assign(files[e.surfaces[key].asset], { vector: new URL(asset.clean.vector, base).href, mask: new URL(asset.clean.mask, base).href, texture: state.palette === 'default' ? new URL(asset.clean.texture, base).href : null })
   }
   return {
     format: 'avioweave-livery-choice',
@@ -161,6 +186,9 @@ function selectionDocument () {
     palette: state.palette,
     colors: { ...state.colors },
     registration: state.type === 'airplane' ? state.registration : undefined,
+    backing: state.type === 'airplane' ? state.backing : undefined,
+    textColor: state.type === 'airplane' ? textColorValue() : undefined,
+    body: state.original ? 'original' : 'clean',
     catalog: state.catalogURL,
     livery: new URL('livery.json', base).href,
     surfaces: e.types[state.type],
@@ -185,8 +213,13 @@ function wire () {
   $('shuffle').addEventListener('click', () => { applyPalette('custom', shuffleColors()); preview.setColors(state.colors, 'custom') })
   $('registration').addEventListener('input', () => {
     state.registration = $('registration').value.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 8)
-    preview.setRegistration(state.registration)
+    preview.setRegistration(state.registration)?.then?.(() => showRegistrationNote(preview.registrationInfo()))
   })
+  for (const button of $('backing').querySelectorAll('button')) {
+    button.addEventListener('click', () => { state.backing = button.dataset.backing; renderBacking(); restyle() })
+  }
+  $('text-color').addEventListener('change', () => { state.textColor = $('text-color').value; restyle() })
+  $('original').addEventListener('change', () => { state.original = $('original').checked; show() })
   for (const button of $('views').querySelectorAll('button')) button.addEventListener('click', () => preview.setView(button.dataset.view))
   $('copy').addEventListener('click', async () => {
     const text = JSON.stringify(selectionDocument(), null, 2)
@@ -206,7 +239,7 @@ function wire () {
     flash(`Downloaded ${a.download}.`)
   })
   $('send').addEventListener('click', () => {
-    const message = sendSelection({ id: state.entry.id, type: state.type, palette: state.palette, colors: state.colors, registration: state.type === 'airplane' ? state.registration : '', catalog: state.catalogURL })
+    const message = sendSelection({ id: state.entry.id, type: state.type, palette: state.palette, colors: state.colors, registration: state.type === 'airplane' ? state.registration : '', backing: state.backing, textColor: textColorValue(), body: state.original ? 'original' : 'clean', catalog: state.catalogURL })
     window.paintFactory.lastSent = message
     flash(`Sent ${message.id} (${message.type}, ${message.palette === 'default' ? 'key colors' : message.palette}) to open hangar tabs.`)
   })
@@ -226,6 +259,7 @@ async function start () {
   $('registration').value = state.registration
   if (params.get('q')) $('search').value = params.get('q')
   wire()
+  renderBacking()
   renderTypes()
   renderList()
   const first = state.catalog.liveries.find(e => e.id === (params.get('id') || '').toUpperCase()) ?? state.catalog.liveries[0]

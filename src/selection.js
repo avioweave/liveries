@@ -15,7 +15,7 @@ export const SELECTION_KEY = 'avioweave.livery.selection'
 const HEX = /^#[0-9a-fA-F]{6}$/
 
 // Build a clean selection message (throws on a bad id or type).
-export function makeSelection ({ id, type = 'airplane', palette = 'default', colors = null, registration = '', catalog = null } = {}) {
+export function makeSelection ({ id, type = 'airplane', palette = 'default', colors = null, registration = '', catalog = null, backing = null, textColor = null, body = null } = {}) {
   if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,32}$/.test(id)) throw new TypeError(`Selection needs a design id, got ${JSON.stringify(id)}`)
   if (!TYPE_NAMES.includes(type)) throw new RangeError(`Unknown aircraft type "${type}"`)
   const message = { id, type, palette: palette === 'key' ? 'default' : palette }
@@ -26,6 +26,11 @@ export function makeSelection ({ id, type = 'airplane', palette = 'default', col
   }
   const reg = String(registration || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 8)
   if (reg) message.registration = reg
+  // Registration style (registration slot version 1): backing 'none' | 'auto' | 'panel', textColor 'auto' or #RRGGBB.
+  if (['none', 'auto', 'panel'].includes(backing)) message.backing = backing
+  if (textColor && (textColor === 'auto' || HEX.test(textColor))) message.textColor = textColor === 'auto' ? 'auto' : textColor.toUpperCase()
+  // Which body picture: 'clean' (the default: pattern without the plain registration area) or 'original'.
+  if (body === 'clean' || body === 'original') message.body = body
   if (catalog) message.catalog = String(catalog)
   message.sentAt = new Date().toISOString()
   return message

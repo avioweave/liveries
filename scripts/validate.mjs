@@ -47,6 +47,16 @@ for (const { record, errors, warnings } of checked) {
   for (const e of errors) console.log(`${record.id} ERROR ${e.code}: ${e.message}`)
   if (errors.length) failed++
 }
+// Clean bodies: every airplane design needs its overlay recorded (npm run derive), and it must still be in body.svg.
+const { readOverlays } = await import('./derive-clean-bodies.mjs')
+const overlays = readOverlays()
+for (const { folder, record } of checked) {
+  if (!record.bodyID || !record.assets?.body) continue
+  const o = overlays[record.id]
+  if (!o) { console.log(`${record.id} warning W_NO_CLEAN_BODY: no registration overlay recorded; run npm run derive (or draw the body without a plain registration area)`); continue }
+  const svg = fs.readFileSync(path.join(folder, record.assets.body.vector), 'utf8')
+  if (svg.split(o.element).length !== 2) { console.log(`${record.id} ERROR E_CLEAN_BODY: the recorded overlay is not exactly once in body.svg; run npm run derive -- ${record.id}`); failed++ }
+}
 const catalogFile = path.join(LIVERIES, 'catalog.json')
 if (!wanted.size && (!fs.existsSync(catalogFile) || fs.readFileSync(catalogFile, 'utf8') !== catalogText())) {
   console.log('ERROR E_CATALOG_STALE: liveries/catalog.json is out of date; run npm run catalog')

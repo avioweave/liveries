@@ -52,8 +52,11 @@ type". You never draw mirrored copies: the left and right sides reuse one pictur
 1. **Fill the whole rectangle.** Start with a full-size base rectangle; no transparency anywhere.
 2. **Only three paints.** Every fill and stroke uses `var(--primary,#D71928)`, `var(--accent,#1548AC)` or
    `var(--base,#FFFFFF)` (in a `style` attribute). No other colors, gradients, opacity, filters, images or text.
-3. **Keep the registration box plain.** On `body.svg` the area from U 0.46 to 0.81 and V 0.23 to 0.73 stays base
-   (that is where the registration is lettered). The box is outlined in the body template.
+3. **Let the pattern run through the registration box.** On `body.svg` the area from U 0.46 to 0.81 and V 0.23 to
+   0.73 is where the registration is lettered, but models draw the letters ON TOP in a contrasting color (with a
+   small panel when needed; see [FORMAT.md](FORMAT.md#registration-slots-registration-version-1)). Do not leave it
+   plain: a big empty area reads as a white slab on the model. Simple, calm paint there reads best. (The first
+   batch did leave it plain; the build makes clean bodies for those.) The box is outlined in the body template.
 4. **No windows, outlines, numbers or hardware.** Those belong to the 3D model.
 5. **Nose and body are one side.** `nose.svg` (768 wide) then `body.svg` (2048 wide) make one continuous 2816 x 512
    side picture, same height; stripes must line up at the join.
@@ -154,6 +157,8 @@ are listed but do not reject it, so nothing odd goes unnoticed.
 | `W_EXTRA_SURFACE` / `W_EXTRA_ASSET` / `W_EXTRA_PALETTE` | warning | Something not used by any listed type. |
 | `W_FILE_NAME` | warning | A file is not named the usual way (`wing.svg`, `wing.png`, `wing-colorful.png`, `wing-mask.png`). |
 | `W_BODYID_MIRROR` | warning | The right registration box is not the mirror of the left. |
+| `W_NO_CLEAN_BODY` | warning (validate) | No plain registration overlay is recorded for an airplane design. Fine when the body has no plain area (the new rule); otherwise run `npm run derive`. |
+| `E_CLEAN_BODY` | error (validate) | The recorded overlay is no longer exactly once in body.svg. Run `npm run derive -- <ID>`. |
 | `W_LAYOUT` | warning | `layout` is missing a part or differs from the usual values. |
 | `W_SVG_NO_BASE` | warning | An SVG never uses the base paint. |
 | `W_WRAP_SEAM` | warning | A repeating picture's first and last columns differ: a seam will show. |
@@ -178,8 +183,8 @@ Paint with exactly three colors and nothing else, as CSS variables with these fa
   base    = style="fill:var(--base,#FFFFFF)"     (white, the background; start with a full-size base rectangle)
 No other colors, no gradients, no transparency, no text, no images, no windows, outlines, numbers or hardware.
 
-Leave room for the aircraft's identity: on body.svg keep the area from 46% to 81% across and 23% to 73% down plain
-white (the registration goes there), and leave clear white areas elsewhere for a name.
+The registration is lettered on top of body.svg in the area from 46% to 81% across and 23% to 73% down: keep the
+pattern going there (no plain white panel), preferably calm and simple so letters stay readable.
 
 Surfaces (stored orientation: left, right, top, bottom edges):
   Airplane
@@ -216,7 +221,7 @@ Put the SVGs in a folder with a copied `livery.json` (above), then run `npm run 
 - [ ] Every SVG is the exact size from the table and fills the whole rectangle.
 - [ ] Only `var(--primary)`, `var(--accent)` and `var(--base)` paints, with the key colors as fallbacks.
 - [ ] The guides group is deleted; no text, images, gradients, opacity or filters.
-- [ ] The registration box on `body.svg` is plain base paint.
+- [ ] The pattern continues through the registration box on `body.svg` (no plain panel there).
 - [ ] Nose and body line up at the join; the door matches the cabin crop; wingtips match the canopy quarters.
 - [ ] Gore, skirt and basket match at their left and right edges.
 - [ ] `livery.json` has a new unique `id`, a `name`, `collection`, `series` and a colorful palette per type.

@@ -7,10 +7,10 @@ import { displayedEdges, mirrorKey } from './surfaces.js'
 export const ID_PATTERN = /^[A-Z]{1,4}[0-9]{2,4}$/
 const HEX = /^#[0-9a-fA-F]{6}$/
 const KNOWN_FIELDS = new Set(['id', 'name', 'orientation', 'collection', 'series', 'sourceName', 'sourceFile', 'colors',
-  'assets', 'surfaces', 'coordinates', 'mask', 'bodyID', 'version', 'types', 'aircraftPalettes', 'layout', 'batch',
+  'assets', 'surfaces', 'coordinates', 'mask', 'bodyID', 'registration', 'version', 'types', 'aircraftPalettes', 'layout', 'batch',
   'folder', 'description'])
 const KNOWN_SURFACE_FIELDS = new Set(['asset', 'flipU', 'flipV', 'rotationDegrees', 'screenEdges', 'wrapU', 'instances'])
-const KNOWN_ASSET_FIELDS = new Set(['width', 'height', 'texture', 'mask', 'vector', 'colorful', 'paletteSource'])
+const KNOWN_ASSET_FIELDS = new Set(['width', 'height', 'texture', 'mask', 'vector', 'colorful', 'paletteSource', 'clean'])
 const isColors = c => Boolean(c) && ['primary', 'accent', 'base'].every(k => HEX.test(c[k] ?? ''))
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 

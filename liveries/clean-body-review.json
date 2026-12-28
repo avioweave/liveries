@@ -1,5 +1,5 @@
 {
- "about": "Lewis's review of the clean bodies (review/registration.html). Coordinates are in body.svg units (x 0-100 nose to tail on the left side, y 0-40 top to bottom). 'kept' = the questioned feature also appears where the art was always visible, so the clean body keeps it; 'fixed' = corrected by liveries/<folder>/body.clean-fix.svg inside the old plain area only. Approved without change: O12, UV01, C27, O25.",
+ "about": "Lewis's review of the clean bodies (review/registration.html). Coordinates are in body.svg units (x 0-100 nose to tail on the left side, y 0-40 top to bottom). 'kept' = the questioned feature also appears where the art was always visible, so the clean body keeps it; 'revised' = the design itself was changed (see its revisions); 'fixed' = corrected by liveries/<folder>/body.clean-fix.svg inside the old plain area only. Approved without change: O12, UV01, C27, O25.",
  "designs": {
   "O09": {
    "outcome": "fixed",
@@ -32,9 +32,9 @@
    "note": "fixed: the middle blue stripe (y 19-22.8) had a white gap at x 36.9-42.4 where the front and mirrored halves stop short; elsewhere (canopy, underside) the stripe runs unbroken. The gap is closed."
   },
   "O32": {
-   "outcome": "kept",
+   "outcome": "revised",
    "question": "A heart at lower left has a third, pointy hump; make it a proper heart.",
-   "note": "kept: it is a heart merged with its mirror image (the blue heart at the seam, x 33-47, y 22-39). The same three-humped merged heart appears at the center of the skirt (small red heart) and two merged hearts at the center of the canopy and underside."
+   "note": "revised: Lewis asked to \"remove the middle hump from all hearts in this case.\" The design itself is now revision 2: the merged heart on the body fold (x 40, y 31) and the 12 others on the skirt, basket, gore, canopy and underside are single upright hearts. The earlier finding still stands: the same merged heart appeared on the skirt and canopy, so it was a design-wide fold effect, not just under the box."
   },
   "C32": {
    "outcome": "kept",

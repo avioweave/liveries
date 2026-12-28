@@ -186,6 +186,10 @@ and, in the second delivery ("Fleet", format version 2), extended to helicopter,
   (`docs/social-preview.jpg`), which Lewis Moten made with ChatGPT: the yellow plane (red lightning bolt,
   checkered fin) and the dark blue plane (cyan and lime shards, mosaic fin), drawn as SVG for every aircraft type by
   `scripts/make-preview-designs.mjs`. The preview's colors are their colorful palettes.
+- **Revisions:** O32 Sweetheart is at revision 2. Lewis Moten asked to "remove the middle hump from all hearts in
+  this case": hearts that merged with their mirror image on a fold became single upright hearts. Each design's
+  `revisions` say what changed and why; the delivered art is in git history and fingerprinted in
+  `liveries/delivered-svgs.json`.
 - `sourceName` and `sourceFile` keep each design's original name and file; `batches.json` records each delivery.
 - The UV check pattern (UV01), the templates and the diagrams were drawn for this repository.
 - three.js (`demo/vendor/`) is MIT licensed by the three.js authors; see `demo/vendor/three-LICENSE`.

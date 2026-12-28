@@ -62,7 +62,7 @@ test('clean fixes: each one is reviewed, holds only key-color shapes, and change
   const { width: w, height: h } = catalog.liveries[0].assets.body
   assert.deepEqual(fixedDesigns.map(e => e.id).sort(), Object.keys(review).filter(id => review[id].outcome === 'fixed').sort(), 'fix files and review notes agree')
   for (const [id, r] of Object.entries(review)) {
-    assert.ok(['kept', 'fixed', 'approved'].includes(r.outcome), id)
+    assert.ok(['kept', 'fixed', 'approved', 'revised'].includes(r.outcome), id)
     assert.ok(r.note.startsWith(`${r.outcome}: `), `${id}: the note starts with its outcome`)
     if (r.outcome === 'kept') assert.match(r.note, /appear|visible/, `${id}: says where the kept feature appears`)
   }

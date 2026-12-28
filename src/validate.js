@@ -8,7 +8,7 @@ export const ID_PATTERN = /^[A-Z]{1,4}[0-9]{2,4}$/
 const HEX = /^#[0-9a-fA-F]{6}$/
 const KNOWN_FIELDS = new Set(['id', 'name', 'orientation', 'collection', 'series', 'sourceName', 'sourceFile', 'colors',
   'assets', 'surfaces', 'coordinates', 'mask', 'bodyID', 'registration', 'version', 'types', 'aircraftPalettes', 'layout', 'batch',
-  'folder', 'description'])
+  'folder', 'description', 'revision', 'revisions'])
 const KNOWN_SURFACE_FIELDS = new Set(['asset', 'flipU', 'flipV', 'rotationDegrees', 'screenEdges', 'wrapU', 'instances'])
 const KNOWN_ASSET_FIELDS = new Set(['width', 'height', 'texture', 'mask', 'vector', 'colorful', 'paletteSource', 'clean'])
 const isColors = c => Boolean(c) && ['primary', 'accent', 'base'].every(k => HEX.test(c[k] ?? ''))
@@ -30,6 +30,17 @@ export function validateLivery (record, { existingIds = new Set(), fileExists } 
   for (const field of Object.keys(record)) if (!KNOWN_FIELDS.has(field)) warn('W_UNKNOWN_FIELD', `unknown field "${field}" is kept but not used`)
   if (record.version === undefined) fail('E_VERSION', `"version" is missing; this is format version ${SCHEMA_VERSION} (a design without "types" is the older version 1 format)`)
   else if (record.version !== SCHEMA_VERSION) fail('E_VERSION', `version ${record.version} is not supported; expected ${SCHEMA_VERSION}`)
+  // Design revisions: revision counts changes to the art (1 = as delivered, so it may be left out); revisions lists
+  // each change with the request and the pictures it touched.
+  if (record.revision !== undefined && !(Number.isInteger(record.revision) && record.revision >= 1)) fail('E_REVISION', 'revision must be a whole number from 1 (1 = as delivered)')
+  if (record.revisions !== undefined) {
+    const list = Array.isArray(record.revisions) ? record.revisions : []
+    if (!list.length) fail('E_REVISION', 'revisions must be a non-empty list')
+    for (const r of list) {
+      if (!Number.isInteger(r.revision) || r.revision < 2 || !r.date || !r.change || !Array.isArray(r.changed) || !r.changed.length) fail('E_REVISION', `each revision needs revision (2 or more), date, change and changed (the picture files): ${JSON.stringify(r).slice(0, 120)}`)
+    }
+    if (list.length && list.at(-1).revision !== record.revision) fail('E_REVISION', `revision ${record.revision} does not match the last entry in revisions (${list.at(-1).revision})`)
+  } else if (record.revision > 1) fail('E_REVISION', `revision ${record.revision} needs a revisions list saying what changed`)
   if (record.id !== undefined) {
     if (!ID_PATTERN.test(String(record.id))) fail('E_ID_FORMAT', `ID "${record.id}" should be 1-4 capital letters and 2-4 digits, like C01 or O45`)
     if (existingIds.has(record.id)) fail('E_ID_DUPLICATE', `ID "${record.id}" is already used`)

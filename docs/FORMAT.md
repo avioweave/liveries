@@ -306,7 +306,9 @@ Every design folder has one `livery.json`. File names inside it are relative to 
 | `series` | string | yes | A smaller group inside a collection. | `"Stripes and cuffs"` |
 | `sourceName` | string | no | The design's original name (kept from the source). | `"Pinstripe"` |
 | `sourceFile` | string | no | The original file name (kept from the source). | `"01-Pinstripe.svg"` |
-| `version` | number | yes | Format version of the record: `2`. | `2` |
+| `version` | number | yes | Format version of the record: `2`. Not the design's revision. | `2` |
+| `revision` | number | no | The design's revision: `1` (or left out) as delivered, raised each time the art itself changes. | `2` |
+| `revisions` | list | with `revision` above 1 | One entry per change: `revision`, `date`, `requestedBy`, `request`, `change` (what was done) and `changed` (the picture files). Earlier art stays in git history; `liveries/delivered-svgs.json` keeps the delivered fingerprints. | see O32 |
 | `colors` | object | yes | The default paints, `{ primary, accent, base }` as `#RRGGBB`: the key colors. | `{"primary":"#D71928","accent":"#1548AC","base":"#FFFFFF"}` |
 | `types` | object | yes | Aircraft type -> the surface keys this design paints for it. | `{"airplane":["wing.left.top", ...], ...}` |
 | `aircraftPalettes` | object | yes | Aircraft type -> named palettes. `default` (key colors) and `colorful` are required; more names may be added. | `{"airplane":{"default":{...},"colorful":{"primary":"#00695C","accent":"#FFAD05","base":"#FFFFFF"}}}` |

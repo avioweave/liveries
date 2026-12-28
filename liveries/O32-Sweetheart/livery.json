@@ -7,6 +7,24 @@
   "sourceName": "Hearts",
   "sourceFile": "32-Hearts.svg",
   "version": 2,
+  "revision": 2,
+  "revisions": [
+    {
+      "revision": 2,
+      "date": "2026-12-28",
+      "requestedBy": "Lewis Moten",
+      "request": "remove the middle hump from all hearts in this case.",
+      "change": "Hearts that crossed a mirror fold merged with their own mirror image into a shape with three humps. Each merged pair is now one upright heart standing on the fold, sized to fit the shape that was visible, so it is its own mirror image: 13 hearts in 6 pictures. Made with scripts/unmerge-seam-hearts.mjs; revision 1 (as delivered) is in git history.",
+      "changed": [
+        "basket.svg",
+        "body.svg",
+        "canopy.svg",
+        "gore.svg",
+        "skirt.svg",
+        "underside.svg"
+      ]
+    }
+  ],
   "orientation": "Use an exterior view. Nose up for overhead and underside views. Left and right use the pilot perspective. For side views keep the aircraft upright.",
   "colors": {
     "primary": "#D71928",

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.6
+
+- **O32 Sweetheart revision 2.** Lewis Moten asked to "remove the middle hump from all hearts in this case": hearts
+  that crossed a mirror fold merged with their own mirror image into a three-humped shape. Each merged pair is now
+  one upright heart standing on the fold, sized to the shape that was visible: 13 hearts in 6 pictures (body 1,
+  canopy 1, underside 1, skirt 3, basket 3, gore 4). Made with `scripts/unmerge-seam-hearts.mjs`; revision 1 is in
+  git history.
+- New design fields `revision` and `revisions` (FORMAT.md; validator error `E_REVISION`). `version` stays the format
+  version.
+- `liveries/delivered-svgs.json` fingerprints every design's delivered SVGs; `test/delivered-art.test.mjs` checks
+  they are byte-identical, exempting only the pictures a revision names (O32's six, listed in the test).
+- Batches and the clean-body review record the revision (outcome `revised`). Lewis has reviewed all 91 clean bodies.
+
 ## 0.1.5
 
 - Gallery: "Original" now removes `body.clean` from the design it hands to the model. AvioWeave Hangar 0.6.2 follows

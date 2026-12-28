@@ -1,0 +1,307 @@
+{
+ "about": "SHA-256 of every design's SVGs as delivered (batch B1 from AvioWeave-Fleet.zip, B2 and TOOLS as first committed). test/delivered-art.test.mjs checks that each design's SVGs are still byte-identical, except the pictures a revision in its livery.json names in 'changed'. 'all' hashes the sorted list of 'file:sha256' lines; 'files' is kept for revised designs so their unchanged pictures are checked one by one.",
+ "designs": {
+  "C01-Running-Stitch": {
+   "all": "5b18eaaa9d296135f0fc7c68b967d914864bdd9135665b69ee193a1ade8b9c22"
+  },
+  "C02-Spearpoint": {
+   "all": "c149e2c86a5c690f090dce7399b17c8c80eea7c1450d59ac378f367550af73de"
+  },
+  "C03-Stair-Stitch": {
+   "all": "c8244eb037fd7e7e50430cd1c33b880595d78fdd5c48225377156e24783cb880"
+  },
+  "C04-French-Cuff": {
+   "all": "a937aefebc03aedfa3c616cc599cdc95ef9c73d9558b9b2f653d069a889140ae"
+  },
+  "C05-Bias-Cut": {
+   "all": "1a042d7aca0fba18cb036645c8439f1b500f61cbf77745d179a653a2e1e866de"
+  },
+  "C06-Double-Needle": {
+   "all": "3e00eecda01e379b5bed73036c1842de3c56f917ba833e7c12bcfaef05a51f46"
+  },
+  "C07-Signal-Pennant": {
+   "all": "124b820473b5584d4708fbe4e68b20e800761e60b80479ab34617fd1b9124365"
+  },
+  "C08-Twin-Shuttle": {
+   "all": "c486fca2dda1a6dbdf8064991ef8eff4f618f0985620e91442b105f05b89b8f3"
+  },
+  "C09-Tailored-Tip": {
+   "all": "6bbe8f06ab125e01795bf083bb5d3ed5b8ea5981d74ccc08099a7ea285786472"
+  },
+  "C10-Crescent-Moon": {
+   "all": "f1508afb03db309fec1b9e6631316dde2f7fc7289edaccacb2da9a88d8012988"
+  },
+  "C11-Silk-Ribbon": {
+   "all": "02871a5d4168c43f7a0f3987fdcb0dfa2063009afd76c2b5692af9122349875a"
+  },
+  "C12-Button-Loop": {
+   "all": "129f8b014602213984a3ea25e5e893e096648ffd73fd678df6d22e50c33e8f86"
+  },
+  "C13-Gullwing": {
+   "all": "0ee7aac696e0a826090251494bc11e5cd84e7eede9c3f1754e616b5ae8a91a40"
+  },
+  "C14-Dewdrop": {
+   "all": "5a436786abf3a2078a390ee753f1f72c206d1c7bd82afe8b8b429a332c490c32"
+  },
+  "C15-Silver-Saber": {
+   "all": "76731c5fefcd5c8aec957ccf3afbfcada0bca777c551f90e779cf51ca87c4052"
+  },
+  "C16-Loop-Stitch": {
+   "all": "ec13ffc95ccbaafbda937b4f933e2bed697df4f454a089412f36ec17f0fc7f59"
+  },
+  "C17-Oval-Hoop": {
+   "all": "275110dc5c9b17a4510de298869b74b547657a8b41d5a0d13d8645e18cbd28c1"
+  },
+  "C18-Swallowtail": {
+   "all": "bf5359d4ab516a87a840aaa2713ffe87392f2df875cb87d806a802a8c1d66fe3"
+  },
+  "C19-Morning-Star": {
+   "all": "1115a6e9124a19d61b98aee598f613e9831f8c1057bb62433aacdf0e84c1d194"
+  },
+  "C20-Horizon-Line": {
+   "all": "f914c2d75754efa5f7eb2a37f258db57b65ccb3f52beb5f41efc65aca3371bc7"
+  },
+  "C21-Deco-Loom": {
+   "all": "bf6bf57a56f37829a082b7ab2179ffda6d81b569d23f5e8bca325532b5d983dc"
+  },
+  "C22-Diamond-Twill": {
+   "all": "96495a44e1b27c90fdb0ae40829ba8d381bd22b4e42b8c5c1e9e2df0c31e5e4d"
+  },
+  "C23-Fan-Fold": {
+   "all": "90b7958fdeeaa0bbee60bb9a7e29c23ff198e01ddff82f308fbede75d22a2584"
+  },
+  "C24-Sundial": {
+   "all": "5df63a7a10d020883992c783a5ce754af93306f92d76b3ec73063a122c77aa23"
+  },
+  "C25-Arrow-Awl": {
+   "all": "15204fc6aa58387d93b4625b8025c584cf4039a2c7f687de0397f157a5add94f"
+  },
+  "C26-Streamliner": {
+   "all": "c4c8c9aca1f3ea14ca076c214e5e2d2098ad5326c5abba86126fa7d42651c4c4"
+  },
+  "C27-Winged-Gem": {
+   "all": "6008bd2ca08585e6b9af279f021ac44757a946ad790429e347828f46c27ce154"
+  },
+  "C28-Festival-Bunting": {
+   "all": "2da6f5b53feb68307783ef886801f1dfb27132171a7bc3c83f7a324efb2186c8"
+  },
+  "C29-Cathedral-Arch": {
+   "all": "c00829c8df0c1e5a9202b9566dc8d5af76addd7deee4d8d09d592e8c0cf3cfe6"
+  },
+  "C30-Valance": {
+   "all": "e1390f36160d4de02c8ed0dfa9a2b4f8ee277ae94fa30765bac94e90c7830037"
+  },
+  "C31-Twin-Cove": {
+   "all": "f35f7eeb7ed7de11419169f99e64c2da3fb25d967b77411836388caa6e875965"
+  },
+  "C32-Fluted-Hem": {
+   "all": "7743e8db966cfa868788735f11d3b0b245c2aa61e7a0d7820a6b1e318df95f8f"
+  },
+  "C33-Windswept": {
+   "all": "22fb59231e62794de6a3f9e9d470b98c35690081982aff9049a0ec96041b7cef"
+  },
+  "C34-Cloud-Bank": {
+   "all": "2c0fc95238fb1684b794d0115cc3419edf862a2d94edee2c9079c4ad22306bfc"
+  },
+  "C35-Swift-Return": {
+   "all": "83d5c16f3e483e89e000194d4449cc26e3d73d6fc23ed2b27e9e968647fa0d3d"
+  },
+  "C36-Feather-Stitch": {
+   "all": "f83125e48b9f53d86f15c6bad7a70c3051b3c4c33888965f065daa0fa19c4782"
+  },
+  "C37-Chevron-Clip": {
+   "all": "1c6743c21fb6c5da99442816a055d1b7fc9352070bc2f1514df023ae5a56dab3"
+  },
+  "C38-Wingtip-Flash": {
+   "all": "f1ad3ccb93ea5458357c3bb5e6813a9dec67b1896b0b336ec1f331818ca7d0b0"
+  },
+  "C39-Reverse-Dart": {
+   "all": "6f2a3200ccb2c7ec7ae4c567dddc679b4ff06ca8cd6b7320478d7534a58fe799"
+  },
+  "C40-Selvedge": {
+   "all": "a2acb6ae327116ba512e4ee17b7db0f02bc1b62bc2f45105d54af71a45b4819d"
+  },
+  "C41-Flying-Wedge": {
+   "all": "ed2dfb856c2e9751e69621bcb10a1fe2044c09dd66fc0ba35bf1b0c986ec7ac1"
+  },
+  "C42-Storm-Stitch": {
+   "all": "c30cbbb11f1c4fcb7c007a1053073194f00e62dfd7169802749c630dd2858a79"
+  },
+  "C43-Pace-Setter": {
+   "all": "b8d351b953083e1249d334d5149ef0695101e4b5318e957d724e5774ba047e16"
+  },
+  "C44-Herringbone": {
+   "all": "0969e7f83e403c3ab675f0246d589f55bb250ac21597edd5737005488d5ef032"
+  },
+  "C45-Grand-Tour": {
+   "all": "a70ba7295c64d4543f052950bde1769e7ca6c2f7cabe38bff3d222263478d01a"
+  },
+  "O01-Checkered-Flag": {
+   "all": "472455d6a2347fc5a7db5f5dc808b3b2951bdc0ef2179905b401ef8ce8f46812"
+  },
+  "O02-Live-Wire": {
+   "all": "e6a53ed6b594be16fd09abebb1b380517d64311591bc5aec2755588997ad8b07"
+  },
+  "O03-Wildcat": {
+   "all": "d814d55b09fc39692f987c77e289d472efec278ec3813fb7d7940489c0dfd442"
+  },
+  "O04-Fast-Forward": {
+   "all": "7a59353d4c8c1f3f5f0b2f4f4aa1d0f5f2b56b9630c23d66423806be7bb08b5a"
+  },
+  "O05-Hot-Rod": {
+   "all": "a9a4f5cc81e7b04be6a26b7d3a2e42b2c24f5a2b29241b9eb5ddaf6694183fef"
+  },
+  "O06-Glacier-Glass": {
+   "all": "a307613a6baa48ccd075eba8ce411692eed604072c6459d134fdeb52091ae27c"
+  },
+  "O07-Switchback": {
+   "all": "df87c20b065ccd30219fdeb937297a24a1217d72834ee37ab7f98b1ed7ef7462"
+  },
+  "O08-Nova-Burst": {
+   "all": "48e55dbf4265be4dd6efb5e6aa1e695d785d9fb38d6b3cc1be0fe84a6a37cbfa"
+  },
+  "O09-Pixel-Patch": {
+   "all": "74e70ba45b182d4d85fbbb511fb9054a1949676e4534e1a90fca798c5c370084"
+  },
+  "O10-Freeform": {
+   "all": "4473609b589ad795244e1e38025a8c36fba764f703b715b26698a6e0bef68779"
+  },
+  "O11-Persian-Silk": {
+   "all": "6ee080636ace186fdaf0f9fba4e3429f25af7bce8f693a726eedaa0cfa3730ca"
+  },
+  "O12-Greek-Key": {
+   "all": "540eb6ea6af7092a2c3542bc070d985a153e94c88ca8fb294cdd343cc2fb0e58"
+  },
+  "O13-Ripple-Warp": {
+   "all": "eed20a471348cc9346761a6e36fa64053392a2919b497a0f0b00b991597ab8cd"
+  },
+  "O14-Orbital-Thread": {
+   "all": "d43397a5aa8a521982393c1ebfd07abb4a88e559b88e5ddc1c6840ccdb24216b"
+  },
+  "O15-Ink-Blot": {
+   "all": "d3ad0baac4dc1c39798080aa84fc12626dfda0801d0ede55258fb93230a344c6"
+  },
+  "O16-Color-Blocks": {
+   "all": "d1f9b5c4e19555639a25fdd4d52a8fc4f52cbbf5a854abbc286798f89fe21cee"
+  },
+  "O17-Square-Spindle": {
+   "all": "c7e9056240fb241406513c074e9782289b4497be64b1d7e6226452f3eb1295a5"
+  },
+  "O18-Harlequin": {
+   "all": "40e0fbd19405f2eea5d740cd7c2ea85d9f43809bec3545de837be904630c8bb0"
+  },
+  "O19-Midnight-Piping": {
+   "all": "1a72325a2158c26ff0120707dbc6b65b8ae077928f0b543cb11b0055a7617311"
+  },
+  "O20-Sky-Scallop": {
+   "all": "f90efc50af2612983afbc2a2843ac85adbb857a20bb26594c11908364ce1cb8b"
+  },
+  "O21-Forest-Sweep": {
+   "all": "f8e9814d611d9364f79d7346ebbd3e1e1dd45d576b52df9087a4eb43b6212049"
+  },
+  "O22-Sun-Fan": {
+   "all": "04ce156a86d55876af91c175033e7a96960d88da7ae289435e4687c2f745ee39"
+  },
+  "O23-Step-Stitch": {
+   "all": "5d017dde2acc42e12ae78dbd7935f7cc426c081677bdeea96501afbd2e4880f9"
+  },
+  "O24-Split-Ribbon": {
+   "all": "d94473981a21b4f4ebb6d4eb9a5ef8f1adf5d460f965f837dd8452ef63a049b8"
+  },
+  "O25-Ruby-Argyle": {
+   "all": "c9be457825f4c81f46e081ea7fb5776f1fd6f46d465c758d0b9815c7034b5dcc"
+  },
+  "O26-Liberty-Rays": {
+   "all": "7771e03aabd5f0f7f8ac5ac50d0f45fd54ad977454679985da20990da62dcdd9"
+  },
+  "O27-Nested-Arcs": {
+   "all": "9d23ee2033e994cc2c5f7bd6bd663a98c4beb026dc24b9411ffb9325708d1d6a"
+  },
+  "O28-Button-Box": {
+   "all": "cf0feb2d73693c23ccb24dd717753d9005faa9950ec44cea88ec6057a1e1ef8c"
+  },
+  "O29-Daisy-Chain": {
+   "all": "f73f5254adc0fb759f1dd337f5d9f0037709bce76ad2044febc400001e713e61"
+  },
+  "O30-Night-Shift": {
+   "all": "37564253f5e321772547c3e9a4bb097cfe028de11fb3030e862e640e779ae636"
+  },
+  "O31-Puzzle-Quilt": {
+   "all": "b189fa6d812e763d0c956ecb60ba6622d4e3a259f0aa9a99b91868584ed51c0c"
+  },
+  "O32-Sweetheart": {
+   "all": "699af95d07963b28dbab9e6b31238767ea276e3e0199b23afad54133a52a65b6",
+   "files": {
+    "basket.svg": "696b1746601521b0f05e4f014257dbe1ee979c4c7195ef4ba51e6ad63764b1e8",
+    "blimpFin.svg": "0108dd74db686c171ccbb083322cc0cf1fd74907f0abbb1f2bbcd4b4af4f734a",
+    "body.svg": "e8cc8aba22f7fd5b349088f3af77c6bf60d87dfd54c24810e63f470c88c432c5",
+    "boom.svg": "11690b8d48af1ddd833a3883f818d5882a63d0533690426df3e097dde6eb9ff5",
+    "cabin.svg": "0adb6eb0e8c7bcfcaaf365f22fac2ee0e8f80310b5666c9903adc75e0d459e9d",
+    "canopy.svg": "1fa82c01fbe09b9d17312529ceb41e79ed990192346bf773403542b67dbec24e",
+    "crown.svg": "17edd2497598bbc04e2e444d908cab7a510504f5b15cc6534c6671423a2a7dcf",
+    "door.svg": "743a85dd257e5eea51fe0b59ea7441b96517b717d1d137d2b087d6eda750198e",
+    "envelope.svg": "348861a10cdfe3708b9509d8ada9c421e5ad7cb041a8461c962c06f8371afba0",
+    "fin.svg": "0108dd74db686c171ccbb083322cc0cf1fd74907f0abbb1f2bbcd4b4af4f734a",
+    "gondola.svg": "fac2d679c71c8b3706af2033183c57a056f9a4394771f199f056887b3fb0626a",
+    "gore.svg": "f814faea6e12879d6cd6b7f9a9ef03c1be7dcf02449a067bc5e0d295ca25b3d4",
+    "harness.svg": "99eaf8addf11ce737180c37124aa62a5bfd7a92790dd29fa62d895b63195199d",
+    "helicopterFin.svg": "0108dd74db686c171ccbb083322cc0cf1fd74907f0abbb1f2bbcd4b4af4f734a",
+    "nose.svg": "37fe71fd00909f7587b4ef61173cb20d1867aad9a41686353233048a9acfaddf",
+    "rotorTip.svg": "eaf85e1f63475fcd262980d1a2c1518b6a75f851c30066e08f01cb8b8c288eaa",
+    "skirt.svg": "1afeaa41bdb9fa268fa3e2145a970bb6d6bd2c9e039f46d0f1d4938a44c1ad96",
+    "underside.svg": "1732095aac4a06def4917c1d27964fc0d38fcffc7c99f8a4857ce1e38a362f8b",
+    "wing.svg": "7f64b67a5e4d80f4bacb843e85c8c4cdd3f99acb618ad4bed6e51f87da390578",
+    "wingtip.svg": "2c0f78891fe08754437ec07c2075993201e6a757e02fc2180d0851fc8d57fb27",
+    "wingtipBottom.svg": "f50cf841b23d1304511a793fbcac2d16fd043421e4d437a89757c90512f3126a"
+   }
+  },
+  "O33-Cloud-Nine": {
+   "all": "e459276c98b7593cb4b89342dcc31de0710eede0f4b032360058c402ce185202"
+  },
+  "O34-Wet-Paint": {
+   "all": "c93f1b535efc4ae186258bbfd64783484c8539ff18f656d75eeaeb2e3f8450ac"
+  },
+  "O35-Confetti-Spool": {
+   "all": "db215cfc755557da18a46a2ce7ff93ae6a6a2e2cfee143ec346aac1ec58bddf7"
+  },
+  "O36-Bubble-Bobbin": {
+   "all": "7a52512059f851c3fec3e90e9bfe21fd664d26cf46c8b8e933b7b9112bf6515d"
+  },
+  "O37-Monarch": {
+   "all": "00fdb2fe9b9f630e89e91b1b67cc21b9d815b7b81da1a1497434e12b7940c8a8"
+  },
+  "O38-Peacock-Plume": {
+   "all": "a94b86c40ca61c03b74d7202a00d99281f77c21a651d883efdfb91162ba3d0c6"
+  },
+  "O39-Koi-Scales": {
+   "all": "de9231fa88e56b6148100e050a871e064baf92667a4643de8a1dad477ee88f91"
+  },
+  "O40-Fern-Frond": {
+   "all": "afbcef527a3d0fb14ab2de7c6c6e285a73f461e5f0836a3ebd87ef983054f3d9"
+  },
+  "O41-Tiger-Stripe": {
+   "all": "ffa6aee9461b00283f0e2702a8bd4ff4cd61c8bc9625d85d1e3ba6078e021e6c"
+  },
+  "O42-Pacific-Curl": {
+   "all": "59f28c5812f78bf65783cba6690ea70e56a9e2088ed2012b14c36aa6b69e839c"
+  },
+  "O43-Blue-Ridge": {
+   "all": "754c4c142491cc6a30a7beb48448ee0d16a38bf31ef038983f55dd3108953bf5"
+  },
+  "O44-Honeycomb": {
+   "all": "833b6c7c565001570fdf28c0badeccec5c550ff3ff3afc5c38d8b1785f69646b"
+  },
+  "O45-Phoenix-Flight": {
+   "all": "8b7a74d930f241f7113d169a9abe7258ab4d9685dcbfd8c92da19353e4bf5cad"
+  },
+  "O46-Rickrack": {
+   "all": "ffe278846b91d426e2fc52de1c2dad0a9a67fa4ab90a7f394fdcc5d5104bc4f8"
+  },
+  "O47-Flying-Geese": {
+   "all": "c6f9d97777d2b38d8cf2611f47441296092f5402ca3c99ac472cd0459b588c23"
+  },
+  "UV01-UV-Check": {
+   "all": "4ff19ec2dce550a100557b7897ad59617f6978367a4adb749f525f6372bdad30"
+  }
+ }
+}

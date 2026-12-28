@@ -159,6 +159,7 @@ are listed but do not reject it, so nothing odd goes unnoticed.
 | `W_BODYID_MIRROR` | warning | The right registration box is not the mirror of the left. |
 | `W_NO_CLEAN_BODY` | warning (validate) | No plain registration overlay is recorded for an airplane design. Fine when the body has no plain area (the new rule); otherwise run `npm run derive`. |
 | `E_CLEAN_BODY` | error (validate) | The recorded overlay is no longer exactly once in body.svg. Run `npm run derive -- <ID>`. |
+| `E_REVISION` | error | `revision` or `revisions` is malformed, or they disagree. A design whose art changed after delivery needs `revision` 2 or more and a `revisions` entry naming the changed pictures. |
 | `W_LAYOUT` | warning | `layout` is missing a part or differs from the usual values. |
 | `W_SVG_NO_BASE` | warning | An SVG never uses the base paint. |
 | `W_WRAP_SEAM` | warning | A repeating picture's first and last columns differ: a seam will show. |

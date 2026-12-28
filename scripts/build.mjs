@@ -8,7 +8,9 @@
 //   dist/liveries/<folder>/<asset>-colorful.png   the colorful palette, sRGB (only with --colorful, see below)
 //   dist/liveries/<folder>/<asset>-mask.png       the mask (R = primary, G = accent, B = base), linear data
 //   dist/liveries/<folder>/canopy-strip*.png      paraglider canopy over underside, 2048 x 1280
-//   dist/liveries/<folder>/thumbs/<type>.webp     a small picture per aircraft type for pickers (256 px)
+//   dist/liveries/<folder>/thumbs/<type>.webp     a small picture per aircraft type for pickers (256 px, key colors)
+//   dist/liveries/<folder>/thumbs/<type>-mask.webp the same as a lossless mask (transparent outside the pictures),
+//                                                 painted in the chosen colors by the gallery; both use the clean body
 //   dist/liveries/<folder>/body-clean.svg, body-clean-mask.png, body-clean.png
 //                                                 the body without its plain registration area (see
 //                                                 scripts/lib/clean-body.mjs); outside the overlay's footprint
@@ -31,7 +33,7 @@ import { LIVERIES, REPO, designFolders, readJson, writeCatalog, catalogText } fr
 import { renderSvg, encodePng, stackRows, eachLimited } from './lib/raster.mjs'
 import { maskSvg, recolorSvg } from '../src/svg.js'
 import { ASSETS, AIRCRAFT_TYPES, CANOPY_STRIP } from '../src/types.js'
-import { THUMBNAILS, THUMB_SIZE } from './lib/thumbnails.mjs'
+import { THUMBNAILS, THUMB_SIZE, thumbnailParts, thumbnailFile, thumbnailMaskFile } from './lib/thumbnails.mjs'
 import { cleanSvg, applyCleanFix, CLEAN_FIX_FILE, footprintSvg, regionFromFootprint, composite, regionBounds, scoreFill } from './lib/clean-body.mjs'
 import { OVERLAYS_FILE, readOverlays } from './derive-clean-bodies.mjs'
 import { writeReviewPage } from './lib/review-page.mjs'
@@ -44,6 +46,7 @@ const COLORFUL = Boolean(values.colorful)
 const OVERLAYS = readOverlays()
 const REVIEW_FILE = path.join(LIVERIES, 'clean-body-review.json')
 const REVIEW = fs.existsSync(REVIEW_FILE) ? readJson(REVIEW_FILE).designs : {}
+const THUMB_LAYOUT_FILE = path.join(REPO, 'scripts', 'lib', 'thumbnails.mjs')   // a layout change redraws every thumbnail
 const stats = { pngs: 0, pngBytes: 0, thumbs: 0, thumbBytes: 0, skipped: 0 }
 
 function copyTree (from, to, filter = () => true) {
@@ -107,35 +110,39 @@ async function buildDesign (folder) {
       stats.pngBytes += png.length
     }
   }
-  // Thumbnails: one per aircraft type, in the key colors.
+  // The clean body first: the thumbnails use it, as the 3D preview does (no plain registration area).
+  const clean = await buildCleanBody(record, src, dest)
+  // Thumbnails: one per aircraft type, a key-color picture and a lossless mask the gallery paints in any colors.
   const thumbs = {}
+  const thumbMasks = {}
   for (const [type, layout] of Object.entries(THUMBNAILS)) {
     if (!record.types?.[type]) continue
-    const file = `thumbs/${type}.webp`
-    thumbs[type] = file
-    const target = path.join(dest, file)
-    const parts = layout.parts.filter(p => record.assets[p.asset])
-    if (isFresh(target, parts.flatMap(p => sourcesOf(record.assets[p.asset])))) { stats.skipped++; continue }
-    const composites = []
+    thumbs[type] = thumbnailFile(type)
+    thumbMasks[type] = thumbnailMaskFile(type)
+    const parts = thumbnailParts(record, type, { clean: Boolean(clean) })
+    const targets = [path.join(dest, thumbs[type]), path.join(dest, thumbMasks[type])]
+    const sources = [THUMB_LAYOUT_FILE, ...parts.flatMap(p => [...sourcesOf(record.assets[p.asset]), path.join(dest, p.texture), path.join(dest, p.mask)])]
+    if (targets.every(t => isFresh(t, sources))) { stats.skipped++; continue }
+    const color = []
+    const mask = []
     for (const part of parts) {
-      const spec = ASSETS[part.asset]
-      let rgb = defaults[part.asset]
-      if (!rgb) {
-        const svg = fs.readFileSync(path.join(src, record.assets[part.asset].vector), 'utf8')
-        rgb = await renderSvg(recolorSvg(svg, record.aircraftPalettes[spec.paletteSource].default), spec.width, spec.height)
-        defaults[part.asset] = rgb
-      }
-      const input = await sharp(Buffer.from(rgb.buffer, rgb.byteOffset, rgb.byteLength), { raw: { width: spec.width, height: spec.height, channels: 3 } }).png({ compressionLevel: 1 }).toBuffer()
-      for (const left of part.repeat ? Array.from({ length: part.repeat }, (_, i) => part.left + i * spec.width) : [part.left]) composites.push({ input, left, top: part.top })
+      const { width, height } = ASSETS[part.asset]
+      const png = async file => sharp(Buffer.from(await readRaw(path.join(dest, file))), { raw: { width, height, channels: 3 } }).png({ compressionLevel: 1 }).toBuffer()
+      const [c, m] = [await png(part.texture), await png(part.mask)]
+      for (const left of part.lefts) { color.push({ input: c, left, top: part.top }); mask.push({ input: m, left, top: part.top }) }
     }
+    const shrink = png => sharp(png).resize({ width: THUMB_SIZE, height: THUMB_SIZE, fit: 'inside' })
     const webp = await sharp({ create: { width: layout.width, height: layout.height, channels: 3, background: layout.background } })
-      .composite(composites).png().toBuffer()
-      .then(png => sharp(png).resize({ width: THUMB_SIZE, height: THUMB_SIZE, fit: 'inside' }).webp({ quality: 82 }).toBuffer())
-    fs.writeFileSync(target, webp)
-    stats.thumbs++
-    stats.thumbBytes += webp.length
+      .composite(color).png().toBuffer().then(png => shrink(png).webp({ quality: 82 }).toBuffer())
+    // The mask: transparent around the pictures, lossless so the channel weights survive (linear data, no ICC).
+    const maskWebp = await sharp({ create: { width: layout.width, height: layout.height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite(mask).png().toBuffer().then(png => shrink(png).webp({ lossless: true, effort: 4 }).toBuffer())
+    fs.writeFileSync(targets[0], webp)
+    fs.writeFileSync(targets[1], maskWebp)
+    stats.thumbs += 2
+    stats.thumbBytes += webp.length + maskWebp.length
   }
-  return { id: record.id, folder, thumbs, clean: await buildCleanBody(record, src, dest) }
+  return { id: record.id, folder, thumbs, thumbMasks, clean }
 }
 
 const readRaw = async file => new Uint8Array(await sharp(file).removeAlpha().raw().toBuffer())
@@ -212,10 +219,13 @@ const built = await eachLimited(todo, 3, async folder => {
 // 4. The public catalog at the site root: folder paths gain "liveries/", and each design lists its thumbnails.
 const catalog = JSON.parse(catalogText())
 const thumbsById = Object.fromEntries(built.map(b => [b.id, b.thumbs]))
+const thumbMasksById = Object.fromEntries(built.map(b => [b.id, b.thumbMasks]))
 for (const entry of catalog.liveries) {
   entry.folder = `liveries/${entry.folder}`
   if (!COLORFUL) for (const asset of Object.values(entry.assets)) delete asset.colorful
-  entry.thumbnails = thumbsById[entry.id] ?? Object.fromEntries(Object.keys(THUMBNAILS).filter(t => entry.types?.[t]).map(t => [t, `thumbs/${t}.webp`]))
+  const types = Object.keys(THUMBNAILS).filter(t => entry.types?.[t])
+  entry.thumbnails = thumbsById[entry.id] ?? Object.fromEntries(types.map(t => [t, thumbnailFile(t)]))
+  entry.thumbnailMasks = thumbMasksById[entry.id] ?? Object.fromEntries(types.map(t => [t, thumbnailMaskFile(t)]))
 }
 catalog.thumbnailSize = THUMB_SIZE
 catalog.colorfulPNGs = COLORFUL   // false: recolor the mask with aircraftPalettes.<type>.colorful instead

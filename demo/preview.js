@@ -5,7 +5,7 @@
 //      hangar's models can wear (docs/USING.md, "Previewing on AvioWeave Hangar models").
 //   2. Our own simple shapes (shapes.js) for every other case. The gallery always works without the hangar.
 import * as THREE from 'three'
-import { createLiveryMaterial, setLiveryColors, maskSvg, svgToCanvas, registrationSlots, layoutRegistration, paintShares, chooseRegistrationStyle } from '../src/index.js'
+import { createLiveryMaterial, setLiveryColors, LIVERY_FINISH, maskSvg, svgToCanvas, registrationSlots, layoutRegistration, paintShares, chooseRegistrationStyle } from '../src/index.js'
 import { buildAircraft, registrationQuads, faceMesh, FRAMING } from './shapes.js'
 
 const VIEWS = {
@@ -76,19 +76,71 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
   }
   function render () { resize(); placeCamera(); renderer.render(scene, camera) }
 
-  // Drag to turn, wheel to zoom.
-  let drag = null
-  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId) })
-  canvas.addEventListener('pointermove', e => {
-    if (!drag) return
-    state.yaw -= (e.clientX - drag.x) * 0.008
-    state.pitch = Math.max(-1.5, Math.min(1.5, state.pitch + (e.clientY - drag.y) * 0.006))
-    drag = { x: e.clientX, y: e.clientY }
+  // Drag to turn; Shift-drag, right-drag, middle-drag or a two-finger drag to pan; wheel to zoom; double-click to
+  // reset the framing.
+  const right = new THREE.Vector3()
+  const up = new THREE.Vector3()
+  // Move the target in the camera's screen plane so the model follows the pointer: dx, dy in CSS pixels. One pixel
+  // is the height of the view at the target's distance divided by the canvas height, so it feels the same at any zoom.
+  function pan (dx, dy) {
+    placeCamera()
+    camera.updateMatrixWorld()
+    right.setFromMatrixColumn(camera.matrixWorld, 0)
+    up.setFromMatrixColumn(camera.matrixWorld, 1)
+    const perPixel = 2 * state.distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.max(1, canvas.clientHeight)
+    state.target.addScaledVector(right, -dx * perPixel).addScaledVector(up, dy * perPixel)
     render()
+  }
+  function turn (dx, dy) {
+    state.yaw -= dx * 0.008
+    state.pitch = Math.max(-1.5, Math.min(1.5, state.pitch + dy * 0.006))
+    render()
+  }
+  const pointers = new Map()   // pointerId -> { x, y }
+  let dragMode = null          // 'turn' or 'pan' for the current (single-pointer) drag
+  const middle = () => {
+    const list = [...pointers.values()]
+    return { x: list.reduce((s, p) => s + p.x, 0) / list.length, y: list.reduce((s, p) => s + p.y, 0) / list.length }
+  }
+  let lastMiddle = null
+  canvas.addEventListener('pointerdown', e => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    canvas.setPointerCapture(e.pointerId)
+    dragMode = pointers.size > 1 || e.shiftKey || e.button === 1 || e.button === 2 ? 'pan' : 'turn'
+    lastMiddle = middle()
+    if (e.button === 1) e.preventDefault()   // no auto-scroll on middle-drag
   })
-  canvas.addEventListener('pointerup', () => { drag = null })
+  canvas.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    const now = middle()
+    const [dx, dy] = [now.x - lastMiddle.x, now.y - lastMiddle.y]
+    lastMiddle = now
+    if (dragMode === 'pan' || pointers.size > 1) pan(dx, dy)
+    else turn(dx, dy)
+  })
+  const release = e => {
+    pointers.delete(e.pointerId)
+    lastMiddle = pointers.size ? middle() : null
+    if (!pointers.size) dragMode = null
+  }
+  canvas.addEventListener('pointerup', release)
+  canvas.addEventListener('pointercancel', release)
+  canvas.addEventListener('contextmenu', e => e.preventDefault())   // right-drag pans
+  canvas.addEventListener('dblclick', () => resetFraming())
   canvas.addEventListener('wheel', e => { e.preventDefault(); state.distance = Math.max(3, Math.min(60, state.distance * (1 + Math.sign(e.deltaY) * 0.1))); render() }, { passive: false })
   window.addEventListener('resize', render)
+
+  // The framing a type starts with (target and distance; for a hangar model, fitted to the model), and the
+  // starting angle. Double-click returns to it.
+  const START_ANGLE = { yaw: state.yaw, pitch: state.pitch }
+  let home = { target: state.target.clone(), distance: state.distance }
+  function resetFraming () {
+    state.target.copy(home.target)
+    state.distance = home.distance
+    Object.assign(state, START_ANGLE)
+    render()
+  }
 
   function setView (name) {
     const [x, y, z] = VIEWS[name] ?? VIEWS.three
@@ -169,7 +221,7 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
       holder.add(mesh)
     }
     plainMaterials = {
-      base: new THREE.MeshStandardMaterial({ color: colors.base, roughness: 0.5, side: THREE.FrontSide }),
+      base: new THREE.MeshStandardMaterial({ ...LIVERY_FINISH, color: colors.base, side: THREE.FrontSide }),   // the same finish as the paint
       dark: new THREE.MeshStandardMaterial({ color: '#2a2f36', roughness: 0.6 }),
       glass: new THREE.MeshStandardMaterial({ color: '#1d3346', roughness: 0.15, metalness: 0.3 })
     }
@@ -308,6 +360,7 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
       if (options.reframe) {
         state.target.copy(box.getCenter(new THREE.Vector3()))
         state.distance = Math.max(size.x, size.y, size.z) * 1.9
+        home = { target: state.target.clone(), distance: state.distance }
       }
       state.using = `hangar:${id}`
       return true
@@ -321,7 +374,7 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
   async function show (entry, selection, options) {
     const token = Symbol('show')
     const type = selection.type
-    // Keep the learner's camera (zoom, angle) when only the design changes;
+    // Keep the learner's camera (zoom, angle, pan) when only the design changes;
     // reframe only for the first show or a different aircraft type.
     const reframe = !current || current.selection?.type !== type
     current = { entry, selection, token, options }
@@ -331,6 +384,7 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
       state.framing = FRAMING[type]
       state.target.set(...state.framing.target)
       state.distance = state.framing.distance
+      home = { target: state.target.clone(), distance: state.distance }
     }
     const viaHangar = await showHangar(paint, type, selection, opts)
     if (!viaHangar && current.token === token) await showShapes(paint, type, selection.colors, selection.registration, opts)
@@ -360,8 +414,8 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
 
   resize()
   return {
-    show, setColors, setRegistration, setRegistrationStyle, setView, render,
-    camera: () => ({ distance: state.distance, yaw: state.yaw, pitch: state.pitch }),   // for tests
+    show, setColors, setRegistration, setRegistrationStyle, setView, render, resetFraming,
+    camera: () => ({ distance: state.distance, yaw: state.yaw, pitch: state.pitch, target: state.target.toArray(), home: home.target.toArray() }),   // for tests
     registrationInfo: () => decals.map(d => ({ side: d.side, ...d.style })),
     get using () { return state.using },
     get hangarAvailable () { return hangar ? true : hangar === null ? false : undefined },

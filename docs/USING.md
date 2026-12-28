@@ -205,6 +205,7 @@ The published site is a stable data source (paths in FORMAT.md, "The published s
 | Default PNG | `.../liveries/C01-Running-Stitch/wing.png` |
 | Mask | `.../liveries/C01-Running-Stitch/wing-mask.png` |
 | Thumbnail | `.../liveries/C01-Running-Stitch/thumbs/airplane.webp` |
+| Thumbnail mask | `.../liveries/C01-Running-Stitch/thumbs/airplane-mask.webp` (paint it with `paintMaskPixels`) |
 | Library | `https://lewismoten.github.io/avioweave-liveries/src/index.js` |
 
 A page on the same origin (like AvioWeave Hangar at `/avioweave-hangar/`) can use the relative path
@@ -328,6 +329,11 @@ checks that every edge is shared by exactly two triangles), and every painted fa
 (`test/shapes.test.mjs`). They are plain data, so they also serve as a reference for laying out UV islands on your
 own models: `buildAircraft(design, type, { basket })` returns the painted faces, plain parts and normals.
 
+On round bodies (fuselage, cabin, tail boom, blimp envelope and gondola) each side picture runs from the top center
+line to the bottom center line, so the left and right pictures meet in a mirrored seam along the top and the
+bottom, the way balloon gores meet: no unpainted strip runs along a painted body. Only the rounded nose and tail caps
+are plain, in the base color with the same finish as the paint (`LIVERY_FINISH`: roughness 0.45, metalness 0.05).
+
 ### Balloon baskets are optional
 
 Games often bring their own basket (a wicker model with real texture). Skip the `balloon.basket` surface then and
@@ -341,6 +347,7 @@ paint only gore, crown and skirt. The gallery's **Show the basket** box (balloon
 | Colors mixed as sRGB numbers | Muddy edges, wrong in-between colors. | Convert the paint colors to linear first (engines do this for color properties). |
 | Mirrored registration text | Letters read backwards on one side. | Draw the registration after the paint, on its own, reading left to right on both sides. |
 | A wrong or doubled flip | Stripes run the wrong way on one wing or side; tip art at the root. | Paint with UV01 and check the labels; apply flips once (in UVs or in the texture transform, not both). |
+| A plain strip along the top of a body | The pattern stops short of the top and bottom; the strip shines differently. | Let the side pictures reach the center lines (they meet mirrored), and give plain parts `LIVERY_FINISH`. |
 | Rotation ignored | The blimp's horizontal fins look sideways. | Use `resolveSurface().matrix` / `sourceUV`; repeat/offset alone cannot rotate. |
 | Repeat everywhere | A thin line of the opposite edge shows along every border. | Clamp to edge; repeat U only for balloon gore, skirt and basket. |
 | Clamp on the balloon gore | A visible seam or smeared column around the balloon. | Repeat in U for gore, skirt and basket; pad them in atlases. |

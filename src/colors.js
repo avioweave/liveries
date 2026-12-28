@@ -31,6 +31,33 @@ export function mixPaint (mask, colors) {
   return rgbToHex(lin.map(c => linearToSrgb(Math.max(0, Math.min(1, c))) * 255))
 }
 
+// linear light (0..65535 steps) -> sRGB byte, shared by paintMaskPixels.
+let toSrgbByte = null
+const srgbTable = () => toSrgbByte ?? (toSrgbByte = Uint8ClampedArray.from({ length: 65536 }, (_, i) => Math.round(linearToSrgb(i / 65535) * 255)))
+
+// The paint formula for a whole RGBA mask picture at once (an ImageData's data, or any RGBA bytes): every pixel
+// becomes r * primary + g * accent + b * base in linear light. The weights are divided by their sum, so a mask that
+// was shrunk with transparent edges (the gallery thumbnails) still paints full colors; alpha is copied, and a pixel
+// with no weight at all stays transparent. Only the three chosen colors and their blends come out: a pure key color
+// (#FF0000, #00FF00, #0000FF) cannot leak through an anti-aliased edge. Returns `out` (a new array by default).
+export function paintMaskPixels (mask, colors, out = new Uint8ClampedArray(mask.length)) {
+  const [p, a, b] = [colors.primary, colors.accent, colors.base].map(hexToLinear)
+  const table = srgbTable()
+  for (let i = 0; i < mask.length; i += 4) {
+    const r = mask[i]
+    const g = mask[i + 1]
+    const bl = mask[i + 2]
+    const sum = r + g + bl
+    if (!sum || !mask[i + 3]) { out[i] = out[i + 1] = out[i + 2] = out[i + 3] = 0; continue }
+    const k = 65535 / sum
+    out[i] = table[Math.min(65535, Math.round((r * p[0] + g * a[0] + bl * b[0]) * k))]
+    out[i + 1] = table[Math.min(65535, Math.round((r * p[1] + g * a[1] + bl * b[1]) * k))]
+    out[i + 2] = table[Math.min(65535, Math.round((r * p[2] + g * a[2] + bl * b[2]) * k))]
+    out[i + 3] = mask[i + 3]
+  }
+  return out
+}
+
 // WCAG relative luminance and contrast ratio (1 = same, 21 = black on white).
 export function luminance (hex) {
   const [r, g, b] = hexToLinear(hex)

@@ -2,8 +2,9 @@
 //   NODE_PATH=<folder with playwright> node test/browser-demo.mjs <gallery-url> [shots-dir] [--expect-hangar]
 // Checks search, filters, choosing a design, every aircraft type, palettes, colors, shuffle, the registration
 // boxes (placed on the right side of the body and reading left to right from outside), Send to hangar
-// (BroadcastChannel + localStorage, heard by a second page), Copy JSON, no page scrolling at 1440x760 and
-// 1280x700, and whether the AvioWeave Hangar model was used. Saves screenshots for a human (or vision) look.
+// (BroadcastChannel + localStorage, heard by a second page), Copy JSON, thumbnails painted in the chosen colors
+// (clean body, no key-color fringe), panning (Shift/right-drag, double-click reset), the blimp's painted top and
+// bottom, no page scrolling at 1440x760 and 1280x700, and whether the AvioWeave Hangar model was used. Saves screenshots for a human (or vision) look.
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,6 +28,8 @@ const check = (name, ok, detail = '') => {
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const context = await browser.newContext({ viewport: { width: 1440, height: 760 }, ignoreHTTPSErrors: true })
 await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {})
+// Room for every resource entry: the thumbnail masks would otherwise fill the default 250 and hide the body masks.
+await context.addInitScript(() => performance.setResourceTimingBufferSize(5000))
 const page = await context.newPage()
 const errors = []
 page.on('pageerror', e => errors.push(e.message))
@@ -36,6 +39,19 @@ const waitShown = () => page.waitForFunction(() => window.paintFactory?.ready &&
 const shot = async name => { const file = path.join(shots, `${name}.png`); await page.screenshot({ path: file }); return file }
 const canvasShot = async name => { const file = path.join(shots, `${name}.png`); await page.locator('#view').screenshot({ path: file }); return file }
 
+// Pixels of the painted thumbnails now on screen: [{ id, width, height, colors, data: [r, g, b, a, ...] }].
+const thumbPixels = () => page.evaluate(() => [...document.querySelectorAll('#results button')].map(button => {
+  const c = button.querySelector('canvas.thumb')
+  if (!c || c.hidden) return null
+  const r = c.getBoundingClientRect(); const box = document.getElementById('results').getBoundingClientRect()
+  if (r.bottom < box.top || r.top > box.bottom) return null
+  return { id: button.dataset.id, width: c.width, height: c.height, colors: c.dataset.colors, data: [...c.getContext('2d').getImageData(0, 0, c.width, c.height).data] }
+}).filter(Boolean))
+const hexRgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
+const near = (data, i, rgb, tol) => Math.abs(data[i] - rgb[0]) <= tol && Math.abs(data[i + 1] - rgb[1]) <= tol && Math.abs(data[i + 2] - rgb[2]) <= tol
+const camera = () => page.evaluate(() => window.paintFactory.preview.camera())
+const moved = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
 await page.goto(url, { waitUntil: 'load' })
 await waitShown()
 const total = await page.evaluate(() => window.paintFactory.state.catalog.liveries.length)
@@ -43,6 +59,9 @@ check('catalog loads with 93 designs', total === 93, `${total}`)
 check('the built site is in use (PNG masks, thumbnails)', await page.evaluate(() => window.paintFactory.state.built))
 const firstThumb = await page.locator('#results img').first().evaluate(img => img.decode().then(() => img.naturalWidth > 0).catch(() => false))
 check('thumbnails load', firstThumb)
+await page.waitForFunction(() => document.querySelectorAll('#results canvas.thumb:not([hidden])').length >= 4, null, { timeout: 30000 }).catch(() => {})
+const painted = await page.evaluate(() => ({ canvases: document.querySelectorAll('#results canvas.thumb:not([hidden])').length, all: document.querySelectorAll('#results canvas.thumb').length }))
+check('visible thumbnails are painted from their masks; off-screen ones wait', painted.canvases >= 4 && painted.canvases < painted.all, JSON.stringify(painted))
 await shot('gallery')
 
 // No page scrolling at the two family sizes.
@@ -99,6 +118,49 @@ check(expectHangar ? 'the airplane is shown on the hangar Needle' : 'the airplan
   const after = await page.evaluate(() => window.paintFactory.preview.camera())
   check('changing the pattern keeps the zoom', Math.abs(after.distance - zoomed.distance) < 1e-6, `${zoomed.distance.toFixed(2)} -> ${after.distance.toFixed(2)}`)
   check('changing the pattern keeps the angle', after.yaw === zoomed.yaw && after.pitch === zoomed.pitch)
+  // Panning: Shift-drag and right-drag move the target in the screen plane; a plain drag turns and does not.
+  const cx = box.x + box.width / 2
+  const cy = box.y + box.height / 2
+  const drag = async (dx, dy, { button = 'left', shift = false } = {}) => {
+    await page.mouse.move(cx, cy)
+    if (shift) await page.keyboard.down('Shift')
+    await page.mouse.down({ button })
+    for (let i = 1; i <= 5; i++) await page.mouse.move(cx + (dx * i) / 5, cy + (dy * i) / 5)
+    await page.mouse.up({ button })
+    if (shift) await page.keyboard.up('Shift')
+    await page.waitForTimeout(80)
+  }
+  const c0 = await camera()
+  await drag(120, 0, { shift: true })
+  const c1 = await camera()
+  check('Shift-drag pans: the target moves', moved(c0.target, c1.target) > 0.2 && c1.yaw === c0.yaw && c1.pitch === c0.pitch, `${c0.target.map(n => n.toFixed(2))} -> ${c1.target.map(n => n.toFixed(2))}`)
+  // Drag right and the model follows the cursor right: the target point is now left of the screen center.
+  const follows = await page.evaluate(([x, y, z]) => {
+    const { camera } = window.paintFactory.preview.debug
+    const p = new camera.position.constructor(x, y, z)
+    camera.updateMatrixWorld(); return p.project(camera).x
+  }, c0.target)
+  check('the model follows the cursor (dragged right, it moves right)', follows > 0.05, `the old center is now at screen x ${follows.toFixed(3)}`)
+  await drag(0, 80, { button: 'right' })
+  const c2 = await camera()
+  check('right-drag pans: the target moves', moved(c1.target, c2.target) > 0.1, `${c1.target.map(n => n.toFixed(2))} -> ${c2.target.map(n => n.toFixed(2))}`)
+  await drag(90, 30)
+  const c3 = await camera()
+  check('a plain drag turns and does not move the target', moved(c2.target, c3.target) < 1e-9 && c3.yaw !== c2.yaw, `yaw ${c2.yaw.toFixed(2)} -> ${c3.yaw.toFixed(2)}`)
+  await page.fill('#search', 'C14')
+  await page.locator('#results button').first().click()
+  await waitShown()
+  const c4 = await camera()
+  check('changing the pattern keeps the pan', moved(c3.target, c4.target) < 1e-9)
+  await page.click('#views [data-view=top]')
+  await page.waitForTimeout(100)
+  check('a view button changes the angle, not the pan', moved((await camera()).target, c4.target) < 1e-9)
+  await page.mouse.dblclick(cx, cy)
+  await page.waitForTimeout(100)
+  const c5 = await camera()
+  check('double-click resets the framing', moved(c5.target, c5.home) < 1e-9 && moved(c5.target, c4.target) > 0.1 && c5.distance !== c4.distance, `${c5.target.map(n => n.toFixed(2))}, distance ${c5.distance.toFixed(1)}`)
+  const hint = await page.evaluate(() => { const h = document.getElementById('view-hint').getBoundingClientRect(); const v = document.getElementById('view').getBoundingClientRect(); return { text: document.getElementById('view-hint').textContent, below: h.top >= v.bottom - 0.5, visible: h.height > 0 && h.bottom <= innerHeight } })
+  check('the view hint sits below the view, not over it', hint.below && hint.visible && /Shift-drag or right-drag to pan/.test(hint.text), hint.text)
   await page.click('#types [data-type=helicopter]')
   await waitShown()
   const heli = await page.evaluate(() => window.paintFactory.preview.camera())
@@ -176,6 +238,64 @@ check('shuffle switches to custom colors', shuffled.palette === 'custom' && shuf
 await page.locator('#base').evaluate(el => { el.value = '#14213d'; el.dispatchEvent(new Event('input', { bubbles: true })) })
 check('a color picker sets a custom base', await page.evaluate(() => window.paintFactory.state.colors.base === '#14213D'))
 
+// Thumbnails follow the colors: a custom primary shows in the thumbnails, no pure key color leaks through, and the
+// registration box (clean body) is painted, not blank.
+{
+  await page.fill('#search', '')
+  await page.locator('#results').evaluate(el => { el.scrollTop = 0 })
+  const primary = '#12A4B6'
+  await page.locator('#primary').evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }, primary.toLowerCase())
+  await page.waitForFunction(p => [...document.querySelectorAll('#results canvas.thumb:not([hidden])')].slice(0, 4).every(c => c.dataset.colors?.startsWith(p)), primary, { timeout: 10000 }).catch(() => {})
+  const thumbs = await thumbPixels()
+  const want = hexRgb(primary)
+  const keys = ['#FF0000', '#00FF00', '#0000FF'].map(hexRgb)
+  const report = thumbs.map(t => {
+    let hasPrimary = 0; let pureKeys = 0
+    for (let i = 0; i < t.data.length; i += 4) {
+      if (t.data[i + 3] === 0) continue
+      if (near(t.data, i, want, 1)) hasPrimary++
+      if (keys.some(k => near(t.data, i, k, 0))) pureKeys++
+    }
+    return { id: t.id, hasPrimary, pureKeys, colors: t.colors }
+  })
+  check('custom colors repaint every visible thumbnail', report.length >= 4 && report.every(r => r.colors === `${primary} ${shuffled.colors.accent} #14213D`), `${report.length} thumbnails, ${report[0]?.colors}`)
+  check('thumbnails contain the chosen primary', report.filter(r => r.hasPrimary > 20).length >= Math.min(4, report.length) - 1 && report[0]?.hasPrimary > 20, report.map(r => `${r.id}:${r.hasPrimary}`).join(' '))
+  check('no pure key color (#FF0000, #00FF00, #0000FF) in any thumbnail', report.every(r => r.pureKeys === 0), report.filter(r => r.pureKeys).map(r => `${r.id}:${r.pureKeys}`).join(' '))
+  // The airplane thumbnail: nose + body (2048 x 512 from x 768) over the wing, 2816 px wide before shrinking.
+  const boxes = await page.evaluate(() => window.paintFactory.state.list.slice(0, 12).map(e => ({ id: e.id, rect: e.bodyID.left, flipU: e.surfaces['body.left'].flipU })))
+  const base = hexRgb('#14213D')
+  const regReport = thumbs.map(t => {
+    const b = boxes.find(x => x.id === t.id)
+    if (!b) return null
+    const k = t.width / 2816
+    const [u0, v0, u1, v1] = b.rect
+    const [a, c] = b.flipU ? [1 - u1, 1 - u0] : [u0, u1]
+    let n = 0; let blank = 0; let baseLike = 0
+    for (let y = Math.ceil(v0 * 512 * k); y < Math.floor(v1 * 512 * k); y++) {
+      for (let x = Math.ceil((768 + a * 2048) * k); x < Math.floor((768 + c * 2048) * k); x++) {
+        const i = (y * t.width + x) * 4
+        n++
+        if (t.data[i + 3] < 255 || near(t.data, i, [255, 255, 255], 3)) blank++
+        else if (near(t.data, i, base, 4)) baseLike++
+      }
+    }
+    return { id: t.id, n, blank, base: +(baseLike / n).toFixed(2) }
+  }).filter(Boolean)
+  check('the registration box in the thumbnails is painted (not blank or background)', regReport.length >= 4 && regReport.every(r => r.n > 100 && r.blank === 0 && r.base < 0.95), regReport.map(r => `${r.id}:${r.base}`).join(' '))
+  await shot('gallery-custom')
+  // Per-design palettes: Colorful shows each design in its own colorful palette.
+  await page.click('#palettes [data-palette=colorful]')
+  await page.waitForTimeout(300)
+  const perDesign = await page.evaluate(() => [...document.querySelectorAll('#results button')].slice(0, 6).map(b => {
+    const e = window.paintFactory.state.catalog.liveries.find(x => x.id === b.dataset.id)
+    const p = e.aircraftPalettes.airplane.colorful
+    return { id: e.id, shown: b.querySelector('canvas.thumb').dataset.colors, want: `${p.primary} ${p.accent} ${p.base}` }
+  }))
+  check('Colorful paints each thumbnail in its own design palette', perDesign.every(d => d.shown === d.want) && new Set(perDesign.map(d => d.shown)).size > 1, perDesign.map(d => `${d.id}:${d.shown}`).join(' | '))
+  await shot('gallery-colorful')
+  await page.click('#palettes [data-palette=default]')
+}
+
 // 3D views (the orientation screenshots), on the UV check pattern and on a real design.
 for (const id of ['UV01', 'C02', 'C12', 'C14']) {
   await page.fill('#search', id)
@@ -224,6 +344,51 @@ for (const type of ['airplane', 'helicopter', 'paraglider', 'balloon', 'blimp'])
     await waitShown()
     check('the balloon basket comes back', await page.evaluate(() => window.paintFactory.preview.debug.holder.children.some(c => c.name === 'balloon.basket')))
   }
+}
+
+// The blimp's top and bottom carry the envelope pictures (they meet along the center line): with a high-contrast
+// custom palette on a dark base, a strip along the center line seen from above and below shows paint.
+{
+  await page.fill('#search', 'O01')
+  await page.locator('#results button').first().click()
+  await waitShown()
+  await page.click('#types [data-type=blimp]')
+  await waitShown()
+  for (const [paint, value] of [['primary', '#e000e0'], ['accent', '#00c8ff'], ['base', '#202020']]) {
+    await page.locator(`#${paint}`).evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }, value)
+  }
+  await page.waitForTimeout(200)
+  for (const view of ['top', 'bottom', 'three']) {
+    await page.click(`#views [data-view=${view}]`)
+    await page.waitForTimeout(300)
+    if (view !== 'three') {
+      const share = await page.evaluate(() => {
+        const c = document.getElementById('view')
+        const gl = c.getContext('webgl2') || c.getContext('webgl')
+        const w = gl.drawingBufferWidth
+        const h = gl.drawingBufferHeight
+        const data = new Uint8Array(w * h * 4)
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, data)
+        // The center column, over the middle half of the height (the envelope runs nose-up through the middle).
+        let paint = 0; let n = 0
+        for (let y = Math.round(h * 0.25); y < Math.round(h * 0.75); y++) {
+          for (let x = Math.round(w / 2) - 2; x <= Math.round(w / 2) + 2; x++) {
+            const i = (y * w + x) * 4
+            const [r, g, b] = [data[i], data[i + 1], data[i + 2]]
+            n++
+            if (Math.max(r, g, b) - Math.min(r, g, b) > 70) paint++   // magenta or cyan paint; the base is gray
+          }
+        }
+        return paint / n
+      })
+      check(`the blimp's ${view} center line shows the pattern`, share > 0.15, `${(share * 100).toFixed(0)}% painted pixels on the center line`)
+    }
+    await canvasShot(`O01-blimp-${view}-custom`)
+  }
+  await page.click('#palettes [data-palette=default]')
+  await page.fill('#search', 'O37')
+  await page.locator('#results button').first().click()
+  await waitShown()
 }
 
 // Send to hangar: a second page on the same origin hears it, and localStorage keeps it.

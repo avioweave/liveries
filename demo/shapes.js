@@ -173,7 +173,11 @@ const SPAN = { sEdges: ['root', 'tip'], tEdges: ['leading', 'trailing'] }
 
 // A lofted body: segments along z, four bands around. seg = { z0, z1, n, spacing, top, bottom, side } where top,
 // bottom and side are a plain kind ('base', 'dark', 'glass') or, for side, { left, right, frame } painted keys.
-function addLoft (m, solid, section, { segments, bands }) {
+// wrap: a painted side runs all the way to the top and bottom center lines (the segment's own top and bottom cells
+// are left out), so the left and right pictures meet in a mirrored seam there, the way the balloon gores meet, and
+// no plain strip shows. Its rows still land on the band edges, so it closes with the plain segments around it.
+// Picture v is proportional to the angle around the body. top.n and bottom.n must be even.
+function addLoft (m, solid, section, { segments, bands, wrap = false }) {
   const P = loftPoint(section)
   const { top, side, bottom } = bands
   const ranges = {
@@ -182,17 +186,36 @@ function addLoft (m, solid, section, { segments, bands }) {
     bottom: [Math.PI - bottom.half, Math.PI + bottom.half, bottom.n],
     left: [Math.PI + bottom.half, TAU - top.half, side.n]
   }
+  // Wrapped sides: rows = half the top band, the side band, half the bottom band; x = row / rows -> angle / pi.
+  const [a, b] = [top.n / 2, bottom.n / 2]
+  const wrapRows = a + side.n + b
+  const wrapSpacing = x => {
+    const k = x * wrapRows
+    const phi = k <= a ? top.half * (k / a)
+      : k <= a + side.n ? top.half + (Math.PI - top.half - bottom.half) * ((k - a) / side.n)
+        : Math.PI - bottom.half + bottom.half * ((k - a - side.n) / b)
+    return phi / Math.PI
+  }
   const radial = p => { const s = section(p[2]); return [p[0] - (s.cx ?? 0), p[1] - s.cy, 0] }
   for (const seg of segments) {
     const zAt = v => lerp(seg.z0, seg.z1, seg.spacing ? seg.spacing(v) : v)
+    const wrapped = wrap && typeof seg.side !== 'string'
     for (const band of ['top', 'right', 'bottom', 'left']) {
       const what = band === 'right' || band === 'left' ? seg.side : seg[band]
       const [p0, p1, n] = ranges[band]
+      if (wrapped && (band === 'top' || band === 'bottom')) continue
       if (typeof what === 'string') {
         m.plain(solid, what, (u, v) => P(zAt(v), lerp(p0, p1, u)), n, seg.n, radial)
         continue
       }
       // A painted side: s forward -> aft, t upper -> lower.
+      if (wrapped) {
+        m.frame(what[band], {
+          ...SIDE, solid, columns: seg.n, rows: wrapRows, tSpacing: wrapSpacing, ...(what.frame ?? {}),
+          point: (s, t) => P(lerp(seg.z0, seg.z1, s), band === 'right' ? Math.PI * t : TAU - Math.PI * t)
+        })
+        continue
+      }
       m.frame(what[band], {
         ...SIDE, solid, columns: seg.n, rows: n, ...(what.frame ?? {}),
         point: (s, t) => P(lerp(seg.z0, seg.z1, s), band === 'right' ? lerp(p0, p1, t) : lerp(p1, p0, t))
@@ -297,6 +320,7 @@ function buildAirplane () {
   const m = newModel()
   const P = PLANE
   addLoft(m, 'fuselage', planeSection, {
+    wrap: true,
     bands: { top: { half: 0.16 * Math.PI, n: 6 }, side: { n: 16 }, bottom: { half: 0.16 * Math.PI, n: 6 } },
     segments: [
       { z0: P.z0, z1: P.spinnerBack, n: 6, spacing: denseAtStart, top: 'dark', bottom: 'dark', side: 'dark' },
@@ -357,6 +381,7 @@ function buildHelicopter () {
   const zAt = s => lerp(c.glassBack, c.paintBack, s)
   const cabin = (s0, s1) => ({ left: 'helicopter.cabin.left', right: 'helicopter.cabin.right', frame: { sRange: [s0, s1] } })
   addLoft(m, 'cabin', heliCabinSection, {
+    wrap: true,
     bands: { top: { half: 0.14 * Math.PI, n: 6 }, side: { n: 16 }, bottom: { half: 0.2 * Math.PI, n: 6 } },
     segments: [
       { z0: c.z0, z1: c.glassBack, n: 8, spacing: denseAtStart, top: 'glass', bottom: 'base', side: 'glass' },
@@ -368,6 +393,7 @@ function buildHelicopter () {
   })
   const b = HELI.boom
   addLoft(m, 'boom', heliBoomSection, {
+    wrap: true,
     bands: { top: { half: 0.12 * Math.PI, n: 4 }, side: { n: 10 }, bottom: { half: 0.12 * Math.PI, n: 4 } },
     segments: [
       { z0: b.z0, z1: b.paintFront, n: 4, spacing: denseAtStart, top: 'base', bottom: 'base', side: 'base' },
@@ -561,6 +587,7 @@ function buildBlimp () {
   const m = newModel()
   const L = BLIMP.length
   addLoft(m, 'envelope', z => { const r = blimpRadius(z); return { cy: 0, hw: r, ht: r, hb: r } }, {
+    wrap: true,
     bands: { top: { half: 0.06 * Math.PI, n: 2 }, side: { n: 20 }, bottom: { half: 0.06 * Math.PI, n: 2 } },
     segments: [
       { z0: -L, z1: -0.965 * L, n: 6, spacing: denseAtStart, top: 'base', bottom: 'base', side: 'base' },
@@ -570,6 +597,7 @@ function buildBlimp () {
   })
   const g = BLIMP.gondola
   addLoft(m, 'gondola', gondolaSection, {
+    wrap: true,
     bands: { top: { half: 0.2 * Math.PI, n: 4 }, side: { n: 10 }, bottom: { half: 0.2 * Math.PI, n: 4 } },
     segments: [
       { z0: g.z0, z1: g.paint0, n: 6, spacing: denseAtStart, top: 'base', bottom: 'dark', side: 'glass' },

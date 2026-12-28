@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.1.8
+
+- **Gallery thumbnails use the clean body.** Lewis Moten reported "preview images for patterns still show the blank
+  spots for the aircraft id. i think it would be better if the SVG's would change color based on colors chosen."
+  The build drew the thumbnails from the delivered `body.png` (with its plain registration area) and made the clean
+  body only afterward. It now makes the clean body first and draws the airplane thumbnails from `body-clean.png`,
+  the same default the 3D preview uses. In C01's thumbnail the registration box went from 100% white to 52%.
+  The three designs flagged for review get their reviewed clean bodies too: O09 with its clean-body fix (the blue
+  cell), O12 and UV01 as approved.
+- **Thumbnails take on the chosen colors.** Each design and aircraft type also gets `thumbs/<type>-mask.webp`, a
+  lossless mask (about 6 kB) of the same picture. The gallery paints the visible ones on a canvas with the mask math
+  in linear light (new `paintMaskPixels`), loads off-screen ones as they scroll near, and repaints them when the
+  palette or colors change. Key colors and Colorful use each design's own palette; custom and Shuffle colors go on
+  every thumbnail. Weights are normalized, so anti-aliased edges blend the chosen colors and no pure key color can
+  leak through. The key-color `thumbs/<type>.webp` stay as the fallback and for anyone using the files;
+  `catalog.json` lists both (`thumbnails`, `thumbnailMasks`).
+- **Pan the 3D view.** Lewis: "holding shift does not let me pan in liveries." The preview could only turn and zoom.
+  Shift-drag, right-drag, middle-drag and a two-finger drag now pan in the screen plane (the model follows the
+  pointer, at the same speed at any zoom), and double-click resets the framing. The view buttons change only the
+  angle, and changing the pattern keeps the pan (as 0.1.7 keeps the zoom); a new aircraft type still reframes. A
+  hint line under the view lists the controls. `preview.camera()` reports the target.
+- **The blimp's top and bottom are painted, with the same shine.** Lewis: "top/bottom of blimp don't seem to get any
+  of the pattern applied, and don't have the same shine." The preview shapes left plain base-color strips along the
+  top and bottom of every painted body, and plain parts used roughness 0.5 against the paint's 0.45 and metalness
+  0.05. Side pictures now run from the top center line to the bottom center line, so left and right meet in a
+  mirrored seam like the balloon gores. This applies to the blimp envelope and gondola, the airplane nose and body,
+  and the helicopter cabin, door and boom. Plain parts take the new `LIVERY_FINISH`, the same values
+  `createLiveryMaterial` uses.
+- Tests: unit tests for `paintMaskPixels`, for the thumbnail layout's clean-body choice, for the shared finish and
+  for the wrapped sides. The browser test now covers recolored thumbnails (chosen primary present, no pure key
+  colors, a painted registration box), per-design Colorful thumbnails, panning and reset, and the blimp's painted
+  top and bottom center lines.
+
 ## 0.1.7
 
 - **The camera stays put when you change the pattern.** Lewis Moten reported "every time i change the pattern in

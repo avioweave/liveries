@@ -360,8 +360,8 @@ run it too). It holds:
 | `batches` | Where each batch came from, with a design count. |
 | `liveries` | Every design's full `livery.json` record plus `folder` (relative to `catalog.json`), `registration` (from `bodyID`) and `assets.body.clean` (the clean body files). |
 
-The published site's `catalog.json` is the same with `folder` paths starting `liveries/`, plus `thumbnails` per design
-and `thumbnailSize` (see below).
+The published site's `catalog.json` is the same with `folder` paths starting `liveries/`, plus `thumbnails` and
+`thumbnailMasks` per design (aircraft type -> file) and `thumbnailSize` (see below).
 
 ## The published site
 
@@ -378,7 +378,8 @@ and `thumbnailSize` (see below).
 | `liveries/<folder>/<asset>.png` | Default palette (key colors), sRGB. |
 | `liveries/<folder>/<asset>-mask.png` | The mask, linear data. |
 | `liveries/<folder>/canopy-strip.png`, `-mask.png` | The paraglider canopy over underside. |
-| `liveries/<folder>/thumbs/<type>.webp` | A small picture of the design for each aircraft type (fits 256 x 256, key colors). |
+| `liveries/<folder>/thumbs/<type>.webp` | A small picture of the design for each aircraft type (fits 256 x 256, key colors on white). Made with the clean body when the design has one. |
+| `liveries/<folder>/thumbs/<type>-mask.webp` | The same picture as a lossless mask (R = primary, G = accent, B = base; transparent around the pictures), to paint a thumbnail in any colors with `paintMaskPixels`, as the gallery does. |
 | `src/index.js` | The library as an ES module. |
 | `templates/<type>/<asset>.svg` | Blank drawing templates. |
 

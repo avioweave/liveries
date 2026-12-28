@@ -103,3 +103,20 @@ test('every surface of every type has a preview mesh with full UVs', () => {
     }
   }
 })
+
+test('painted lofts wrap to the top and bottom center lines: no plain strip along a painted body', async () => {
+  const { surfaceFrames } = await import('../demo/shapes.js')
+  for (const [left, right] of [['blimp.envelope.left', 'blimp.envelope.right'], ['blimp.gondola.left', 'blimp.gondola.right'], ['body.left', 'body.right'], ['nose.left', 'nose.right'], ['helicopter.door.left', 'helicopter.door.right'], ['helicopter.boom.left', 'helicopter.boom.right']]) {
+    const [l] = surfaceFrames(left)
+    const [r] = surfaceFrames(right)
+    for (const s of [0.1, 0.5, 0.9]) {
+      for (const t of [0, 1]) {
+        // The two sides meet: the same point at the top (t = 0) and bottom (t = 1) center lines.
+        const a = l.point(s, t)
+        const b = r.point(s, t)
+        assert.ok(a.every((c, i) => Math.abs(c - b[i]) < 1e-9), `${left} and ${right} meet at s=${s} t=${t}`)
+        assert.ok(Math.abs(a[0]) < 1e-6, `${left} reaches the center line (x=${a[0]})`)
+      }
+    }
+  }
+})

@@ -14,6 +14,10 @@ import { threeTextureMatrix } from './surfaces.js'
 
 const PROGRAM_KEY = 'avioweave-livery-2'
 
+// The paint's finish (MeshStandardMaterial roughness and metalness). Plain painted parts of a model (a nose cap, an
+// unpainted panel in the base color) should use the same values so they shine like the livery next to them.
+export const LIVERY_FINISH = Object.freeze({ roughness: 0.45, metalness: 0.05 })
+
 // Turn a mask into a texture set up for one surface. A texture that is already in use for a different surface
 // setup is cloned (sharing the same image), so one mask can serve several faces.
 export function prepareMaskTexture (THREE, mask, surface = {}) {
@@ -46,7 +50,7 @@ export function createLiveryMaterial (THREE, { mask, colors, surface = {}, mater
     liveryAccent: { value: new THREE.Color() },
     liveryBase: { value: new THREE.Color() }
   }
-  const result = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05, ...material })
+  const result = new THREE.MeshStandardMaterial({ ...LIVERY_FINISH, ...material })
   result.map = prepareMaskTexture(THREE, mask, surface)
   result.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms)

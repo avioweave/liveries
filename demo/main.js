@@ -1,7 +1,7 @@
 // The paint factory gallery: find a design, pick an aircraft type and colors, see it in 3D, copy or send it.
 import {
   loadCatalog, findLiveries, distinctValues, designPalettes, designTypes, shuffleColors, sendSelection,
-  makeSelection, AIRCRAFT_TYPES, KEY_COLORS
+  makeSelection, AIRCRAFT_TYPES, KEY_COLORS, paintMaskPixels, recolorSvg
 } from '../src/index.js'
 import { createPreview } from './preview.js'
 
@@ -70,9 +70,81 @@ function thumbnailFor (entry) {
   return new URL(entry.assets[THUMB_ASSET[state.type]].vector, base).href
 }
 
+// Thumbnails in the chosen colors. The built site has a small lossless mask per design and type
+// (thumbs/<type>-mask.webp, with the clean body); each visible one is painted on a canvas with the paint formula
+// (paintMaskPixels), and repainted whenever the colors change. The key-color webp stays underneath as the fallback.
+// Without a build (the repository), the SVG itself is recolored. Off-screen thumbnails load when scrolled near.
+const thumbs = new Map()   // button -> { entry, img, canvas, mask: ImageData | null, svg: string | null }
+let thumbObserver = null
+let repaintQueued = false
+
+// The colors a thumbnail shows: the design's own palette of that name, or the custom (or shuffled) colors for all.
+function thumbColors (entry) {
+  if (state.palette === 'custom') return state.colors
+  const palettes = designPalettes(entry, state.type)
+  return (palettes.find(p => p.name === state.palette) ?? palettes[0]).colors
+}
+
+function paintThumb (thumb) {
+  const colors = thumbColors(thumb.entry)
+  if (thumb.mask) {
+    const { width, height, data } = thumb.mask
+    if (thumb.canvas.width !== width || thumb.canvas.height !== height) Object.assign(thumb.canvas, { width, height })
+    thumb.canvas.getContext('2d').putImageData(new ImageData(paintMaskPixels(data, colors), width, height), 0, 0)
+    thumb.canvas.dataset.colors = `${colors.primary} ${colors.accent} ${colors.base}`
+    thumb.canvas.hidden = false
+    thumb.img.hidden = true
+  } else if (thumb.svg) {
+    if (thumb.img.src.startsWith('blob:')) URL.revokeObjectURL(thumb.img.src)
+    thumb.img.src = URL.createObjectURL(new Blob([recolorSvg(thumb.svg, colors)], { type: 'image/svg+xml' }))
+  }
+}
+
+async function loadThumb (thumb) {
+  if (thumb.loading) return
+  thumb.loading = true
+  const { entry } = thumb
+  const base = new URL(`${entry.folder}/`, state.catalogURL)
+  try {
+    if (state.built && entry.thumbnailMasks?.[state.type]) {
+      const image = new Image()
+      image.src = new URL(entry.thumbnailMasks[state.type], base).href
+      await image.decode()
+      const c = document.createElement('canvas')
+      Object.assign(c, { width: image.naturalWidth, height: image.naturalHeight })
+      const ctx = c.getContext('2d', { willReadFrequently: true })
+      ctx.drawImage(image, 0, 0)
+      thumb.mask = ctx.getImageData(0, 0, c.width, c.height)
+    } else if (!state.built) {
+      const response = await fetch(new URL(entry.assets[THUMB_ASSET[state.type]].vector, base))
+      if (response.ok) thumb.svg = await response.text()
+    }
+    if (thumbs.get(thumb.button) === thumb) paintThumb(thumb)
+  } catch { /* keep the key-color picture */ }
+}
+
+function repaintThumbs () {
+  if (repaintQueued) return
+  repaintQueued = true
+  requestAnimationFrame(() => {
+    repaintQueued = false
+    for (const thumb of thumbs.values()) if (thumb.mask || thumb.svg) paintThumb(thumb)
+  })
+}
+
 function renderList () {
   state.list = findLiveries(state.catalog, { text: $('search').value, collection: $('collection').value, series: $('series').value, aircraftType: state.type })
   const ul = $('results')
+  thumbObserver?.disconnect()
+  thumbs.clear()
+  thumbObserver = new IntersectionObserver(seen => {
+    for (const e of seen) {
+      if (!e.isIntersecting) continue
+      thumbObserver.unobserve(e.target)
+      const thumb = thumbs.get(e.target)
+      if (thumb) loadThumb(thumb)
+    }
+  }, { root: ul, rootMargin: '240px 0px' })
   ul.replaceChildren(...state.list.map(entry => {
     const li = document.createElement('li')
     const button = document.createElement('button')
@@ -83,13 +155,19 @@ function renderList () {
     img.loading = 'lazy'
     img.alt = ''
     img.src = thumbnailFor(entry)
+    const canvas = document.createElement('canvas')
+    canvas.className = 'thumb'
+    canvas.hidden = true
+    canvas.setAttribute('aria-hidden', 'true')
     const b = document.createElement('b')
     b.textContent = `${entry.id} ${entry.name}`
     const small = document.createElement('small')
     small.textContent = [entry.series, entry.sourceName && `was ${entry.sourceName}`].filter(Boolean).join(' · ')
-    button.append(img, b, small)
+    button.append(img, canvas, b, small)
     button.addEventListener('click', () => choose(entry))
     li.append(button)
+    thumbs.set(button, { entry, button, img, canvas, mask: null, svg: null })
+    thumbObserver.observe(button)
     return li
   }))
   $('count').textContent = `${state.list.length} of ${state.catalog.liveries.length} designs`
@@ -125,6 +203,7 @@ function applyPalette (name, colors) {
     state.colors = { ...found.colors }
   } else if (colors) state.colors = { ...colors }
   renderPaletteButtons()
+  repaintThumbs()
 }
 
 function renderDesign () {

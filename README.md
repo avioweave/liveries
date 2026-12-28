@@ -39,11 +39,13 @@ the wing tip, which side is the pilot's left, which pictures are mirrored or tur
 Open `index.html` through a web server (`npx http-server`, or any static server), or the published gallery. Search by
 name, ID, series or the design's previous motif name, filter by collection and series, and pick a design to see it in
 3D. Choose the aircraft type, then **Key colors**, **Colorful** or your own colors (three color pickers, or
-**Shuffle** for a random readable scheme, often on a dark or colored base). For balloons, **Show the basket** turns the (optional) basket on
+**Shuffle** for a random readable scheme, often on a dark or colored base); the thumbnails follow (each design in its
+own palette for Key colors and Colorful, your colors on all of them for custom and Shuffle). For balloons, **Show the basket** turns the (optional) basket on
 or off. Type a registration for airplanes; it is
 lettered on top of the paint on both sides and reads correctly on both, in a color picked for contrast, with a
 backing of **None**, **Auto** (a panel only when needed) or **Panel**. Designs show their clean body by default
-(the pattern without the old plain registration area); **Original** shows them as delivered. **Copy JSON** and **Download** give you
+(the pattern without the old plain registration area); **Original** shows them as delivered. Drag to turn the view, Shift-drag or right-drag to pan (two fingers on a
+touch screen), the wheel to zoom and double-click to reset. **Copy JSON** and **Download** give you
 the design and colors; **Send to hangar** shows it in an open AvioWeave Hangar tab.
 
 The 3D view uses [AvioWeave Hangar](https://github.com/lewismoten/avioweave-hangar)'s real models when it can reach
@@ -105,6 +107,8 @@ engines, UV layout and the UV check pattern: [USING.md](docs/USING.md).
 | `registrationSlots`, `layoutRegistration`, `chooseRegistrationStyle`, `paintShares` | Where and how to letter the registration: slots, layout, text color by WCAG contrast, backing panel ([details](docs/registration-interface.md)). |
 | `designPalettes(design, type)` | Key colors, colorful and any other palettes. |
 | `recolorSvg`, `maskSvg`, `svgToCanvas`, `loadMaskCanvas` | Use the SVGs directly (no build step). |
+| `paintMaskPixels(rgba, colors)` | Paint mask pixels (an `ImageData`'s data) in three colors with the mask math: how the gallery's thumbnails follow the chosen colors. |
+| `LIVERY_FINISH` | The paint's roughness and metalness; give plain parts in the base color the same so they shine alike. |
 | `shuffleColors()` | A random, readable color scheme. |
 | `sendSelection`, `onSelection`, `readSelection` | The gallery's "Send to hangar" message. |
 | `validateLivery(record)` | Check a design against the format. |
@@ -124,7 +128,8 @@ liveries/<folder>/<asset>.png                  key colors (sRGB)
 liveries/<folder>/<asset>-mask.png             mask (linear data)
 liveries/<folder>/canopy-strip.png, -mask.png  paraglider canopy over underside
 liveries/<folder>/body-clean.svg, -mask.png    the clean body (no plain registration area), body-clean.png
-liveries/<folder>/thumbs/<type>.webp           256 px picture per aircraft type
+liveries/<folder>/thumbs/<type>.webp           256 px picture per aircraft type (key colors, clean body)
+liveries/<folder>/thumbs/<type>-mask.webp      the same as a mask, to paint in any colors
 review/registration.html                       every clean body before and after, with its fill score
 src/index.js                                   this library
 templates/<type>/<asset>.svg                   blank drawing templates

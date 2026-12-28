@@ -51,6 +51,9 @@ cp -a "$SITE"/. "$work"/
 touch "$work/.nojekyll"
 cd "$work"
 git init -q -b gh-pages
+# No background auto-gc: it races the explicit `git gc` below ("gc is already running") and fails the publish.
+git config gc.auto 0
+git config gc.autoDetach false
 git add -A
 export GIT_AUTHOR_NAME="$author_name" GIT_AUTHOR_EMAIL="$author_email"
 export GIT_COMMITTER_NAME="$author_name" GIT_COMMITTER_EMAIL="$author_email"

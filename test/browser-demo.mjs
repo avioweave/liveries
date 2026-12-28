@@ -87,6 +87,28 @@ await waitShown()
 check('choosing a design shows it', (await page.textContent('#design-name')).startsWith('C02'))
 const using = await page.evaluate(() => window.paintFactory.preview.using)
 check(expectHangar ? 'the airplane is shown on the hangar Needle' : 'the airplane is shown on the simple shape', expectHangar ? using === 'hangar:needle' : using === 'shapes', using)
+// Changing the design keeps the camera (zoom and angle); a new aircraft type reframes.
+{
+  const box = await page.locator('#view').boundingBox()
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, -120); await page.waitForTimeout(50) }
+  const zoomed = await page.evaluate(() => window.paintFactory.preview.camera())
+  await page.fill('#search', 'O37')
+  await page.locator('#results button').first().click()
+  await waitShown()
+  const after = await page.evaluate(() => window.paintFactory.preview.camera())
+  check('changing the pattern keeps the zoom', Math.abs(after.distance - zoomed.distance) < 1e-6, `${zoomed.distance.toFixed(2)} -> ${after.distance.toFixed(2)}`)
+  check('changing the pattern keeps the angle', after.yaw === zoomed.yaw && after.pitch === zoomed.pitch)
+  await page.click('#types [data-type=helicopter]')
+  await waitShown()
+  const heli = await page.evaluate(() => window.paintFactory.preview.camera())
+  check('a different aircraft type reframes the camera', Math.abs(heli.distance - zoomed.distance) > 1e-6, `${heli.distance.toFixed(2)}`)
+  await page.click('#types [data-type=airplane]')
+  await waitShown()
+  await page.fill('#search', 'C02')
+  await page.locator('#results button').first().click()
+  await waitShown()
+}
 await page.fill('#search', '')
 
 // Registration: two letter panels, one per side, inside the bodyID box, reading left to right from outside.

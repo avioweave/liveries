@@ -305,8 +305,10 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
       holder.add(model.group)
       const box = new THREE.Box3().setFromObject(model.group)
       const size = box.getSize(new THREE.Vector3())
-      state.target.copy(box.getCenter(new THREE.Vector3()))
-      state.distance = Math.max(size.x, size.y, size.z) * 1.9
+      if (options.reframe) {
+        state.target.copy(box.getCenter(new THREE.Vector3()))
+        state.distance = Math.max(size.x, size.y, size.z) * 1.9
+      }
       state.using = `hangar:${id}`
       return true
     } catch (error) {
@@ -318,13 +320,18 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
   // Show a design: selection = { type, palette, colors, registration }; options = { catalogURL, built }.
   async function show (entry, selection, options) {
     const token = Symbol('show')
-    current = { entry, selection, token, options }
-    const opts = { ...options, token }
-    const paint = paintEntry(entry, selection, options)
     const type = selection.type
-    state.framing = FRAMING[type]
-    state.target.set(...state.framing.target)
-    state.distance = state.framing.distance
+    // Keep the learner's camera (zoom, angle) when only the design changes;
+    // reframe only for the first show or a different aircraft type.
+    const reframe = !current || current.selection?.type !== type
+    current = { entry, selection, token, options }
+    const opts = { ...options, token, reframe }
+    const paint = paintEntry(entry, selection, options)
+    if (reframe) {
+      state.framing = FRAMING[type]
+      state.target.set(...state.framing.target)
+      state.distance = state.framing.distance
+    }
     const viaHangar = await showHangar(paint, type, selection, opts)
     if (!viaHangar && current.token === token) await showShapes(paint, type, selection.colors, selection.registration, opts)
     render()
@@ -354,6 +361,7 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
   resize()
   return {
     show, setColors, setRegistration, setRegistrationStyle, setView, render,
+    camera: () => ({ distance: state.distance, yaw: state.yaw, pitch: state.pitch }),   // for tests
     registrationInfo: () => decals.map(d => ({ side: d.side, ...d.style })),
     get using () { return state.using },
     get hangarAvailable () { return hangar ? true : hangar === null ? false : undefined },

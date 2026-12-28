@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.7
+
+- **The camera stays put when you change the pattern.** Lewis Moten reported "every time i change the pattern in
+  liveries, the camera zoom resets." Choosing another design, palette or registration now keeps your zoom and angle;
+  the view only reframes the first time a design is shown or when you pick a different aircraft type (a balloon
+  and a paraglider need different framing). `preview.camera()` reports the camera for tests; the browser test
+  zooms, changes the pattern and checks the zoom is kept.
+
 ## 0.1.6
 
 - **O32 Sweetheart revision 2.** Lewis Moten asked to "remove the middle hump from all hearts in this case": hearts

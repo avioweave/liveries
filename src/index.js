@@ -2,7 +2,7 @@
 // plus the tools to load, search and render them. Plain ES modules, no dependencies; the three.js helpers take
 // THREE as an argument. Start with README.md; the format is specified in docs/FORMAT.md.
 
-export const VERSION = '0.1.6'
+export const VERSION = '0.1.7'
 
 export {
   SCHEMA_VERSION, KEY_COLORS, MASK_COLORS, PAINTS, PALETTE_NAMES, ASSETS, AIRCRAFT_TYPES, TYPE_NAMES,

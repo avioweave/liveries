@@ -1,0 +1,22 @@
+{
+ "id": "C14",
+ "name": "Dewdrop",
+ "folder": "C14-Dewdrop",
+ "overlayUncovers": 0.601,
+ "region": {
+  "x0": 613,
+  "y0": 75,
+  "x1": 1987,
+  "y1": 423,
+  "pixels": 384106
+ },
+ "continuity": 0.999,
+ "rawContinuity": 0.859,
+ "baseline": 0.86,
+ "blank": -0.178,
+ "insideBase": 0.476,
+ "score": 0.999,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,22 @@
+{
+ "id": "C39",
+ "name": "Reverse Dart",
+ "folder": "C39-Reverse-Dart",
+ "overlayUncovers": 0.532,
+ "region": {
+  "x0": 654,
+  "y0": 11,
+  "x1": 1782,
+  "y1": 500,
+  "pixels": 404828
+ },
+ "continuity": 0.978,
+ "rawContinuity": 0.967,
+ "baseline": 0.989,
+ "blank": -0.315,
+ "insideBase": 0.596,
+ "score": 0.978,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

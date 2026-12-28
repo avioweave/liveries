@@ -1,0 +1,22 @@
+{
+ "id": "O22",
+ "name": "Sun Fan",
+ "folder": "O22-Sun-Fan",
+ "overlayUncovers": 1,
+ "region": {
+  "x0": 633,
+  "y0": 38,
+  "x1": 1926,
+  "y1": 466,
+  "pixels": 414534
+ },
+ "continuity": 0.999,
+ "rawContinuity": 0.944,
+ "baseline": 0.945,
+ "blank": 0,
+ "insideBase": 0,
+ "score": 0.999,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

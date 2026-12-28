@@ -1,0 +1,22 @@
+{
+ "id": "O42",
+ "name": "Pacific Curl",
+ "folder": "O42-Pacific-Curl",
+ "overlayUncovers": 0.496,
+ "region": {
+  "x0": 654,
+  "y0": 11,
+  "x1": 1782,
+  "y1": 500,
+  "pixels": 404828
+ },
+ "continuity": 1,
+ "rawContinuity": 0.964,
+ "baseline": 0.949,
+ "blank": 0.088,
+ "insideBase": 0.577,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

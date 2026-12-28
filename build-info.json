@@ -1,0 +1,17 @@
+{
+ "version": "0.1.8",
+ "schemaVersion": 2,
+ "designs": 93,
+ "types": [
+  "airplane",
+  "helicopter",
+  "paraglider",
+  "balloon",
+  "blimp"
+ ],
+ "bytes": {
+  "all": 165368105,
+  "png": 145047231,
+  "webp": 8029420
+ }
+}

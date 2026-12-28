@@ -1,0 +1,22 @@
+{
+ "id": "C30",
+ "name": "Valance",
+ "folder": "C30-Valance",
+ "overlayUncovers": 0.474,
+ "region": {
+  "x0": 572,
+  "y0": 75,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409601
+ },
+ "continuity": 0.995,
+ "rawContinuity": 0.925,
+ "baseline": 0.93,
+ "blank": 0.183,
+ "insideBase": 0.456,
+ "score": 0.995,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

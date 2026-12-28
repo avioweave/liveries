@@ -1,0 +1,26 @@
+{
+ "id": "O12",
+ "name": "Greek Key",
+ "folder": "O12-Greek-Key",
+ "overlayUncovers": 0.526,
+ "region": {
+  "x0": 715,
+  "y0": 88,
+  "x1": 1844,
+  "y1": 410,
+  "pixels": 336401
+ },
+ "continuity": 0.752,
+ "rawContinuity": 0.708,
+ "baseline": 0.94,
+ "blank": -0.231,
+ "insideBase": 0.527,
+ "score": 0.752,
+ "flagged": true,
+ "fixed": false,
+ "review": {
+  "outcome": "approved",
+  "question": "Flagged by the fill score.",
+  "note": "approved: Lewis was happy with the clean body; no change."
+ }
+}

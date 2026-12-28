@@ -1,0 +1,22 @@
+{
+ "id": "O29",
+ "name": "Daisy Chain",
+ "folder": "O29-Daisy-Chain",
+ "overlayUncovers": 0.382,
+ "region": {
+  "x0": 613,
+  "y0": 75,
+  "x1": 1987,
+  "y1": 423,
+  "pixels": 384106
+ },
+ "continuity": 0.981,
+ "rawContinuity": 0.874,
+ "baseline": 0.891,
+ "blank": 0.06,
+ "insideBase": 0.616,
+ "score": 0.981,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

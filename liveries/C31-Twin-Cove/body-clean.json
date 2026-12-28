@@ -1,0 +1,22 @@
+{
+ "id": "C31",
+ "name": "Twin Cove",
+ "folder": "C31-Twin-Cove",
+ "overlayUncovers": 0.15,
+ "region": {
+  "x0": 633,
+  "y0": 38,
+  "x1": 1926,
+  "y1": 466,
+  "pixels": 414534
+ },
+ "continuity": 0.978,
+ "rawContinuity": 0.899,
+ "baseline": 0.919,
+ "blank": 0.308,
+ "insideBase": 0.672,
+ "score": 0.87,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

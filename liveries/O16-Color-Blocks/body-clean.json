@@ -1,0 +1,22 @@
+{
+ "id": "O16",
+ "name": "Color Blocks",
+ "folder": "O16-Color-Blocks",
+ "overlayUncovers": 0.755,
+ "region": {
+  "x0": 654,
+  "y0": 87,
+  "x1": 1885,
+  "y1": 410,
+  "pixels": 372973
+ },
+ "continuity": 1,
+ "rawContinuity": 0.968,
+ "baseline": 0.772,
+ "blank": -0.089,
+ "insideBase": 0.247,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

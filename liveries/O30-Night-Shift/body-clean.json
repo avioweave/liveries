@@ -1,0 +1,22 @@
+{
+ "id": "O30",
+ "name": "Night Shift",
+ "folder": "O30-Night-Shift",
+ "overlayUncovers": 1,
+ "region": {
+  "x0": 654,
+  "y0": 11,
+  "x1": 1782,
+  "y1": 500,
+  "pixels": 404828
+ },
+ "continuity": 0.967,
+ "rawContinuity": 0.939,
+ "baseline": 0.971,
+ "blank": 0,
+ "insideBase": 0,
+ "score": 0.967,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,22 @@
+{
+ "id": "C44",
+ "name": "Herringbone",
+ "folder": "C44-Herringbone",
+ "overlayUncovers": 0.554,
+ "region": {
+  "x0": 552,
+  "y0": 0,
+  "x1": 2028,
+  "y1": 511,
+  "pixels": 610508
+ },
+ "continuity": 0.999,
+ "rawContinuity": 0.991,
+ "baseline": 0.991,
+ "blank": -0.232,
+ "insideBase": 0.595,
+ "score": 0.999,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

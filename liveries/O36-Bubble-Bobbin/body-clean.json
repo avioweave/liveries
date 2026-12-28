@@ -1,0 +1,22 @@
+{
+ "id": "O36",
+ "name": "Bubble Bobbin",
+ "folder": "O36-Bubble-Bobbin",
+ "overlayUncovers": 0.314,
+ "region": {
+  "x0": 715,
+  "y0": 88,
+  "x1": 1844,
+  "y1": 410,
+  "pixels": 336401
+ },
+ "continuity": 0.978,
+ "rawContinuity": 0.86,
+ "baseline": 0.88,
+ "blank": 0.056,
+ "insideBase": 0.709,
+ "score": 0.978,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

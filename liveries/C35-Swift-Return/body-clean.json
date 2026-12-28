@@ -1,0 +1,22 @@
+{
+ "id": "C35",
+ "name": "Swift Return",
+ "folder": "C35-Swift-Return",
+ "overlayUncovers": 0.5,
+ "region": {
+  "x0": 633,
+  "y0": 63,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409157
+ },
+ "continuity": 0.999,
+ "rawContinuity": 0.955,
+ "baseline": 0.955,
+ "blank": 0.001,
+ "insideBase": 0.473,
+ "score": 0.999,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

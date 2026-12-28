@@ -1,0 +1,22 @@
+{
+ "id": "C38",
+ "name": "Wingtip Flash",
+ "folder": "C38-Wingtip-Flash",
+ "overlayUncovers": 0.384,
+ "region": {
+  "x0": 613,
+  "y0": 75,
+  "x1": 1987,
+  "y1": 423,
+  "pixels": 384106
+ },
+ "continuity": 0.998,
+ "rawContinuity": 0.933,
+ "baseline": 0.935,
+ "blank": 0.079,
+ "insideBase": 0.641,
+ "score": 0.998,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

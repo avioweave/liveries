@@ -1,0 +1,22 @@
+{
+ "id": "C21",
+ "name": "Deco Loom",
+ "folder": "C21-Deco-Loom",
+ "overlayUncovers": 0.641,
+ "region": {
+  "x0": 715,
+  "y0": 88,
+  "x1": 1844,
+  "y1": 410,
+  "pixels": 336401
+ },
+ "continuity": 0.994,
+ "rawContinuity": 0.962,
+ "baseline": 0.968,
+ "blank": -0.188,
+ "insideBase": 0.504,
+ "score": 0.994,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

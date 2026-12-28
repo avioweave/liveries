@@ -1,0 +1,22 @@
+{
+ "id": "C08",
+ "name": "Twin Shuttle",
+ "folder": "C08-Twin-Shuttle",
+ "overlayUncovers": 0.469,
+ "region": {
+  "x0": 552,
+  "y0": 0,
+  "x1": 2028,
+  "y1": 511,
+  "pixels": 610508
+ },
+ "continuity": 1,
+ "rawContinuity": 0.968,
+ "baseline": 0.966,
+ "blank": 0.044,
+ "insideBase": 0.763,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

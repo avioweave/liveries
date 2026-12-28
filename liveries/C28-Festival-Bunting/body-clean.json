@@ -1,0 +1,22 @@
+{
+ "id": "C28",
+ "name": "Festival Bunting",
+ "folder": "C28-Festival-Bunting",
+ "overlayUncovers": 0.561,
+ "region": {
+  "x0": 654,
+  "y0": 0,
+  "x1": 1905,
+  "y1": 410,
+  "pixels": 426586
+ },
+ "continuity": 0.998,
+ "rawContinuity": 0.916,
+ "baseline": 0.918,
+ "blank": -0.139,
+ "insideBase": 0.296,
+ "score": 0.998,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

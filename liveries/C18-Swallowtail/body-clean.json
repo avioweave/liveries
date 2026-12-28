@@ -1,0 +1,22 @@
+{
+ "id": "C18",
+ "name": "Swallowtail",
+ "folder": "C18-Swallowtail",
+ "overlayUncovers": 0.537,
+ "region": {
+  "x0": 572,
+  "y0": 75,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409601
+ },
+ "continuity": 0.957,
+ "rawContinuity": 0.81,
+ "baseline": 0.847,
+ "blank": -0.001,
+ "insideBase": 0.526,
+ "score": 0.957,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

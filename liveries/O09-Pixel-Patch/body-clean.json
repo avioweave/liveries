@@ -1,0 +1,26 @@
+{
+ "id": "O09",
+ "name": "Pixel Patch",
+ "folder": "O09-Pixel-Patch",
+ "overlayUncovers": 0.659,
+ "region": {
+  "x0": 572,
+  "y0": 75,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409601
+ },
+ "continuity": 0.889,
+ "rawContinuity": 0.844,
+ "baseline": 0.949,
+ "blank": 0.176,
+ "insideBase": 0.33,
+ "score": 0.889,
+ "flagged": true,
+ "fixed": true,
+ "review": {
+  "outcome": "fixed",
+  "question": "The white square at lower left should probably have a red or blue square in its upper-right quadrant; the design doesn't use 2x2 blocks.",
+  "note": "fixed: the 2x2 white block (x 32-46, y 20-40) came from mirroring the grid's white column 9 at the seam; no 2x2 blocks appear anywhere else on the body or the other pictures. Its upper-right cell (x 40-46, y 20-30) is now blue (red above and to the right)."
+ }
+}

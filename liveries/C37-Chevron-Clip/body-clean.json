@@ -1,0 +1,22 @@
+{
+ "id": "C37",
+ "name": "Chevron Clip",
+ "folder": "C37-Chevron-Clip",
+ "overlayUncovers": 0.391,
+ "region": {
+  "x0": 654,
+  "y0": 87,
+  "x1": 1885,
+  "y1": 410,
+  "pixels": 372973
+ },
+ "continuity": 1,
+ "rawContinuity": 0.95,
+ "baseline": 0.915,
+ "blank": -0.11,
+ "insideBase": 0.536,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

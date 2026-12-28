@@ -1,0 +1,22 @@
+{
+ "id": "O31",
+ "name": "Puzzle Quilt",
+ "folder": "O31-Puzzle-Quilt",
+ "overlayUncovers": 0.659,
+ "region": {
+  "x0": 654,
+  "y0": 0,
+  "x1": 1905,
+  "y1": 410,
+  "pixels": 426586
+ },
+ "continuity": 0.984,
+ "rawContinuity": 0.889,
+ "baseline": 0.904,
+ "blank": 0.233,
+ "insideBase": 0.249,
+ "score": 0.951,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,22 @@
+{
+ "id": "C02",
+ "name": "Spearpoint",
+ "folder": "C02-Spearpoint",
+ "overlayUncovers": 0.594,
+ "region": {
+  "x0": 613,
+  "y0": 75,
+  "x1": 1987,
+  "y1": 423,
+  "pixels": 384106
+ },
+ "continuity": 0.989,
+ "rawContinuity": 0.895,
+ "baseline": 0.904,
+ "blank": -0.101,
+ "insideBase": 0.535,
+ "score": 0.989,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

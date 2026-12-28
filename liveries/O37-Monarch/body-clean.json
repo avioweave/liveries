@@ -1,0 +1,26 @@
+{
+ "id": "O37",
+ "name": "Monarch",
+ "folder": "O37-Monarch",
+ "overlayUncovers": 0.971,
+ "region": {
+  "x0": 592,
+  "y0": 50,
+  "x1": 1967,
+  "y1": 449,
+  "pixels": 494894
+ },
+ "continuity": 0.984,
+ "rawContinuity": 0.917,
+ "baseline": 0.932,
+ "blank": -0.023,
+ "insideBase": 0.033,
+ "score": 0.984,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "kept",
+  "question": "Some circles are doubled up. Is that part of the design elsewhere?",
+  "note": "kept: the spot chains end in a doubled circle; one doubled pair was always visible on the body's front half at about x 18-20, y 34-36 (outside the old plain area)."
+ }
+}

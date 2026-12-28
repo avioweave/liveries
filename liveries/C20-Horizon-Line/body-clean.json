@@ -1,0 +1,22 @@
+{
+ "id": "C20",
+ "name": "Horizon Line",
+ "folder": "C20-Horizon-Line",
+ "overlayUncovers": 0.616,
+ "region": {
+  "x0": 552,
+  "y0": 0,
+  "x1": 2028,
+  "y1": 511,
+  "pixels": 610508
+ },
+ "continuity": 1,
+ "rawContinuity": 0.961,
+ "baseline": 0.961,
+ "blank": -0.104,
+ "insideBase": 0.465,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

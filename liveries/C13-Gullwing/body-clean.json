@@ -1,0 +1,22 @@
+{
+ "id": "C13",
+ "name": "Gullwing",
+ "folder": "C13-Gullwing",
+ "overlayUncovers": 0.537,
+ "region": {
+  "x0": 654,
+  "y0": 87,
+  "x1": 1885,
+  "y1": 410,
+  "pixels": 372973
+ },
+ "continuity": 1,
+ "rawContinuity": 0.968,
+ "baseline": 0.924,
+ "blank": -0.161,
+ "insideBase": 0.522,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

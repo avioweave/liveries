@@ -1,0 +1,22 @@
+{
+ "id": "O38",
+ "name": "Peacock Plume",
+ "folder": "O38-Peacock-Plume",
+ "overlayUncovers": 0.961,
+ "region": {
+  "x0": 633,
+  "y0": 63,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409157
+ },
+ "continuity": 1,
+ "rawContinuity": 0.921,
+ "baseline": 0.873,
+ "blank": 0.019,
+ "insideBase": 0.019,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,22 @@
+{
+ "id": "O26",
+ "name": "Liberty Rays",
+ "folder": "O26-Liberty-Rays",
+ "overlayUncovers": 0.474,
+ "region": {
+  "x0": 633,
+  "y0": 63,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409157
+ },
+ "continuity": 0.992,
+ "rawContinuity": 0.861,
+ "baseline": 0.868,
+ "blank": -0.096,
+ "insideBase": 0.42,
+ "score": 0.992,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

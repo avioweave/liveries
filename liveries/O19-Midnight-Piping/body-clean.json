@@ -1,0 +1,22 @@
+{
+ "id": "O19",
+ "name": "Midnight Piping",
+ "folder": "O19-Midnight-Piping",
+ "overlayUncovers": 0.314,
+ "region": {
+  "x0": 654,
+  "y0": 0,
+  "x1": 1905,
+  "y1": 410,
+  "pixels": 426586
+ },
+ "continuity": 0.998,
+ "rawContinuity": 0.921,
+ "baseline": 0.923,
+ "blank": 0.093,
+ "insideBase": 0.645,
+ "score": 0.998,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

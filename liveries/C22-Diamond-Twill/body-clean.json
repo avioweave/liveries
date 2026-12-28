@@ -1,0 +1,22 @@
+{
+ "id": "C22",
+ "name": "Diamond Twill",
+ "folder": "C22-Diamond-Twill",
+ "overlayUncovers": 0.602,
+ "region": {
+  "x0": 592,
+  "y0": 50,
+  "x1": 1967,
+  "y1": 449,
+  "pixels": 494894
+ },
+ "continuity": 0.997,
+ "rawContinuity": 0.937,
+ "baseline": 0.939,
+ "blank": -0.325,
+ "insideBase": 0.56,
+ "score": 0.997,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

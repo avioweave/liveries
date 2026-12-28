@@ -1,0 +1,22 @@
+{
+ "id": "C23",
+ "name": "Fan Fold",
+ "folder": "C23-Fan-Fold",
+ "overlayUncovers": 0.509,
+ "region": {
+  "x0": 633,
+  "y0": 63,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409157
+ },
+ "continuity": 1,
+ "rawContinuity": 0.936,
+ "baseline": 0.935,
+ "blank": -0.049,
+ "insideBase": 0.453,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

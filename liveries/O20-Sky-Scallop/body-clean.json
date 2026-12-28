@@ -1,0 +1,22 @@
+{
+ "id": "O20",
+ "name": "Sky Scallop",
+ "folder": "O20-Sky-Scallop",
+ "overlayUncovers": 0.216,
+ "region": {
+  "x0": 654,
+  "y0": 88,
+  "x1": 2007,
+  "y1": 511,
+  "pixels": 461831
+ },
+ "continuity": 1,
+ "rawContinuity": 0.983,
+ "baseline": 0.983,
+ "blank": -0.208,
+ "insideBase": 0.525,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

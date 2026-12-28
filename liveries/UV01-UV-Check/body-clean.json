@@ -1,0 +1,26 @@
+{
+ "id": "UV01",
+ "name": "UV Check",
+ "folder": "UV01-UV-Check",
+ "overlayUncovers": 0.286,
+ "region": {
+  "x0": 941,
+  "y0": 116,
+  "x1": 1659,
+  "y1": 374,
+  "pixels": 181689
+ },
+ "continuity": 0.354,
+ "rawContinuity": 0.35,
+ "baseline": 0.989,
+ "blank": -0.11,
+ "insideBase": 0.69,
+ "score": 0.354,
+ "flagged": true,
+ "fixed": false,
+ "review": {
+  "outcome": "approved",
+  "question": "Flagged by the fill score (test pattern).",
+  "note": "approved: Lewis was happy with the clean body; no change."
+ }
+}

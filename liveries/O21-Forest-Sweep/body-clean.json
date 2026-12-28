@@ -1,0 +1,22 @@
+{
+ "id": "O21",
+ "name": "Forest Sweep",
+ "folder": "O21-Forest-Sweep",
+ "overlayUncovers": 0.755,
+ "region": {
+  "x0": 572,
+  "y0": 75,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409601
+ },
+ "continuity": 0.994,
+ "rawContinuity": 0.82,
+ "baseline": 0.825,
+ "blank": -0.123,
+ "insideBase": 0.247,
+ "score": 0.994,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

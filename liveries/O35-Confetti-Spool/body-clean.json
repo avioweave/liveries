@@ -1,0 +1,26 @@
+{
+ "id": "O35",
+ "name": "Confetti Spool",
+ "folder": "O35-Confetti-Spool",
+ "overlayUncovers": 0.43,
+ "region": {
+  "x0": 552,
+  "y0": 0,
+  "x1": 2028,
+  "y1": 511,
+  "pixels": 610508
+ },
+ "continuity": 1,
+ "rawContinuity": 0.947,
+ "baseline": 0.937,
+ "blank": 0.071,
+ "insideBase": 0.702,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "kept",
+  "question": "Confetti pieces meeting look like raindrops rising from water; hanging triangles, one odd and two in a row very odd.",
+  "note": "kept: two curls joining in a point with a round bulb (the 'raindrop', body x 39-40, y 0-5) also appear at the center of the skirt and the canopy; hanging triangles are part of the confetti on every picture, and a pair side by side appears at the top center of the canopy and underside."
+ }
+}

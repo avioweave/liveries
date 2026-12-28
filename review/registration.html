@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean bodies: registration area review</title>
+<style>
+body { font: 14px/1.45 system-ui, sans-serif; background: #10161f; color: #e6edf3; margin: 0 auto; max-width: 1900px; padding: 16px 24px; }
+h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 28px; } p { max-width: 900px; color: #c9d1d9; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 14px; }
+figure { margin: 0; background: #1a2230; border: 1px solid #344255; border-radius: 8px; padding: 8px; }
+figure.flag { border-color: #ffd166; } figure.reviewed { border-color: #58a6ff; } figure.wide { grid-column: span 2; }
+.note { margin: 4px 0; font-size: 13px; color: #e6edf3; } .note.kept b { color: #7ee787; } .note.fixed b { color: #58a6ff; } .note.approved b { color: #d2a8ff; } .note.revised b { color: #ffa657; } .note i { color: #8b949e; }
+figcaption span.fixed { color: #58a6ff; }
+figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+figcaption { margin-top: 6px; font-size: 12.5px; color: #c9d1d9; } figcaption span { color: #ffd166; font-weight: 600; }
+code { color: #ffd166; }
+</style></head><body>
+<h1>Clean bodies: the pattern without the plain registration area</h1>
+<p>Each body picture left a plain area for the registration with one base-colored shape drawn over the pattern.
+The clean body leaves that shape out, so the pattern underneath shows; every pixel outside the shape's footprint is
+unchanged. Left: original. Right: clean. Key colors.</p>
+<p><b>Score</b> = continuity (border crossings where the paint 4 px outside the footprint matches the paint 4 px
+inside, relative to the same measure on a border 12 px further out in untouched pattern; 1 = stripes carry on as
+naturally as anywhere else) minus any <b>blank</b> excess over 0.2 (how much plainer the inside is than a ring
+around it). Flagged when continuity &lt; 0.9 or blank &gt; 0.35.</p>
+<h2>Reviewed by Lewis: 13</h2>
+<p>Notes from <code>liveries/clean-body-review.json</code>. <b>kept</b>: the questioned feature also appears where the
+art was always visible, so the clean body keeps it. <b>fixed</b>: corrected by the design's
+<code>body.clean-fix.svg</code>, which is clipped to the old plain area; those cards show original, clean (before the
+fix) and fixed. <b>revised</b>: the design itself was changed (a new revision, see its livery.json). <b>approved</b>: no change needed.</p>
+<div class="grid"><figure class="reviewed wide">
+  <img src="registration/C26.webp" alt="C26 Streamliner: original, clean and fixed (left to right)" loading="lazy">
+  <figcaption><b>C26 Streamliner</b> <span class="fixed">original · clean · fixed</span><br><p class="note fixed"><b>fixed</b> the middle blue stripe (y 19-22.8) had a white gap at x 36.9-42.4 where the front and mirrored halves stop short; elsewhere (canopy, underside) the stripe runs unbroken. The gap is closed.<br><i>Question: The horizontal blue line shouldn't be broken by white in between.</i></p>
+  score 0.994 · continuity 0.994 · blank -0.123 · inside base 0.52 · overlay 1375 x 349 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/C27.webp" alt="C27 Winged Gem: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C27 Winged Gem</b><br><p class="note approved"><b>approved</b> Lewis was happy with the clean body; no change.<br><i>Question: Looked at on the review page.</i></p>
+  score 0.996 · continuity 0.996 · blank -0.264 · inside base 0.679 · overlay 1129 x 490 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/C32.webp" alt="C32 Fluted Hem: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C32 Fluted Hem</b><br><p class="note kept"><b>kept</b> the bands end in the same pointed oval everywhere, including where the body was always visible (red at x 12-22, y 3-13 and blue at x 0-10, y 15-25 on the front half) and on the wing, envelope and canopy.<br><i>Question: Are the round parts supposed to be that pointy? Match the rounded scallops elsewhere.</i></p>
+  score 0.999 · continuity 0.999 · blank 0.05 · inside base 0.637 · overlay 1477 x 512 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/C45.webp" alt="C45 Grand Tour: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C45 Grand Tour</b><br><p class="note kept"><b>kept</b> the same join appears on the skirt and basket, where the bands meet their mirror image in a point (the peaked center) and on the gore, the same join as at the body's x 40, y 14-25.<br><i>Question: Joining arcs again; fine only if the design has them elsewhere.</i></p>
+  score 0.991 · continuity 0.991 · blank -0.102 · inside base 0.442 · overlay 1130 x 323 px</figcaption>
+</figure>
+<figure class="reviewed wide">
+  <img src="registration/O09.webp" alt="O09 Pixel Patch: original, clean and fixed (left to right)" loading="lazy">
+  <figcaption><b>O09 Pixel Patch</b> <span class="fixed">original · clean · fixed</span><br><p class="note fixed"><b>fixed</b> the 2x2 white block (x 32-46, y 20-40) came from mirroring the grid's white column 9 at the seam; no 2x2 blocks appear anywhere else on the body or the other pictures. Its upper-right cell (x 40-46, y 20-30) is now blue (red above and to the right).<br><i>Question: The white square at lower left should probably have a red or blue square in its upper-right quadrant; the design doesn't use 2x2 blocks.</i></p>
+  score 0.889 · continuity 0.889 · blank 0.176 · inside base 0.33 · overlay 1396 x 362 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/O10.webp" alt="O10 Freeform: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O10 Freeform</b><br><p class="note kept"><b>kept</b> the corner is part of the blue ribbon's own path (where its two curves meet at picture point 52, 18). The same corner is visible on the wing, fin, cabin and envelope at about x 52, y 18 of each picture (the path is drawn on all 21 pictures).<br><i>Question: Hard edge on the blue where the two arcs meet in the center on the right side.</i></p>
+  score 0.98 · continuity 0.98 · blank -0.098 · inside base 0.35 · overlay 1294 x 429 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/O12.webp" alt="O12 Greek Key: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O12 Greek Key</b><br><p class="note approved"><b>approved</b> Lewis was happy with the clean body; no change.<br><i>Question: Flagged by the fill score.</i></p>
+  score 0.752 · continuity 0.752 · blank -0.231 · inside base 0.527 · overlay 1130 x 323 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/O25.webp" alt="O25 Ruby Argyle: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O25 Ruby Argyle</b><br><p class="note approved"><b>approved</b> Lewis was happy with the clean body; no change.<br><i>Question: Looked at on the review page.</i></p>
+  score 0.998 · continuity 0.998 · blank -0.008 · inside base 0.15 · overlay 1376 x 400 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/O27.webp" alt="O27 Nested Arcs: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O27 Nested Arcs</b><br><p class="note kept"><b>kept</b> the nested arcs meet their mirror image in a point where the picture is mirrored, and that join appears on the skirt and basket (the blue arc's pointed top at the center) and on the gore. Also noted: inside the old plain area a red speed swoosh crosses and merges into the red arcs at about x 55, y 37 and x 88, y 24.<br><i>Question: Two arcs meet/join.</i></p>
+  score 0.987 · continuity 0.987 · blank -0.027 · inside base 0.379 · overlay 1355 x 512 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/O32.webp" alt="O32 Sweetheart: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O32 Sweetheart</b><br><p class="note revised"><b>revised</b> Lewis asked to &quot;remove the middle hump from all hearts in this case.&quot; The design itself is now revision 2: the merged heart on the body fold (x 40, y 31) and the 12 others on the skirt, basket, gore, canopy and underside are single upright hearts. The earlier finding still stands: the same merged heart appeared on the skirt and canopy, so it was a design-wide fold effect, not just under the box.<br><i>Question: A heart at lower left has a third, pointy hump; make it a proper heart.</i></p>
+  score 0.998 · continuity 0.998 · blank -0.009 · inside base 0.552 · overlay 1354 x 424 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/O35.webp" alt="O35 Confetti Spool: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O35 Confetti Spool</b><br><p class="note kept"><b>kept</b> two curls joining in a point with a round bulb (the 'raindrop', body x 39-40, y 0-5) also appear at the center of the skirt and the canopy; hanging triangles are part of the confetti on every picture, and a pair side by side appears at the top center of the canopy and underside.<br><i>Question: Confetti pieces meeting look like raindrops rising from water; hanging triangles, one odd and two in a row very odd.</i></p>
+  score 1 · continuity 1 · blank 0.071 · inside base 0.702 · overlay 1477 x 512 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/O37.webp" alt="O37 Monarch: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O37 Monarch</b><br><p class="note kept"><b>kept</b> the spot chains end in a doubled circle; one doubled pair was always visible on the body's front half at about x 18-20, y 34-36 (outside the old plain area).<br><i>Question: Some circles are doubled up. Is that part of the design elsewhere?</i></p>
+  score 0.984 · continuity 0.984 · blank -0.023 · inside base 0.033 · overlay 1376 x 400 px</figcaption>
+</figure>
+<figure class="reviewed">
+  <img src="registration/UV01.webp" alt="UV01 UV Check: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>UV01 UV Check</b><br><p class="note approved"><b>approved</b> Lewis was happy with the clean body; no change.<br><i>Question: Flagged by the fill score (test pattern).</i></p>
+  score 0.354 · continuity 0.354 · blank -0.11 · inside base 0.69 · overlay 719 x 259 px</figcaption>
+</figure></div>
+<h2>Needs a look: 0 of 91</h2>
+<p>None.</p>
+<h2>All designs, lowest score first</h2>
+<div class="grid"><figure class="">
+  <img src="registration/C31.webp" alt="C31 Twin Cove: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C31 Twin Cove</b><br>
+  score 0.87 · continuity 0.978 · blank 0.308 · inside base 0.672 · overlay 1294 x 429 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C41.webp" alt="C41 Flying Wedge: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C41 Flying Wedge</b><br>
+  score 0.927 · continuity 1 · blank 0.273 · inside base 0.539 · overlay 1354 x 424 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C29.webp" alt="C29 Cathedral Arch: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C29 Cathedral Arch</b><br>
+  score 0.928 · continuity 1 · blank 0.272 · inside base 0.731 · overlay 1354 x 424 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C10.webp" alt="C10 Crescent Moon: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C10 Crescent Moon</b><br>
+  score 0.948 · continuity 0.948 · blank -0.143 · inside base 0.646 · overlay 1376 x 400 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O31.webp" alt="O31 Puzzle Quilt: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O31 Puzzle Quilt</b><br>
+  score 0.951 · continuity 0.984 · blank 0.233 · inside base 0.249 · overlay 1252 x 411 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O07.webp" alt="O07 Switchback: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O07 Switchback</b><br>
+  score 0.952 · continuity 0.952 · blank 0.132 · inside base 0.305 · overlay 1252 x 411 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C18.webp" alt="C18 Swallowtail: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C18 Swallowtail</b><br>
+  score 0.957 · continuity 0.957 · blank -0.001 · inside base 0.526 · overlay 1396 x 362 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C06.webp" alt="C06 Double Needle: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C06 Double Needle</b><br>
+  score 0.963 · continuity 0.963 · blank -0.02 · inside base 0.38 · overlay 1396 x 362 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C07.webp" alt="C07 Signal Pennant: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C07 Signal Pennant</b><br>
+  score 0.966 · continuity 0.966 · blank -0.209 · inside base 0.424 · overlay 1294 x 429 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O30.webp" alt="O30 Night Shift: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O30 Night Shift</b><br>
+  score 0.967 · continuity 0.967 · blank 0 · inside base 0 · overlay 1129 x 490 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O39.webp" alt="O39 Koi Scales: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O39 Koi Scales</b><br>
+  score 0.968 · continuity 0.968 · blank -0.013 · inside base 0.127 · overlay 1355 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O11.webp" alt="O11 Persian Silk: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O11 Persian Silk</b><br>
+  score 0.975 · continuity 0.975 · blank 0.105 · inside base 0.696 · overlay 1477 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C39.webp" alt="C39 Reverse Dart: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C39 Reverse Dart</b><br>
+  score 0.978 · continuity 0.978 · blank -0.315 · inside base 0.596 · overlay 1129 x 490 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O36.webp" alt="O36 Bubble Bobbin: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O36 Bubble Bobbin</b><br>
+  score 0.978 · continuity 0.978 · blank 0.056 · inside base 0.709 · overlay 1130 x 323 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O13.webp" alt="O13 Ripple Warp: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O13 Ripple Warp</b><br>
+  score 0.979 · continuity 0.979 · blank 0 · inside base 0 · overlay 1376 x 400 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O43.webp" alt="O43 Blue Ridge: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O43 Blue Ridge</b><br>
+  score 0.979 · continuity 1 · blank 0.221 · inside base 0.633 · overlay 1252 x 411 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C04.webp" alt="C04 French Cuff: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C04 French Cuff</b><br>
+  score 0.98 · continuity 0.995 · blank 0.215 · inside base 0.577 · overlay 1252 x 411 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O29.webp" alt="O29 Daisy Chain: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O29 Daisy Chain</b><br>
+  score 0.981 · continuity 0.981 · blank 0.06 · inside base 0.616 · overlay 1375 x 349 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C16.webp" alt="C16 Loop Stitch: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C16 Loop Stitch</b><br>
+  score 0.982 · continuity 0.982 · blank -0.008 · inside base 0.566 · overlay 1252 x 411 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C33.webp" alt="C33 Windswept: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C33 Windswept</b><br>
+  score 0.983 · continuity 0.983 · blank -0.039 · inside base 0.378 · overlay 1130 x 323 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O45.webp" alt="O45 Phoenix Flight: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O45 Phoenix Flight</b><br>
+  score 0.984 · continuity 0.984 · blank 0 · inside base 0 · overlay 1396 x 362 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C19.webp" alt="C19 Morning Star: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C19 Morning Star</b><br>
+  score 0.985 · continuity 0.985 · blank -0.1 · inside base 0.508 · overlay 1294 x 429 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C43.webp" alt="C43 Pace Setter: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C43 Pace Setter</b><br>
+  score 0.986 · continuity 0.986 · blank -0.091 · inside base 0.454 · overlay 1294 x 429 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C24.webp" alt="C24 Sundial: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C24 Sundial</b><br>
+  score 0.988 · continuity 0.988 · blank -0.088 · inside base 0.562 · overlay 1355 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C02.webp" alt="C02 Spearpoint: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C02 Spearpoint</b><br>
+  score 0.989 · continuity 0.989 · blank -0.101 · inside base 0.535 · overlay 1375 x 349 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O18.webp" alt="O18 Harlequin: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O18 Harlequin</b><br>
+  score 0.989 · continuity 0.989 · blank -0.001 · inside base 0.066 · overlay 1129 x 490 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O26.webp" alt="O26 Liberty Rays: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O26 Liberty Rays</b><br>
+  score 0.992 · continuity 0.992 · blank -0.096 · inside base 0.42 · overlay 1335 x 374 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O41.webp" alt="O41 Tiger Stripe: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O41 Tiger Stripe</b><br>
+  score 0.992 · continuity 0.992 · blank 0 · inside base 0 · overlay 1375 x 349 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C21.webp" alt="C21 Deco Loom: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C21 Deco Loom</b><br>
+  score 0.994 · continuity 0.994 · blank -0.188 · inside base 0.504 · overlay 1130 x 323 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O21.webp" alt="O21 Forest Sweep: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O21 Forest Sweep</b><br>
+  score 0.994 · continuity 0.994 · blank -0.123 · inside base 0.247 · overlay 1396 x 362 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C30.webp" alt="C30 Valance: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C30 Valance</b><br>
+  score 0.995 · continuity 0.995 · blank 0.183 · inside base 0.456 · overlay 1396 x 362 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O24.webp" alt="O24 Split Ribbon: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O24 Split Ribbon</b><br>
+  score 0.996 · continuity 0.996 · blank 0.014 · inside base 0.412 · overlay 1130 x 323 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C22.webp" alt="C22 Diamond Twill: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C22 Diamond Twill</b><br>
+  score 0.997 · continuity 0.997 · blank -0.325 · inside base 0.56 · overlay 1376 x 400 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C17.webp" alt="C17 Oval Hoop: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C17 Oval Hoop</b><br>
+  score 0.998 · continuity 0.998 · blank 0.082 · inside base 0.476 · overlay 1354 x 424 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C28.webp" alt="C28 Festival Bunting: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C28 Festival Bunting</b><br>
+  score 0.998 · continuity 0.998 · blank -0.139 · inside base 0.296 · overlay 1252 x 411 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C38.webp" alt="C38 Wingtip Flash: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C38 Wingtip Flash</b><br>
+  score 0.998 · continuity 0.998 · blank 0.079 · inside base 0.641 · overlay 1375 x 349 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O14.webp" alt="O14 Orbital Thread: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O14 Orbital Thread</b><br>
+  score 0.998 · continuity 0.998 · blank -0.111 · inside base 0.574 · overlay 1335 x 374 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O19.webp" alt="O19 Midnight Piping: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O19 Midnight Piping</b><br>
+  score 0.998 · continuity 0.998 · blank 0.093 · inside base 0.645 · overlay 1252 x 411 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C09.webp" alt="C09 Tailored Tip: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C09 Tailored Tip</b><br>
+  score 0.999 · continuity 0.999 · blank 0.068 · inside base 0.467 · overlay 1130 x 323 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C14.webp" alt="C14 Dewdrop: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C14 Dewdrop</b><br>
+  score 0.999 · continuity 0.999 · blank -0.178 · inside base 0.476 · overlay 1375 x 349 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C35.webp" alt="C35 Swift Return: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C35 Swift Return</b><br>
+  score 0.999 · continuity 0.999 · blank 0.001 · inside base 0.473 · overlay 1335 x 374 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C44.webp" alt="C44 Herringbone: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C44 Herringbone</b><br>
+  score 0.999 · continuity 0.999 · blank -0.232 · inside base 0.595 · overlay 1477 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O06.webp" alt="O06 Glacier Glass: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O06 Glacier Glass</b><br>
+  score 0.999 · continuity 0.999 · blank -0.008 · inside base 0.389 · overlay 1129 x 490 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O22.webp" alt="O22 Sun Fan: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O22 Sun Fan</b><br>
+  score 0.999 · continuity 0.999 · blank 0 · inside base 0 · overlay 1294 x 429 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O33.webp" alt="O33 Cloud Nine: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O33 Cloud Nine</b><br>
+  score 0.999 · continuity 0.999 · blank 0.029 · inside base 0.428 · overlay 1396 x 362 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C01.webp" alt="C01 Running Stitch: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C01 Running Stitch</b><br>
+  score 1 · continuity 1 · blank -0.071 · inside base 0.78 · overlay 1232 x 324 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C03.webp" alt="C03 Stair Stitch: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C03 Stair Stitch</b><br>
+  score 1 · continuity 1 · blank -0.191 · inside base 0.711 · overlay 1129 x 490 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C05.webp" alt="C05 Bias Cut: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C05 Bias Cut</b><br>
+  score 1 · continuity 1 · blank -0.079 · inside base 0.695 · overlay 1354 x 424 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C08.webp" alt="C08 Twin Shuttle: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C08 Twin Shuttle</b><br>
+  score 1 · continuity 1 · blank 0.044 · inside base 0.763 · overlay 1477 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C11.webp" alt="C11 Silk Ribbon: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C11 Silk Ribbon</b><br>
+  score 1 · continuity 1 · blank -0.122 · inside base 0.505 · overlay 1335 x 374 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C12.webp" alt="C12 Button Loop: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C12 Button Loop</b><br>
+  score 1 · continuity 1 · blank 0.024 · inside base 0.509 · overlay 1355 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C13.webp" alt="C13 Gullwing: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C13 Gullwing</b><br>
+  score 1 · continuity 1 · blank -0.161 · inside base 0.522 · overlay 1232 x 324 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C15.webp" alt="C15 Silver Saber: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C15 Silver Saber</b><br>
+  score 1 · continuity 1 · blank -0.189 · inside base 0.554 · overlay 1129 x 490 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C20.webp" alt="C20 Horizon Line: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C20 Horizon Line</b><br>
+  score 1 · continuity 1 · blank -0.104 · inside base 0.465 · overlay 1477 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C23.webp" alt="C23 Fan Fold: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C23 Fan Fold</b><br>
+  score 1 · continuity 1 · blank -0.049 · inside base 0.453 · overlay 1335 x 374 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C25.webp" alt="C25 Arrow Awl: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C25 Arrow Awl</b><br>
+  score 1 · continuity 1 · blank -0.267 · inside base 0.437 · overlay 1232 x 324 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C34.webp" alt="C34 Cloud Bank: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C34 Cloud Bank</b><br>
+  score 1 · continuity 1 · blank 0.073 · inside base 0.484 · overlay 1376 x 400 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C36.webp" alt="C36 Feather Stitch: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C36 Feather Stitch</b><br>
+  score 1 · continuity 1 · blank 0.031 · inside base 0.496 · overlay 1355 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C37.webp" alt="C37 Chevron Clip: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C37 Chevron Clip</b><br>
+  score 1 · continuity 1 · blank -0.11 · inside base 0.536 · overlay 1232 x 324 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C40.webp" alt="C40 Selvedge: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C40 Selvedge</b><br>
+  score 1 · continuity 1 · blank -0.013 · inside base 0.51 · overlay 1252 x 411 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/C42.webp" alt="C42 Storm Stitch: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>C42 Storm Stitch</b><br>
+  score 1 · continuity 1 · blank -0.055 · inside base 0.523 · overlay 1396 x 362 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O01.webp" alt="O01 Checkered Flag: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O01 Checkered Flag</b><br>
+  score 1 · continuity 1 · blank 0 · inside base 0 · overlay 1376 x 400 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O02.webp" alt="O02 Live Wire: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O02 Live Wire</b><br>
+  score 1 · continuity 1 · blank 0 · inside base 0 · overlay 1335 x 374 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O03.webp" alt="O03 Wildcat: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O03 Wildcat</b><br>
+  score 1 · continuity 1 · blank -0.044 · inside base 0.714 · overlay 1355 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O04.webp" alt="O04 Fast Forward: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O04 Fast Forward</b><br>
+  score 1 · continuity 1 · blank 0.045 · inside base 0.668 · overlay 1232 x 324 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O05.webp" alt="O05 Hot Rod: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O05 Hot Rod</b><br>
+  score 1 · continuity 1 · blank 0 · inside base 0 · overlay 1375 x 349 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O08.webp" alt="O08 Nova Burst: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O08 Nova Burst</b><br>
+  score 1 · continuity 1 · blank 0 · inside base 0 · overlay 1354 x 424 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O15.webp" alt="O15 Ink Blot: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O15 Ink Blot</b><br>
+  score 1 · continuity 1 · blank -0.094 · inside base 0.577 · overlay 1355 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O16.webp" alt="O16 Color Blocks: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O16 Color Blocks</b><br>
+  score 1 · continuity 1 · blank -0.089 · inside base 0.247 · overlay 1232 x 324 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O17.webp" alt="O17 Square Spindle: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O17 Square Spindle</b><br>
+  score 1 · continuity 1 · blank -0.005 · inside base 0.42 · overlay 1375 x 349 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O20.webp" alt="O20 Sky Scallop: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O20 Sky Scallop</b><br>
+  score 1 · continuity 1 · blank -0.208 · inside base 0.525 · overlay 1354 x 424 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O23.webp" alt="O23 Step Stitch: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O23 Step Stitch</b><br>
+  score 1 · continuity 1 · blank 0.01 · inside base 0.7 · overlay 1477 x 512 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O28.webp" alt="O28 Button Box: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O28 Button Box</b><br>
+  score 1 · continuity 1 · blank 0.129 · inside base 0.565 · overlay 1232 x 324 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O34.webp" alt="O34 Wet Paint: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O34 Wet Paint</b><br>
+  score 1 · continuity 1 · blank 0 · inside base 0 · overlay 1294 x 429 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O38.webp" alt="O38 Peacock Plume: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O38 Peacock Plume</b><br>
+  score 1 · continuity 1 · blank 0.019 · inside base 0.019 · overlay 1335 x 374 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O40.webp" alt="O40 Fern Frond: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O40 Fern Frond</b><br>
+  score 1 · continuity 1 · blank 0 · inside base 0 · overlay 1232 x 324 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O42.webp" alt="O42 Pacific Curl: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O42 Pacific Curl</b><br>
+  score 1 · continuity 1 · blank 0.088 · inside base 0.577 · overlay 1129 x 490 px</figcaption>
+</figure>
+<figure class="">
+  <img src="registration/O44.webp" alt="O44 Honeycomb: original body on the left, clean body on the right" loading="lazy">
+  <figcaption><b>O44 Honeycomb</b><br>
+  score 1 · continuity 1 · blank 0 · inside base 0 · overlay 1354 x 424 px</figcaption>
+</figure></div>
+</body></html>

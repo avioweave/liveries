@@ -1,0 +1,26 @@
+{
+ "id": "C26",
+ "name": "Streamliner",
+ "folder": "C26-Streamliner",
+ "overlayUncovers": 0.565,
+ "region": {
+  "x0": 613,
+  "y0": 75,
+  "x1": 1987,
+  "y1": 423,
+  "pixels": 384106
+ },
+ "continuity": 0.994,
+ "rawContinuity": 0.917,
+ "baseline": 0.923,
+ "blank": -0.123,
+ "insideBase": 0.52,
+ "score": 0.994,
+ "flagged": false,
+ "fixed": true,
+ "review": {
+  "outcome": "fixed",
+  "question": "The horizontal blue line shouldn't be broken by white in between.",
+  "note": "fixed: the middle blue stripe (y 19-22.8) had a white gap at x 36.9-42.4 where the front and mirrored halves stop short; elsewhere (canopy, underside) the stripe runs unbroken. The gap is closed."
+ }
+}

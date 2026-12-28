@@ -1,0 +1,22 @@
+{
+ "id": "C06",
+ "name": "Double Needle",
+ "folder": "C06-Double-Needle",
+ "overlayUncovers": 0.632,
+ "region": {
+  "x0": 572,
+  "y0": 75,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409601
+ },
+ "continuity": 0.963,
+ "rawContinuity": 0.817,
+ "baseline": 0.849,
+ "blank": -0.02,
+ "insideBase": 0.38,
+ "score": 0.963,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

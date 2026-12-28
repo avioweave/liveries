@@ -1,0 +1,22 @@
+{
+ "id": "C10",
+ "name": "Crescent Moon",
+ "folder": "C10-Crescent-Moon",
+ "overlayUncovers": 0.47,
+ "region": {
+  "x0": 592,
+  "y0": 50,
+  "x1": 1967,
+  "y1": 449,
+  "pixels": 494894
+ },
+ "continuity": 0.948,
+ "rawContinuity": 0.836,
+ "baseline": 0.882,
+ "blank": -0.143,
+ "insideBase": 0.646,
+ "score": 0.948,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "O27",
+ "name": "Nested Arcs",
+ "folder": "O27-Nested-Arcs",
+ "overlayUncovers": 0.578,
+ "region": {
+  "x0": 572,
+  "y0": 0,
+  "x1": 1926,
+  "y1": 511,
+  "pixels": 415420
+ },
+ "continuity": 0.987,
+ "rawContinuity": 0.912,
+ "baseline": 0.924,
+ "blank": -0.027,
+ "insideBase": 0.379,
+ "score": 0.987,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "kept",
+  "question": "Two arcs meet/join.",
+  "note": "kept: the nested arcs meet their mirror image in a point where the picture is mirrored, and that join appears on the skirt and basket (the blue arc's pointed top at the center) and on the gore. Also noted: inside the old plain area a red speed swoosh crosses and merges into the red arcs at about x 55, y 37 and x 88, y 24."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "C07",
+ "name": "Signal Pennant",
+ "folder": "C07-Signal-Pennant",
+ "overlayUncovers": 0.465,
+ "region": {
+  "x0": 633,
+  "y0": 38,
+  "x1": 1926,
+  "y1": 466,
+  "pixels": 414534
+ },
+ "continuity": 0.966,
+ "rawContinuity": 0.913,
+ "baseline": 0.946,
+ "blank": -0.209,
+ "insideBase": 0.424,
+ "score": 0.966,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

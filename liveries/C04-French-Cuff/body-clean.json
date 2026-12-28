@@ -1,0 +1,22 @@
+{
+ "id": "C04",
+ "name": "French Cuff",
+ "folder": "C04-French-Cuff",
+ "overlayUncovers": 0.333,
+ "region": {
+  "x0": 654,
+  "y0": 0,
+  "x1": 1905,
+  "y1": 410,
+  "pixels": 426586
+ },
+ "continuity": 0.995,
+ "rawContinuity": 0.938,
+ "baseline": 0.943,
+ "blank": 0.215,
+ "insideBase": 0.577,
+ "score": 0.98,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

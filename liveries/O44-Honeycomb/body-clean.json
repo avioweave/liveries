@@ -1,0 +1,22 @@
+{
+ "id": "O44",
+ "name": "Honeycomb",
+ "folder": "O44-Honeycomb",
+ "overlayUncovers": 1,
+ "region": {
+  "x0": 654,
+  "y0": 88,
+  "x1": 2007,
+  "y1": 511,
+  "pixels": 461831
+ },
+ "continuity": 1,
+ "rawContinuity": 0.92,
+ "baseline": 0.846,
+ "blank": 0,
+ "insideBase": 0,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

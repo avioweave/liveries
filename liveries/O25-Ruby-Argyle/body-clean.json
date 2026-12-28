@@ -1,0 +1,26 @@
+{
+ "id": "O25",
+ "name": "Ruby Argyle",
+ "folder": "O25-Ruby-Argyle",
+ "overlayUncovers": 0.872,
+ "region": {
+  "x0": 592,
+  "y0": 50,
+  "x1": 1967,
+  "y1": 449,
+  "pixels": 494894
+ },
+ "continuity": 0.998,
+ "rawContinuity": 0.984,
+ "baseline": 0.986,
+ "blank": -0.008,
+ "insideBase": 0.15,
+ "score": 0.998,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "approved",
+  "question": "Looked at on the review page.",
+  "note": "approved: Lewis was happy with the clean body; no change."
+ }
+}

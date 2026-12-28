@@ -1,0 +1,22 @@
+{
+ "id": "O01",
+ "name": "Checkered Flag",
+ "folder": "O01-Checkered-Flag",
+ "overlayUncovers": 1,
+ "region": {
+  "x0": 592,
+  "y0": 50,
+  "x1": 1967,
+  "y1": 449,
+  "pixels": 494894
+ },
+ "continuity": 1,
+ "rawContinuity": 0.968,
+ "baseline": 0.953,
+ "blank": 0,
+ "insideBase": 0,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,26 @@
+{
+ "id": "C32",
+ "name": "Fluted Hem",
+ "folder": "C32-Fluted-Hem",
+ "overlayUncovers": 0.46,
+ "region": {
+  "x0": 552,
+  "y0": 0,
+  "x1": 2028,
+  "y1": 511,
+  "pixels": 610508
+ },
+ "continuity": 0.999,
+ "rawContinuity": 0.983,
+ "baseline": 0.984,
+ "blank": 0.05,
+ "insideBase": 0.637,
+ "score": 0.999,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "kept",
+  "question": "Are the round parts supposed to be that pointy? Match the rounded scallops elsewhere.",
+  "note": "kept: the bands end in the same pointed oval everywhere, including where the body was always visible (red at x 12-22, y 3-13 and blue at x 0-10, y 15-25 on the front half) and on the wing, envelope and canopy."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "O17",
+ "name": "Square Spindle",
+ "folder": "O17-Square-Spindle",
+ "overlayUncovers": 0.578,
+ "region": {
+  "x0": 613,
+  "y0": 75,
+  "x1": 1987,
+  "y1": 423,
+  "pixels": 384106
+ },
+ "continuity": 1,
+ "rawContinuity": 0.831,
+ "baseline": 0.829,
+ "blank": -0.005,
+ "insideBase": 0.42,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

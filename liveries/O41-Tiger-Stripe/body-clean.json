@@ -1,0 +1,22 @@
+{
+ "id": "O41",
+ "name": "Tiger Stripe",
+ "folder": "O41-Tiger-Stripe",
+ "overlayUncovers": 1,
+ "region": {
+  "x0": 613,
+  "y0": 75,
+  "x1": 1987,
+  "y1": 423,
+  "pixels": 384106
+ },
+ "continuity": 0.992,
+ "rawContinuity": 0.914,
+ "baseline": 0.921,
+ "blank": 0,
+ "insideBase": 0,
+ "score": 0.992,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

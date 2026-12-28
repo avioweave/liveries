@@ -1,0 +1,22 @@
+{
+ "id": "O23",
+ "name": "Step Stitch",
+ "folder": "O23-Step-Stitch",
+ "overlayUncovers": 0.561,
+ "region": {
+  "x0": 552,
+  "y0": 0,
+  "x1": 2028,
+  "y1": 511,
+  "pixels": 610508
+ },
+ "continuity": 1,
+ "rawContinuity": 0.969,
+ "baseline": 0.968,
+ "blank": 0.01,
+ "insideBase": 0.7,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

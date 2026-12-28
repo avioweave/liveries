@@ -1,0 +1,22 @@
+{
+ "id": "O03",
+ "name": "Wildcat",
+ "folder": "O03-Wildcat",
+ "overlayUncovers": 0.346,
+ "region": {
+  "x0": 572,
+  "y0": 0,
+  "x1": 1926,
+  "y1": 511,
+  "pixels": 415420
+ },
+ "continuity": 1,
+ "rawContinuity": 0.952,
+ "baseline": 0.923,
+ "blank": -0.044,
+ "insideBase": 0.714,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

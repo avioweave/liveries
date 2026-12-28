@@ -1,0 +1,22 @@
+{
+ "id": "O07",
+ "name": "Switchback",
+ "folder": "O07-Switchback",
+ "overlayUncovers": 0.67,
+ "region": {
+  "x0": 654,
+  "y0": 0,
+  "x1": 1905,
+  "y1": 410,
+  "pixels": 426586
+ },
+ "continuity": 0.952,
+ "rawContinuity": 0.897,
+ "baseline": 0.942,
+ "blank": 0.132,
+ "insideBase": 0.305,
+ "score": 0.952,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

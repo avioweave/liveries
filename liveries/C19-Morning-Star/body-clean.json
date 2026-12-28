@@ -1,0 +1,22 @@
+{
+ "id": "C19",
+ "name": "Morning Star",
+ "folder": "C19-Morning-Star",
+ "overlayUncovers": 0.518,
+ "region": {
+  "x0": 633,
+  "y0": 38,
+  "x1": 1926,
+  "y1": 466,
+  "pixels": 414534
+ },
+ "continuity": 0.985,
+ "rawContinuity": 0.943,
+ "baseline": 0.957,
+ "blank": -0.1,
+ "insideBase": 0.508,
+ "score": 0.985,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

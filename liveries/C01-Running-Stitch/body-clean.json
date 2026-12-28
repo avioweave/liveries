@@ -1,0 +1,22 @@
+{
+ "id": "C01",
+ "name": "Running Stitch",
+ "folder": "C01-Running-Stitch",
+ "overlayUncovers": 0.262,
+ "region": {
+  "x0": 654,
+  "y0": 87,
+  "x1": 1885,
+  "y1": 410,
+  "pixels": 372973
+ },
+ "continuity": 1,
+ "rawContinuity": 0.984,
+ "baseline": 0.943,
+ "blank": -0.071,
+ "insideBase": 0.78,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

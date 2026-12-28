@@ -1,0 +1,26 @@
+{
+ "id": "O32",
+ "name": "Sweetheart",
+ "folder": "O32-Sweetheart",
+ "overlayUncovers": 0.502,
+ "region": {
+  "x0": 654,
+  "y0": 88,
+  "x1": 2007,
+  "y1": 511,
+  "pixels": 461831
+ },
+ "continuity": 0.998,
+ "rawContinuity": 0.97,
+ "baseline": 0.972,
+ "blank": -0.009,
+ "insideBase": 0.552,
+ "score": 0.998,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "revised",
+  "question": "A heart at lower left has a third, pointy hump; make it a proper heart.",
+  "note": "revised: Lewis asked to \"remove the middle hump from all hearts in this case.\" The design itself is now revision 2: the merged heart on the body fold (x 40, y 31) and the 12 others on the skirt, basket, gore, canopy and underside are single upright hearts. The earlier finding still stands: the same merged heart appeared on the skirt and canopy, so it was a design-wide fold effect, not just under the box."
+ }
+}

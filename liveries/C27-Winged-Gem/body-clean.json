@@ -1,0 +1,26 @@
+{
+ "id": "C27",
+ "name": "Winged Gem",
+ "folder": "C27-Winged-Gem",
+ "overlayUncovers": 0.546,
+ "region": {
+  "x0": 654,
+  "y0": 11,
+  "x1": 1782,
+  "y1": 500,
+  "pixels": 404828
+ },
+ "continuity": 0.996,
+ "rawContinuity": 0.991,
+ "baseline": 0.995,
+ "blank": -0.264,
+ "insideBase": 0.679,
+ "score": 0.996,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "approved",
+  "question": "Looked at on the review page.",
+  "note": "approved: Lewis was happy with the clean body; no change."
+ }
+}

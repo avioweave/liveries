@@ -1,0 +1,22 @@
+{
+ "id": "O24",
+ "name": "Split Ribbon",
+ "folder": "O24-Split-Ribbon",
+ "overlayUncovers": 0.51,
+ "region": {
+  "x0": 715,
+  "y0": 88,
+  "x1": 1844,
+  "y1": 410,
+  "pixels": 336401
+ },
+ "continuity": 0.996,
+ "rawContinuity": 0.949,
+ "baseline": 0.953,
+ "blank": 0.014,
+ "insideBase": 0.412,
+ "score": 0.996,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

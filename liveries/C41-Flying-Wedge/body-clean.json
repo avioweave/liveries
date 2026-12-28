@@ -1,0 +1,22 @@
+{
+ "id": "C41",
+ "name": "Flying Wedge",
+ "folder": "C41-Flying-Wedge",
+ "overlayUncovers": 0.667,
+ "region": {
+  "x0": 654,
+  "y0": 88,
+  "x1": 2007,
+  "y1": 511,
+  "pixels": 461831
+ },
+ "continuity": 1,
+ "rawContinuity": 0.983,
+ "baseline": 0.983,
+ "blank": 0.273,
+ "insideBase": 0.539,
+ "score": 0.927,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

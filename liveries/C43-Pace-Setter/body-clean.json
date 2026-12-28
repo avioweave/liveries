@@ -1,0 +1,22 @@
+{
+ "id": "C43",
+ "name": "Pace Setter",
+ "folder": "C43-Pace-Setter",
+ "overlayUncovers": 0.496,
+ "region": {
+  "x0": 633,
+  "y0": 38,
+  "x1": 1926,
+  "y1": 466,
+  "pixels": 414534
+ },
+ "continuity": 0.986,
+ "rawContinuity": 0.975,
+ "baseline": 0.988,
+ "blank": -0.091,
+ "insideBase": 0.454,
+ "score": 0.986,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

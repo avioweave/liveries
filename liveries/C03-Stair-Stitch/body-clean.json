@@ -1,0 +1,22 @@
+{
+ "id": "C03",
+ "name": "Stair Stitch",
+ "folder": "C03-Stair-Stitch",
+ "overlayUncovers": 0.467,
+ "region": {
+  "x0": 654,
+  "y0": 11,
+  "x1": 1782,
+  "y1": 500,
+  "pixels": 404828
+ },
+ "continuity": 1,
+ "rawContinuity": 0.984,
+ "baseline": 0.975,
+ "blank": -0.191,
+ "insideBase": 0.711,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

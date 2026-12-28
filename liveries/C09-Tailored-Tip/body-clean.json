@@ -1,0 +1,22 @@
+{
+ "id": "C09",
+ "name": "Tailored Tip",
+ "folder": "C09-Tailored-Tip",
+ "overlayUncovers": 0.524,
+ "region": {
+  "x0": 715,
+  "y0": 88,
+  "x1": 1844,
+  "y1": 410,
+  "pixels": 336401
+ },
+ "continuity": 0.999,
+ "rawContinuity": 0.956,
+ "baseline": 0.957,
+ "blank": 0.068,
+ "insideBase": 0.467,
+ "score": 0.999,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

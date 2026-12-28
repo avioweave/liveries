@@ -1,0 +1,22 @@
+{
+ "id": "C15",
+ "name": "Silver Saber",
+ "folder": "C15-Silver-Saber",
+ "overlayUncovers": 0.555,
+ "region": {
+  "x0": 654,
+  "y0": 11,
+  "x1": 1782,
+  "y1": 500,
+  "pixels": 404828
+ },
+ "continuity": 1,
+ "rawContinuity": 0.97,
+ "baseline": 0.969,
+ "blank": -0.189,
+ "insideBase": 0.554,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

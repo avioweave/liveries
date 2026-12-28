@@ -1,0 +1,22 @@
+{
+ "id": "O11",
+ "name": "Persian Silk",
+ "folder": "O11-Persian-Silk",
+ "overlayUncovers": 0.388,
+ "region": {
+  "x0": 552,
+  "y0": 0,
+  "x1": 2028,
+  "y1": 511,
+  "pixels": 610508
+ },
+ "continuity": 0.975,
+ "rawContinuity": 0.906,
+ "baseline": 0.93,
+ "blank": 0.105,
+ "insideBase": 0.696,
+ "score": 0.975,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,943 @@
+{
+  "id": "UV01",
+  "name": "UV Check",
+  "batch": "TOOLS",
+  "collection": "Test pattern",
+  "series": "UV check",
+  "sourceName": "UV check pattern",
+  "version": 2,
+  "description": "A test pattern, not a paint scheme. Red arrows point from each stored picture's left edge to its right edge; blue arrows from top to bottom; every edge is labeled with its physical name. On faces whose surface says flipU: true the words read mirrored, as expected; the labels must still sit at the right physical edges.",
+  "colors": {
+    "primary": "#D71928",
+    "accent": "#1548AC",
+    "base": "#FFFFFF"
+  },
+  "assets": {
+    "wing": {
+      "width": 2048,
+      "height": 768,
+      "vector": "wing.svg",
+      "texture": "wing.png",
+      "colorful": "wing-colorful.png",
+      "mask": "wing-mask.png",
+      "paletteSource": "airplane"
+    },
+    "body": {
+      "width": 2048,
+      "height": 512,
+      "vector": "body.svg",
+      "texture": "body.png",
+      "colorful": "body-colorful.png",
+      "mask": "body-mask.png",
+      "paletteSource": "airplane"
+    },
+    "nose": {
+      "width": 768,
+      "height": 512,
+      "vector": "nose.svg",
+      "texture": "nose.png",
+      "colorful": "nose-colorful.png",
+      "mask": "nose-mask.png",
+      "paletteSource": "airplane"
+    },
+    "fin": {
+      "width": 1024,
+      "height": 1024,
+      "vector": "fin.svg",
+      "texture": "fin.png",
+      "colorful": "fin-colorful.png",
+      "mask": "fin-mask.png",
+      "paletteSource": "airplane"
+    },
+    "cabin": {
+      "width": 1536,
+      "height": 768,
+      "vector": "cabin.svg",
+      "texture": "cabin.png",
+      "colorful": "cabin-colorful.png",
+      "mask": "cabin-mask.png",
+      "paletteSource": "helicopter"
+    },
+    "door": {
+      "width": 768,
+      "height": 768,
+      "vector": "door.svg",
+      "texture": "door.png",
+      "colorful": "door-colorful.png",
+      "mask": "door-mask.png",
+      "paletteSource": "helicopter"
+    },
+    "boom": {
+      "width": 2048,
+      "height": 384,
+      "vector": "boom.svg",
+      "texture": "boom.png",
+      "colorful": "boom-colorful.png",
+      "mask": "boom-mask.png",
+      "paletteSource": "helicopter"
+    },
+    "helicopterFin": {
+      "width": 1024,
+      "height": 1024,
+      "vector": "helicopterFin.svg",
+      "texture": "helicopterFin.png",
+      "colorful": "helicopterFin-colorful.png",
+      "mask": "helicopterFin-mask.png",
+      "paletteSource": "helicopter"
+    },
+    "rotorTip": {
+      "width": 768,
+      "height": 256,
+      "vector": "rotorTip.svg",
+      "texture": "rotorTip.png",
+      "colorful": "rotorTip-colorful.png",
+      "mask": "rotorTip-mask.png",
+      "paletteSource": "helicopter"
+    },
+    "canopy": {
+      "width": 2048,
+      "height": 640,
+      "vector": "canopy.svg",
+      "texture": "canopy.png",
+      "colorful": "canopy-colorful.png",
+      "mask": "canopy-mask.png",
+      "paletteSource": "paraglider"
+    },
+    "underside": {
+      "width": 2048,
+      "height": 640,
+      "vector": "underside.svg",
+      "texture": "underside.png",
+      "colorful": "underside-colorful.png",
+      "mask": "underside-mask.png",
+      "paletteSource": "paraglider"
+    },
+    "wingtip": {
+      "width": 512,
+      "height": 640,
+      "vector": "wingtip.svg",
+      "texture": "wingtip.png",
+      "colorful": "wingtip-colorful.png",
+      "mask": "wingtip-mask.png",
+      "paletteSource": "paraglider"
+    },
+    "wingtipBottom": {
+      "width": 512,
+      "height": 640,
+      "vector": "wingtipBottom.svg",
+      "texture": "wingtipBottom.png",
+      "colorful": "wingtipBottom-colorful.png",
+      "mask": "wingtipBottom-mask.png",
+      "paletteSource": "paraglider"
+    },
+    "harness": {
+      "width": 512,
+      "height": 768,
+      "vector": "harness.svg",
+      "texture": "harness.png",
+      "colorful": "harness-colorful.png",
+      "mask": "harness-mask.png",
+      "paletteSource": "paraglider"
+    },
+    "gore": {
+      "width": 384,
+      "height": 1536,
+      "vector": "gore.svg",
+      "texture": "gore.png",
+      "colorful": "gore-colorful.png",
+      "mask": "gore-mask.png",
+      "paletteSource": "balloon"
+    },
+    "crown": {
+      "width": 768,
+      "height": 768,
+      "vector": "crown.svg",
+      "texture": "crown.png",
+      "colorful": "crown-colorful.png",
+      "mask": "crown-mask.png",
+      "paletteSource": "balloon"
+    },
+    "skirt": {
+      "width": 1024,
+      "height": 384,
+      "vector": "skirt.svg",
+      "texture": "skirt.png",
+      "colorful": "skirt-colorful.png",
+      "mask": "skirt-mask.png",
+      "paletteSource": "balloon"
+    },
+    "basket": {
+      "width": 1024,
+      "height": 512,
+      "vector": "basket.svg",
+      "texture": "basket.png",
+      "colorful": "basket-colorful.png",
+      "mask": "basket-mask.png",
+      "paletteSource": "balloon"
+    },
+    "envelope": {
+      "width": 2048,
+      "height": 640,
+      "vector": "envelope.svg",
+      "texture": "envelope.png",
+      "colorful": "envelope-colorful.png",
+      "mask": "envelope-mask.png",
+      "paletteSource": "blimp"
+    },
+    "blimpFin": {
+      "width": 1024,
+      "height": 1024,
+      "vector": "blimpFin.svg",
+      "texture": "blimpFin.png",
+      "colorful": "blimpFin-colorful.png",
+      "mask": "blimpFin-mask.png",
+      "paletteSource": "blimp"
+    },
+    "gondola": {
+      "width": 1024,
+      "height": 512,
+      "vector": "gondola.svg",
+      "texture": "gondola.png",
+      "colorful": "gondola-colorful.png",
+      "mask": "gondola-mask.png",
+      "paletteSource": "blimp"
+    }
+  },
+  "surfaces": {
+    "wing.left.top": {
+      "asset": "wing",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "tip",
+        "root",
+        "leading",
+        "trailing"
+      ]
+    },
+    "wing.left.bottom": {
+      "asset": "wing",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "root",
+        "tip",
+        "leading",
+        "trailing"
+      ]
+    },
+    "horizontalStabilizer.left.top": {
+      "asset": "wing",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "tip",
+        "root",
+        "leading",
+        "trailing"
+      ]
+    },
+    "horizontalStabilizer.left.bottom": {
+      "asset": "wing",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "root",
+        "tip",
+        "leading",
+        "trailing"
+      ]
+    },
+    "nose.left": {
+      "asset": "nose",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "body.left": {
+      "asset": "body",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "fin.left": {
+      "asset": "fin",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "wing.right.top": {
+      "asset": "wing",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "root",
+        "tip",
+        "leading",
+        "trailing"
+      ]
+    },
+    "wing.right.bottom": {
+      "asset": "wing",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "tip",
+        "root",
+        "leading",
+        "trailing"
+      ]
+    },
+    "horizontalStabilizer.right.top": {
+      "asset": "wing",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "root",
+        "tip",
+        "leading",
+        "trailing"
+      ]
+    },
+    "horizontalStabilizer.right.bottom": {
+      "asset": "wing",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "tip",
+        "root",
+        "leading",
+        "trailing"
+      ]
+    },
+    "nose.right": {
+      "asset": "nose",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "body.right": {
+      "asset": "body",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "fin.right": {
+      "asset": "fin",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.cabin.left": {
+      "asset": "cabin",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.door.left": {
+      "asset": "door",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.boom.left": {
+      "asset": "boom",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.fin.left": {
+      "asset": "helicopterFin",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.cabin.right": {
+      "asset": "cabin",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.door.right": {
+      "asset": "door",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.boom.right": {
+      "asset": "boom",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.fin.right": {
+      "asset": "helicopterFin",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "helicopter.rotorTip.top": {
+      "asset": "rotorTip",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "inboard",
+        "tip",
+        "leading",
+        "trailing"
+      ],
+      "instances": "each blade"
+    },
+    "helicopter.rotorTip.bottom": {
+      "asset": "rotorTip",
+      "flipU": false,
+      "flipV": true,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "inboard",
+        "tip",
+        "trailing",
+        "leading"
+      ],
+      "instances": "each blade"
+    },
+    "paraglider.harness.left": {
+      "asset": "harness",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "paraglider.harness.right": {
+      "asset": "harness",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "paraglider.canopy.top": {
+      "asset": "canopy",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "left",
+        "right",
+        "leading",
+        "trailing"
+      ]
+    },
+    "paraglider.wingtip.left.top": {
+      "asset": "wingtip",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "tip",
+        "inboard",
+        "leading",
+        "trailing"
+      ]
+    },
+    "paraglider.wingtip.right.top": {
+      "asset": "wingtip",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "inboard",
+        "tip",
+        "leading",
+        "trailing"
+      ]
+    },
+    "paraglider.canopy.bottom": {
+      "asset": "underside",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "right",
+        "left",
+        "leading",
+        "trailing"
+      ]
+    },
+    "paraglider.wingtip.left.bottom": {
+      "asset": "wingtipBottom",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "inboard",
+        "tip",
+        "leading",
+        "trailing"
+      ]
+    },
+    "paraglider.wingtip.right.bottom": {
+      "asset": "wingtipBottom",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "tip",
+        "inboard",
+        "leading",
+        "trailing"
+      ]
+    },
+    "balloon.gore": {
+      "asset": "gore",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "start",
+        "end",
+        "upper",
+        "lower"
+      ],
+      "wrapU": "repeat",
+      "instances": "one per gore"
+    },
+    "balloon.skirt": {
+      "asset": "skirt",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "start",
+        "end",
+        "upper",
+        "lower"
+      ],
+      "wrapU": "repeat",
+      "instances": "one"
+    },
+    "balloon.basket": {
+      "asset": "basket",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "start",
+        "end",
+        "upper",
+        "lower"
+      ],
+      "wrapU": "repeat",
+      "instances": "one per face"
+    },
+    "balloon.crown": {
+      "asset": "crown",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "left",
+        "right",
+        "forward",
+        "aft"
+      ],
+      "wrapU": "clamp",
+      "instances": "one"
+    },
+    "blimp.envelope.left": {
+      "asset": "envelope",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "blimp.fin.left": {
+      "asset": "blimpFin",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "blimp.gondola.left": {
+      "asset": "gondola",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "forward",
+        "aft",
+        "upper",
+        "lower"
+      ]
+    },
+    "blimp.envelope.right": {
+      "asset": "envelope",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "blimp.fin.right": {
+      "asset": "blimpFin",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "blimp.gondola.right": {
+      "asset": "gondola",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 0,
+      "screenEdges": [
+        "aft",
+        "forward",
+        "upper",
+        "lower"
+      ]
+    },
+    "blimp.horizontalFin.left.top": {
+      "asset": "blimpFin",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 90,
+      "screenEdges": [
+        "tip",
+        "root",
+        "leading",
+        "trailing"
+      ]
+    },
+    "blimp.horizontalFin.right.top": {
+      "asset": "blimpFin",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 90,
+      "screenEdges": [
+        "root",
+        "tip",
+        "leading",
+        "trailing"
+      ]
+    },
+    "blimp.horizontalFin.left.bottom": {
+      "asset": "blimpFin",
+      "flipU": false,
+      "flipV": false,
+      "rotationDegrees": 90,
+      "screenEdges": [
+        "root",
+        "tip",
+        "leading",
+        "trailing"
+      ]
+    },
+    "blimp.horizontalFin.right.bottom": {
+      "asset": "blimpFin",
+      "flipU": true,
+      "flipV": false,
+      "rotationDegrees": 90,
+      "screenEdges": [
+        "tip",
+        "root",
+        "leading",
+        "trailing"
+      ]
+    }
+  },
+  "coordinates": "Top-left UV. Apply clockwise rotation to the image, then display-space flips. screenEdges order is left, right, top, bottom. Same orientation applies to all palettes and masks.",
+  "mask": {
+    "R": "primary",
+    "G": "accent",
+    "B": "base",
+    "colorSpace": "linear data"
+  },
+  "bodyID": {
+    "left": [
+      0.46,
+      0.23,
+      0.81,
+      0.73
+    ],
+    "right": [
+      0.19,
+      0.23,
+      0.54,
+      0.73
+    ],
+    "format": "display UV [minU,minV,maxU,maxV]"
+  },
+  "types": {
+    "airplane": [
+      "wing.left.top",
+      "wing.left.bottom",
+      "horizontalStabilizer.left.top",
+      "horizontalStabilizer.left.bottom",
+      "nose.left",
+      "body.left",
+      "fin.left",
+      "wing.right.top",
+      "wing.right.bottom",
+      "horizontalStabilizer.right.top",
+      "horizontalStabilizer.right.bottom",
+      "nose.right",
+      "body.right",
+      "fin.right"
+    ],
+    "helicopter": [
+      "helicopter.cabin.left",
+      "helicopter.door.left",
+      "helicopter.boom.left",
+      "helicopter.fin.left",
+      "helicopter.cabin.right",
+      "helicopter.door.right",
+      "helicopter.boom.right",
+      "helicopter.fin.right",
+      "helicopter.rotorTip.top",
+      "helicopter.rotorTip.bottom"
+    ],
+    "paraglider": [
+      "paraglider.harness.left",
+      "paraglider.harness.right",
+      "paraglider.canopy.top",
+      "paraglider.wingtip.left.top",
+      "paraglider.wingtip.right.top",
+      "paraglider.canopy.bottom",
+      "paraglider.wingtip.left.bottom",
+      "paraglider.wingtip.right.bottom"
+    ],
+    "balloon": [
+      "balloon.gore",
+      "balloon.skirt",
+      "balloon.basket",
+      "balloon.crown"
+    ],
+    "blimp": [
+      "blimp.envelope.left",
+      "blimp.fin.left",
+      "blimp.gondola.left",
+      "blimp.envelope.right",
+      "blimp.fin.right",
+      "blimp.gondola.right",
+      "blimp.horizontalFin.left.top",
+      "blimp.horizontalFin.right.top",
+      "blimp.horizontalFin.left.bottom",
+      "blimp.horizontalFin.right.bottom"
+    ]
+  },
+  "aircraftPalettes": {
+    "airplane": {
+      "default": {
+        "primary": "#D71928",
+        "accent": "#1548AC",
+        "base": "#FFFFFF"
+      },
+      "colorful": {
+        "primary": "#E4572E",
+        "accent": "#17BEBB",
+        "base": "#FFFFFF"
+      }
+    },
+    "helicopter": {
+      "default": {
+        "primary": "#D71928",
+        "accent": "#1548AC",
+        "base": "#FFFFFF"
+      },
+      "colorful": {
+        "primary": "#E4572E",
+        "accent": "#17BEBB",
+        "base": "#FFFFFF"
+      }
+    },
+    "paraglider": {
+      "default": {
+        "primary": "#D71928",
+        "accent": "#1548AC",
+        "base": "#FFFFFF"
+      },
+      "colorful": {
+        "primary": "#E4572E",
+        "accent": "#17BEBB",
+        "base": "#FFFFFF"
+      }
+    },
+    "balloon": {
+      "default": {
+        "primary": "#D71928",
+        "accent": "#1548AC",
+        "base": "#FFFFFF"
+      },
+      "colorful": {
+        "primary": "#E4572E",
+        "accent": "#17BEBB",
+        "base": "#FFFFFF"
+      }
+    },
+    "blimp": {
+      "default": {
+        "primary": "#D71928",
+        "accent": "#1548AC",
+        "base": "#FFFFFF"
+      },
+      "colorful": {
+        "primary": "#E4572E",
+        "accent": "#17BEBB",
+        "base": "#FFFFFF"
+      }
+    }
+  },
+  "layout": {
+    "canopy": {
+      "cells": 32,
+      "wingtipU": [
+        0.75,
+        1
+      ],
+      "strip": "canopy-strip.png",
+      "colorfulStrip": "canopy-strip-colorful.png",
+      "maskStrip": "canopy-strip-mask.png",
+      "rows": [
+        "canopy",
+        "underside"
+      ],
+      "size": [
+        2048,
+        1280
+      ]
+    },
+    "cabinDoorUV": [
+      0.28,
+      0,
+      0.78,
+      1
+    ],
+    "balloon": {
+      "repeatAxis": "U",
+      "goreCount": "model-defined",
+      "vOrigin": "crown"
+    }
+  }
+}

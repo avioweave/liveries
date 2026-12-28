@@ -1,0 +1,26 @@
+{
+ "id": "C45",
+ "name": "Grand Tour",
+ "folder": "C45-Grand-Tour",
+ "overlayUncovers": 0.63,
+ "region": {
+  "x0": 715,
+  "y0": 88,
+  "x1": 1844,
+  "y1": 410,
+  "pixels": 336401
+ },
+ "continuity": 0.991,
+ "rawContinuity": 0.938,
+ "baseline": 0.947,
+ "blank": -0.102,
+ "insideBase": 0.442,
+ "score": 0.991,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "kept",
+  "question": "Joining arcs again; fine only if the design has them elsewhere.",
+  "note": "kept: the same join appears on the skirt and basket, where the bands meet their mirror image in a point (the peaked center) and on the gore, the same join as at the body's x 40, y 14-25."
+ }
+}

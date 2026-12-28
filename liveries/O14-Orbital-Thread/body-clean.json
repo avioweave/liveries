@@ -1,0 +1,22 @@
+{
+ "id": "O14",
+ "name": "Orbital Thread",
+ "folder": "O14-Orbital-Thread",
+ "overlayUncovers": 0.528,
+ "region": {
+  "x0": 633,
+  "y0": 63,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409157
+ },
+ "continuity": 0.998,
+ "rawContinuity": 0.879,
+ "baseline": 0.88,
+ "blank": -0.111,
+ "insideBase": 0.574,
+ "score": 0.998,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

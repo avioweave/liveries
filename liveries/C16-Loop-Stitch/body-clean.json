@@ -1,0 +1,22 @@
+{
+ "id": "C16",
+ "name": "Loop Stitch",
+ "folder": "C16-Loop-Stitch",
+ "overlayUncovers": 0.496,
+ "region": {
+  "x0": 654,
+  "y0": 0,
+  "x1": 1905,
+  "y1": 410,
+  "pixels": 426586
+ },
+ "continuity": 0.982,
+ "rawContinuity": 0.911,
+ "baseline": 0.927,
+ "blank": -0.008,
+ "insideBase": 0.566,
+ "score": 0.982,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,22 @@
+{
+ "id": "O45",
+ "name": "Phoenix Flight",
+ "folder": "O45-Phoenix-Flight",
+ "overlayUncovers": 1,
+ "region": {
+  "x0": 572,
+  "y0": 75,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409601
+ },
+ "continuity": 0.984,
+ "rawContinuity": 0.906,
+ "baseline": 0.921,
+ "blank": 0,
+ "insideBase": 0,
+ "score": 0.984,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

@@ -1,0 +1,22 @@
+{
+ "id": "O43",
+ "name": "Blue Ridge",
+ "folder": "O43-Blue-Ridge",
+ "overlayUncovers": 0.511,
+ "region": {
+  "x0": 654,
+  "y0": 0,
+  "x1": 1905,
+  "y1": 410,
+  "pixels": 426586
+ },
+ "continuity": 1,
+ "rawContinuity": 0.979,
+ "baseline": 0.975,
+ "blank": 0.221,
+ "insideBase": 0.633,
+ "score": 0.979,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

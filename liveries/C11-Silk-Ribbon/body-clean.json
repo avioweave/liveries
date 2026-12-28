@@ -1,0 +1,22 @@
+{
+ "id": "C11",
+ "name": "Silk Ribbon",
+ "folder": "C11-Silk-Ribbon",
+ "overlayUncovers": 0.552,
+ "region": {
+  "x0": 633,
+  "y0": 63,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409157
+ },
+ "continuity": 1,
+ "rawContinuity": 0.954,
+ "baseline": 0.931,
+ "blank": -0.122,
+ "insideBase": 0.505,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

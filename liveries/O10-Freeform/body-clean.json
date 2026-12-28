@@ -1,0 +1,26 @@
+{
+ "id": "O10",
+ "name": "Freeform",
+ "folder": "O10-Freeform",
+ "overlayUncovers": 0.634,
+ "region": {
+  "x0": 633,
+  "y0": 38,
+  "x1": 1926,
+  "y1": 466,
+  "pixels": 414534
+ },
+ "continuity": 0.98,
+ "rawContinuity": 0.953,
+ "baseline": 0.973,
+ "blank": -0.098,
+ "insideBase": 0.35,
+ "score": 0.98,
+ "flagged": false,
+ "fixed": false,
+ "review": {
+  "outcome": "kept",
+  "question": "Hard edge on the blue where the two arcs meet in the center on the right side.",
+  "note": "kept: the corner is part of the blue ribbon's own path (where its two curves meet at picture point 52, 18). The same corner is visible on the wing, fin, cabin and envelope at about x 52, y 18 of each picture (the path is drawn on all 21 pictures)."
+ }
+}

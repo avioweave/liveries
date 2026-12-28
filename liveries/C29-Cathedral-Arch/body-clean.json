@@ -1,0 +1,22 @@
+{
+ "id": "C29",
+ "name": "Cathedral Arch",
+ "folder": "C29-Cathedral-Arch",
+ "overlayUncovers": 0.412,
+ "region": {
+  "x0": 654,
+  "y0": 88,
+  "x1": 2007,
+  "y1": 511,
+  "pixels": 461831
+ },
+ "continuity": 1,
+ "rawContinuity": 0.973,
+ "baseline": 0.972,
+ "blank": 0.272,
+ "insideBase": 0.731,
+ "score": 0.928,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

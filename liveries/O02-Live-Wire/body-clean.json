@@ -1,0 +1,22 @@
+{
+ "id": "O02",
+ "name": "Live Wire",
+ "folder": "O02-Live-Wire",
+ "overlayUncovers": 1,
+ "region": {
+  "x0": 633,
+  "y0": 63,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409157
+ },
+ "continuity": 1,
+ "rawContinuity": 0.95,
+ "baseline": 0.947,
+ "blank": 0,
+ "insideBase": 0,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

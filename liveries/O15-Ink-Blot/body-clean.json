@@ -1,0 +1,22 @@
+{
+ "id": "O15",
+ "name": "Ink Blot",
+ "folder": "O15-Ink-Blot",
+ "overlayUncovers": 0.475,
+ "region": {
+  "x0": 572,
+  "y0": 0,
+  "x1": 1926,
+  "y1": 511,
+  "pixels": 415420
+ },
+ "continuity": 1,
+ "rawContinuity": 0.938,
+ "baseline": 0.925,
+ "blank": -0.094,
+ "insideBase": 0.577,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

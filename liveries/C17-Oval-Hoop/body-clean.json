@@ -1,0 +1,22 @@
+{
+ "id": "C17",
+ "name": "Oval Hoop",
+ "folder": "C17-Oval-Hoop",
+ "overlayUncovers": 0.34,
+ "region": {
+  "x0": 654,
+  "y0": 88,
+  "x1": 2007,
+  "y1": 511,
+  "pixels": 461831
+ },
+ "continuity": 0.998,
+ "rawContinuity": 0.947,
+ "baseline": 0.949,
+ "blank": 0.082,
+ "insideBase": 0.476,
+ "score": 0.998,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

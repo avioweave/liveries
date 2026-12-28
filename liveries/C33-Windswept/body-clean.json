@@ -1,0 +1,22 @@
+{
+ "id": "C33",
+ "name": "Windswept",
+ "folder": "C33-Windswept",
+ "overlayUncovers": 0.683,
+ "region": {
+  "x0": 715,
+  "y0": 88,
+  "x1": 1844,
+  "y1": 410,
+  "pixels": 336401
+ },
+ "continuity": 0.983,
+ "rawContinuity": 0.939,
+ "baseline": 0.955,
+ "blank": -0.039,
+ "insideBase": 0.378,
+ "score": 0.983,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

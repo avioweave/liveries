@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Liveries: paint factory</title>
+<meta name="description" content="Search 92 aircraft paint schemes for five aircraft types, try your own colors on a 3D model, and send a design to AvioWeave Hangar.">
+<link rel="stylesheet" href="demo/style.css">
+<script type="importmap">{ "imports": { "three": "./demo/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<header class="bar">
+  <h1>AvioWeave Liveries <span>paint factory</span></h1>
+  <p id="count" aria-live="polite"></p>
+  <nav><a href="https://github.com/lewismoten/avioweave-liveries#readme">About</a> <a href="docs/FORMAT.md">Format</a></nav>
+</header>
+<main class="layout">
+  <section class="finder" aria-label="Find a design">
+    <input id="search" type="search" placeholder="Search name, ID, series or motif" autocomplete="off" aria-label="Search">
+    <div class="filters">
+      <select id="collection" aria-label="Collection"><option value="">All collections</option></select>
+      <select id="series" aria-label="Series"><option value="">All series</option></select>
+    </div>
+    <ul id="results" class="results" aria-label="Designs"></ul>
+  </section>
+  <section class="stage" aria-label="3D preview">
+    <canvas id="view"></canvas>
+    <p id="view-hint" class="view-hint">Drag to turn · Shift-drag or right-drag to pan · Wheel to zoom · Double-click to reset</p>
+  </section>
+  <aside class="panel" aria-label="Paint">
+    <div class="design">
+      <h2 id="design-name">Loading designs...</h2>
+      <p id="design-meta"></p>
+    </div>
+    <fieldset>
+      <legend>Aircraft</legend>
+      <div id="types" class="segmented five"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Palette</legend>
+      <div id="palettes" class="segmented three">
+        <button type="button" data-palette="default">Key colors</button>
+        <button type="button" data-palette="colorful">Colorful</button>
+        <button type="button" data-palette="custom">Custom</button>
+      </div>
+      <div class="colors">
+        <label>Primary <input id="primary" type="color"></label>
+        <label>Accent <input id="accent" type="color"></label>
+        <label>Base <input id="base" type="color"></label>
+        <button id="shuffle" type="button" title="A random readable color scheme">Shuffle</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend id="details-legend">Registration</legend>
+      <div id="registration-row" class="reg-row">
+        <input id="registration" maxlength="8" value="NAVIO" spellcheck="false" aria-label="Registration">
+        <select id="text-color" aria-label="Registration text color" title="Text color: automatic picks the best contrast">
+          <option value="auto">Auto color</option><option value="primary">Primary</option><option value="accent">Accent</option>
+          <option value="base">Base</option><option value="#111111">Black</option><option value="#FFFFFF">White</option>
+        </select>
+      </div>
+      <div id="backing-row" class="reg-row">
+        <div id="backing" class="segmented three" title="Backing behind the registration">
+          <button type="button" data-backing="none" title="Letters straight on the paint">None</button>
+          <button type="button" data-backing="auto" title="A panel only when the letters would be hard to read">Auto</button>
+          <button type="button" data-backing="panel" title="Always a small panel in the base color">Panel</button>
+        </div>
+        <label class="note" title="Show the design as delivered, with its plain registration area"><input type="checkbox" id="original"> Original</label>
+      </div>
+      <p id="registration-note" class="note">Drawn in the registration box on both body sides.</p>
+      <label id="basket-row" class="note" hidden><input type="checkbox" id="basket" checked> Show the basket (optional: games may bring their own)</label>
+    </fieldset>
+    <fieldset>
+      <legend>View</legend>
+      <div id="views" class="segmented six">
+        <button type="button" data-view="three">3/4</button>
+        <button type="button" data-view="left">Left</button>
+        <button type="button" data-view="right">Right</button>
+        <button type="button" data-view="top">Top</button>
+        <button type="button" data-view="bottom" title="Bottom: the underside, nose up">Under</button>
+        <button type="button" data-view="front">Front</button>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button id="copy" type="button">Copy JSON</button>
+      <button id="download" type="button">Download</button>
+      <button id="send" type="button" class="primary" title="Show this design in an open AvioWeave Hangar tab">Send to hangar</button>
+    </div>
+    <p id="status" class="note" aria-live="polite"></p>
+  </aside>
+</main>
+<script type="module" src="demo/main.js"></script>
+</body>
+</html>

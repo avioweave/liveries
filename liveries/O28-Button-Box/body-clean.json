@@ -1,0 +1,22 @@
+{
+ "id": "O28",
+ "name": "Button Box",
+ "folder": "O28-Button-Box",
+ "overlayUncovers": 0.451,
+ "region": {
+  "x0": 654,
+  "y0": 87,
+  "x1": 1885,
+  "y1": 410,
+  "pixels": 372973
+ },
+ "continuity": 1,
+ "rawContinuity": 0.957,
+ "baseline": 0.887,
+ "blank": 0.129,
+ "insideBase": 0.565,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

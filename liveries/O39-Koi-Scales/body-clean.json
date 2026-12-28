@@ -1,0 +1,22 @@
+{
+ "id": "O39",
+ "name": "Koi Scales",
+ "folder": "O39-Koi-Scales",
+ "overlayUncovers": 0.887,
+ "region": {
+  "x0": 572,
+  "y0": 0,
+  "x1": 1926,
+  "y1": 511,
+  "pixels": 415420
+ },
+ "continuity": 0.968,
+ "rawContinuity": 0.889,
+ "baseline": 0.918,
+ "blank": -0.013,
+ "insideBase": 0.127,
+ "score": 0.968,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

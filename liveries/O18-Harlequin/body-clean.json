@@ -1,0 +1,22 @@
+{
+ "id": "O18",
+ "name": "Harlequin",
+ "folder": "O18-Harlequin",
+ "overlayUncovers": 0.955,
+ "region": {
+  "x0": 654,
+  "y0": 11,
+  "x1": 1782,
+  "y1": 500,
+  "pixels": 404828
+ },
+ "continuity": 0.989,
+ "rawContinuity": 0.867,
+ "baseline": 0.877,
+ "blank": -0.001,
+ "insideBase": 0.066,
+ "score": 0.989,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

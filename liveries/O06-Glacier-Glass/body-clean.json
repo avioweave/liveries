@@ -1,0 +1,22 @@
+{
+ "id": "O06",
+ "name": "Glacier Glass",
+ "folder": "O06-Glacier-Glass",
+ "overlayUncovers": 0.646,
+ "region": {
+  "x0": 654,
+  "y0": 11,
+  "x1": 1782,
+  "y1": 500,
+  "pixels": 404828
+ },
+ "continuity": 0.999,
+ "rawContinuity": 0.941,
+ "baseline": 0.942,
+ "blank": -0.008,
+ "insideBase": 0.389,
+ "score": 0.999,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

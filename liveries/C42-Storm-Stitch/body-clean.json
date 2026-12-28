@@ -1,0 +1,22 @@
+{
+ "id": "C42",
+ "name": "Storm Stitch",
+ "folder": "C42-Storm-Stitch",
+ "overlayUncovers": 0.615,
+ "region": {
+  "x0": 572,
+  "y0": 75,
+  "x1": 1967,
+  "y1": 436,
+  "pixels": 409601
+ },
+ "continuity": 1,
+ "rawContinuity": 0.817,
+ "baseline": 0.802,
+ "blank": -0.055,
+ "insideBase": 0.523,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

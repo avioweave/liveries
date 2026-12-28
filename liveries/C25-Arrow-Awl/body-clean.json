@@ -1,0 +1,22 @@
+{
+ "id": "C25",
+ "name": "Arrow Awl",
+ "folder": "C25-Arrow-Awl",
+ "overlayUncovers": 0.73,
+ "region": {
+  "x0": 654,
+  "y0": 87,
+  "x1": 1885,
+  "y1": 410,
+  "pixels": 372973
+ },
+ "continuity": 1,
+ "rawContinuity": 0.963,
+ "baseline": 0.921,
+ "blank": -0.267,
+ "insideBase": 0.437,
+ "score": 1,
+ "flagged": false,
+ "fixed": false,
+ "review": null
+}

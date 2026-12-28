@@ -19,6 +19,15 @@ export function withCleanBody (entry) {
   return { ...entry, assets: { ...entry.assets, body: { ...body, vector: body.clean.vector, mask: body.clean.mask, texture: body.clean.texture } } }
 }
 
+// The design with only its original body pictures. Models that follow docs/registration-interface.md prefer
+// body.clean when it is there, so "Original" has to remove it rather than just leave it unused.
+export function withOriginalBody (entry) {
+  const body = entry.assets?.body
+  if (!body?.clean) return entry
+  const { clean, ...original } = body
+  return { ...entry, assets: { ...entry.assets, body: original } }
+}
+
 // Letters: a bold sans-serif whose capital letters are about 0.73 of the font size.
 const CAP_HEIGHT = 0.73
 const fontFor = letterPx => `700 ${letterPx / CAP_HEIGHT}px "DejaVu Sans", Arial, sans-serif`
@@ -263,7 +272,7 @@ export function createPreview (canvas, { hangarBase = null } = {}) {
     render()
   }
 
-  const paintEntry = (entry, selection, options) => (selection.clean !== false && options.built ? withCleanBody(entry) : entry)
+  const paintEntry = (entry, selection, options) => (selection.clean !== false && options.built ? withCleanBody(entry) : withOriginalBody(entry))
 
   // The hangar: import its public module once; null when it can't be reached.
   async function loadHangar () {

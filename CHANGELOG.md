@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5
+
+- Gallery: "Original" now removes `body.clean` from the design it hands to the model. AvioWeave Hangar 0.6.2 follows
+  docs/registration-interface.md and prefers `body.clean` when present, so the Original toggle kept showing the
+  clean body on the Needle.
+
 ## 0.1.4
 
 - Clean-body fixes from Lewis's review of `review/registration.html`. Corrections live in small per-design files,

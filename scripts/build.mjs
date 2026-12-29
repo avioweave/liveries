@@ -199,7 +199,7 @@ writeCatalog()
 // 2. The site files.
 fs.mkdirSync(OUT, { recursive: true })
 fs.copyFileSync(path.join(REPO, 'index.html'), path.join(OUT, 'index.html'))
-for (const dir of ['demo', 'src', 'templates']) copyTree(path.join(REPO, dir), path.join(OUT, dir))
+for (const dir of ['demo', 'src', 'templates', 'brand']) copyTree(path.join(REPO, dir), path.join(OUT, dir))
 copyTree(path.join(REPO, 'docs'), path.join(OUT, 'docs'))
 for (const file of ['LICENSE', 'README.md']) fs.copyFileSync(path.join(REPO, file), path.join(OUT, file))
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '')

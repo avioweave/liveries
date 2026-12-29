@@ -31,7 +31,7 @@ test('docs code blocks are exact copies of examples/ (run npm run docs)', () => 
 
 test('the docs link to every guide and figure that exists', () => {
   const readme = fs.readFileSync(path.join(REPO, 'README.md'), 'utf8')
-  for (const doc of ['docs/FORMAT.md', 'docs/USING.md', 'docs/CREATING.md']) assert.ok(readme.slice(0, 900).includes(doc), `README links ${doc} at the top`)
+  for (const doc of ['docs/FORMAT.md', 'docs/USING.md', 'docs/CREATING.md']) assert.ok(readme.replace(/^<a href="https:\/\/avioweave\.github\.io\/">.*\n\n/, '').slice(0, 900).includes(doc), `README links ${doc} at the top`)
   for (const doc of DOCS) {
     const text = fs.readFileSync(path.join(REPO, doc), 'utf8')
     for (const [, link] of text.matchAll(/\]\(((?:\.\.\/|docs\/|img\/|\.\/)?[\w./-]+\.(?:svg|md|js|mjs))(?:#[\w-]+)?\)/g)) {

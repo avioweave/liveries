@@ -11,7 +11,7 @@ const close = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-9)
 test('VERSION matches package.json', () => {
   const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url)))
   assert.equal(L.VERSION, pkg.version)
-  assert.equal(pkg.name, '@lewismoten/avioweave-liveries')
+  assert.equal(pkg.name, '@avioweave/liveries')
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.dependencies, undefined, 'the library has no runtime dependencies (three.js is passed in)')
 })

@@ -1,5 +1,5 @@
 {
-  "name": "@lewismoten/avioweave-liveries",
+  "name": "@avioweave/liveries",
   "version": "0.1.8",
   "description": "AvioWeave Liveries. Part of the AvioWeave family of browser-based flight simulator peripherals. 90 aircraft paint schemes for airplane, helicopter, paraglider, balloon and blimp as three-color masks (primary, accent, base), a searchable 'paint factory' gallery, a three.js material helper, a documented skin format and tools to add new designs.",
   "type": "module",
@@ -46,13 +46,16 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lewismoten/avioweave-liveries.git"
+    "url": "git+https://github.com/avioweave/liveries.git"
   },
-  "homepage": "https://lewismoten.github.io/avioweave-liveries/",
+  "homepage": "https://avioweave.github.io/liveries/",
   "bugs": {
-    "url": "https://github.com/lewismoten/avioweave-liveries/issues"
+    "url": "https://github.com/avioweave/liveries/issues"
   },
   "devDependencies": {
     "sharp": "^0.35.5"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

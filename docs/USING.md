@@ -34,7 +34,7 @@ exactly what such a PNG would contain). `npm run build -- --colorful` makes them
 Install from the repository (it is not on npm), or copy `src/`:
 
 ```
-npm install github:lewismoten/avioweave-liveries
+npm install github:avioweave/liveries
 ```
 
 1. Load the catalog and pick a design (`loadCatalog`, `findLiveries`).
@@ -200,16 +200,16 @@ The published site is a stable data source (paths in FORMAT.md, "The published s
 
 | What | URL |
 | --- | --- |
-| Catalog | `https://lewismoten.github.io/avioweave-liveries/catalog.json` |
-| A design | `https://lewismoten.github.io/avioweave-liveries/liveries/C01-Running-Stitch/livery.json` |
+| Catalog | `https://avioweave.github.io/liveries/catalog.json` |
+| A design | `https://avioweave.github.io/liveries/liveries/C01-Running-Stitch/livery.json` |
 | Default PNG | `.../liveries/C01-Running-Stitch/wing.png` |
 | Mask | `.../liveries/C01-Running-Stitch/wing-mask.png` |
 | Thumbnail | `.../liveries/C01-Running-Stitch/thumbs/airplane.webp` |
 | Thumbnail mask | `.../liveries/C01-Running-Stitch/thumbs/airplane-mask.webp` (paint it with `paintMaskPixels`) |
-| Library | `https://lewismoten.github.io/avioweave-liveries/src/index.js` |
+| Library | `https://avioweave.github.io/liveries/src/index.js` |
 
-A page on the same origin (like AvioWeave Hangar at `/avioweave-hangar/`) can use the relative path
-`../avioweave-liveries/`. Same-origin requests need no CORS. GitHub Pages also sends
+A page on the same origin (like AvioWeave Hangar at `/hangar/`) can use the relative path
+`../liveries/`. Same-origin requests need no CORS. GitHub Pages also sends
 `Access-Control-Allow-Origin: *`, so pages on other origins can fetch the JSON and load the images into WebGL too.
 Always go through `catalog.json` and each design's `folder` instead of building paths yourself.
 
@@ -217,10 +217,10 @@ From examples/load-from-another-page.mjs:
 
 <!-- example: examples/load-from-another-page.mjs -->
 ```js
-// Load designs from another page on the same origin (for example AvioWeave Hangar at /avioweave-hangar/, with the
-// liveries site at /avioweave-liveries/). Same-origin requests need no CORS; GitHub Pages also sends
+// Load designs from another page on the same origin (for example AvioWeave Hangar at /hangar/, with the
+// liveries site at /liveries/). Same-origin requests need no CORS; GitHub Pages also sends
 // Access-Control-Allow-Origin: * so other origins can read the files too.
-export async function loadFromLiveriesSite (base = '../avioweave-liveries/', { id = 'C02', type = 'airplane', palette = 'default', fetchFn = globalThis.fetch, page = globalThis.location?.href } = {}) {
+export async function loadFromLiveriesSite (base = '../liveries/', { id = 'C02', type = 'airplane', palette = 'default', fetchFn = globalThis.fetch, page = globalThis.location?.href } = {}) {
   const catalogURL = new URL('catalog.json', new URL(base, page)).href
   const catalog = await (await fetchFn(catalogURL)).json()
   const design = catalog.liveries.find(entry => entry.id === id)
@@ -271,7 +271,7 @@ Since package 0.1.2 the paint no longer needs a plain white area for the registr
 `registration` slots (registration version 1, see [FORMAT.md](FORMAT.md#registration-slots-registration-version-1)).
 
 ```js
-import { registrationSlots, layoutRegistration, paintShares, chooseRegistrationStyle } from '@lewismoten/avioweave-liveries'
+import { registrationSlots, layoutRegistration, paintShares, chooseRegistrationStyle } from '@avioweave/liveries'
 
 const reg = registrationSlots(design)                       // also works for older records with only bodyID
 for (const slot of Object.values(reg.slots)) {
@@ -290,7 +290,7 @@ model code, with units and the contrast rule, is in [registration-interface.md](
 
 ## Previewing on AvioWeave Hangar models
 
-The gallery shows a design on [AvioWeave Hangar](https://github.com/lewismoten/avioweave-hangar)'s real models when
+The gallery shows a design on [AvioWeave Hangar](https://github.com/avioweave/hangar)'s real models when
 they are available, and falls back to its own simple shapes otherwise, so it always works alone. Neither project
 needs the other at build time; they load each other at run time on the same origin.
 
@@ -298,7 +298,7 @@ This is the contract the gallery relies on. Hangar changes that keep these names
 
 | | |
 | --- | --- |
-| Where | `../avioweave-hangar/src/index.js`, relative to the gallery page (same origin). Override with `?hangar=<url>` (a folder URL ending in `/`), or `?hangar=off` to use only the simple shapes. |
+| Where | `../hangar/src/index.js`, relative to the gallery page (same origin). Override with `?hangar=<url>` (a folder URL ending in `/`), or `?hangar=off` to use only the simple shapes. |
 | Needs | An import map entry for `three` (the gallery provides `./demo/vendor/three.module.min.js`, three.js r170). |
 | `modelForLiveryType(type)` | The hangar model ID that wears a livery type (`'needle'` for `'airplane'`), or `null`. |
 | `buildModel(id, { registration, level: 'high' })` | Builds the model: `{ group, update(state, dt), applyDesign(design), setDesignColors(colors, palette), setRegistration(text), wearsLiveries }`. A model with `wearsLiveries === false` is not used. |

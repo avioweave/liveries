@@ -6,10 +6,10 @@ AvioWeave Liveries. Part of the AvioWeave family of browser-based flight simulat
 collection of open-source libraries that connects physical flight simulator hardware to web browsers, enabling
 cross-platform cockpit integration without manufacturer-specific desktop software.
 
-**See the family together:** [AvioWeave Sim](https://github.com/lewismoten/avioweave-sim) is a browser sim where you drive and fly a real county (Warren County, Virginia). Live demo: https://lewismoten.github.io/avioweave-sim/
+**See the family together:** [AvioWeave Sim](https://github.com/avioweave/sim) is a browser sim where you drive and fly a real county (Warren County, Virginia). Live demo: https://avioweave.github.io/sim/ All AvioWeave libraries: https://github.com/avioweave and https://avioweave.github.io/
 
 **Docs: [Format spec](docs/FORMAT.md) · [Using liveries on your models](docs/USING.md) ·
-[Creating new liveries](docs/CREATING.md)** · Gallery: https://lewismoten.github.io/avioweave-liveries/
+[Creating new liveries](docs/CREATING.md)** · Gallery: https://avioweave.github.io/liveries/
 
 This package holds **92 paint schemes for five kinds of aircraft** (airplane, helicopter, paraglider, hot-air
 balloon and blimp), a searchable gallery to try them (the "paint factory"), a small library to load them and paint
@@ -50,7 +50,7 @@ backing of **None**, **Auto** (a panel only when needed) or **Panel**. Designs s
 touch screen), the wheel to zoom and double-click to reset. **Copy JSON** and **Download** give you
 the design and colors; **Send to hangar** shows it in an open AvioWeave Hangar tab.
 
-The 3D view uses [AvioWeave Hangar](https://github.com/lewismoten/avioweave-hangar)'s real models when it can reach
+The 3D view uses [AvioWeave Hangar](https://github.com/avioweave/hangar)'s real models when it can reach
 them on the same origin (today the Needle for airplanes), and its own smooth, closed preview shapes otherwise, so it always works on
 its own. Details in [USING.md](docs/USING.md#previewing-on-avioweave-hangar-models).
 
@@ -87,9 +87,9 @@ repeat across).
 
 ```js
 import * as THREE from 'three'
-import { loadCatalog, resolveSurface, createLiveryMaterial } from '@lewismoten/avioweave-liveries'
+import { loadCatalog, resolveSurface, createLiveryMaterial } from '@avioweave/liveries'
 
-const catalogURL = 'https://lewismoten.github.io/avioweave-liveries/catalog.json'
+const catalogURL = 'https://avioweave.github.io/liveries/catalog.json'
 const catalog = await loadCatalog(catalogURL)
 const design = catalog.liveries.find(entry => entry.id === 'C01')
 const surface = resolveSurface(design, 'wing.left.top', catalogURL)
@@ -119,7 +119,7 @@ engines, UV layout and the UV check pattern: [USING.md](docs/USING.md).
 
 `npm run build` writes the site to `dist/`; `npm run publish:pages` pushes it to GitHub Pages as a single-commit
 `gh-pages` branch (replaced on every publish). To clone only the source, skip that branch:
-`git clone --single-branch https://github.com/lewismoten/avioweave-liveries.git`. Stable paths (details in
+`git clone --single-branch https://github.com/avioweave/liveries.git`. Stable paths (details in
 [FORMAT.md](docs/FORMAT.md#the-published-site)):
 
 ```

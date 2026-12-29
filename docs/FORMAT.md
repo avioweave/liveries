@@ -366,7 +366,7 @@ The published site's `catalog.json` is the same with `folder` paths starting `li
 ## The published site
 
 `npm run build` writes the site to `dist/` (git-ignored); GitHub Pages serves it at
-`https://lewismoten.github.io/avioweave-liveries/`. These paths are stable within a schema version:
+`https://avioweave.github.io/liveries/`. These paths are stable within a schema version:
 
 | Path (relative to the site root) | What |
 | --- | --- |
@@ -399,7 +399,7 @@ the message on a `BroadcastChannel` named **`avioweave-livery`** and stores the 
   "palette": "custom",
   "colors": { "primary": "#0B6E4F", "accent": "#F2C14E", "base": "#14213D" },
   "registration": "NAVIO",
-  "catalog": "https://lewismoten.github.io/avioweave-liveries/catalog.json",
+  "catalog": "https://avioweave.github.io/liveries/catalog.json",
   "sentAt": "2026-12-28T03:00:00.000Z"
 }
 ```

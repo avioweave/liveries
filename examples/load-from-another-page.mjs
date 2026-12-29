@@ -1,7 +1,7 @@
-// Load designs from another page on the same origin (for example AvioWeave Hangar at /avioweave-hangar/, with the
-// liveries site at /avioweave-liveries/). Same-origin requests need no CORS; GitHub Pages also sends
+// Load designs from another page on the same origin (for example AvioWeave Hangar at /hangar/, with the
+// liveries site at /liveries/). Same-origin requests need no CORS; GitHub Pages also sends
 // Access-Control-Allow-Origin: * so other origins can read the files too.
-export async function loadFromLiveriesSite (base = '../avioweave-liveries/', { id = 'C02', type = 'airplane', palette = 'default', fetchFn = globalThis.fetch, page = globalThis.location?.href } = {}) {
+export async function loadFromLiveriesSite (base = '../liveries/', { id = 'C02', type = 'airplane', palette = 'default', fetchFn = globalThis.fetch, page = globalThis.location?.href } = {}) {
   const catalogURL = new URL('catalog.json', new URL(base, page)).href
   const catalog = await (await fetchFn(catalogURL)).json()
   const design = catalog.liveries.find(entry => entry.id === id)

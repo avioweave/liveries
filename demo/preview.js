@@ -1,7 +1,7 @@
 // The 3D preview: a three.js scene that shows one design on one aircraft type.
 //
 // Two ways to show it:
-//   1. AvioWeave Hangar's real models (same origin, '../avioweave-hangar/' or ?hangar=<url>), for the types the
+//   1. AvioWeave Hangar's real models (same origin, '../hangar/' or ?hangar=<url>), for the types the
 //      hangar's models can wear (docs/USING.md, "Previewing on AvioWeave Hangar models").
 //   2. Our own simple shapes (shapes.js) for every other case. The gallery always works without the hangar.
 import * as THREE from 'three'

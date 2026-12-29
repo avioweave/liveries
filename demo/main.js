@@ -10,10 +10,10 @@ const params = new URLSearchParams(location.search)
 const TYPE_LABELS = { airplane: 'Airplane', helicopter: 'Helicopter', paraglider: 'Paraglider', balloon: 'Balloon', blimp: 'Blimp' }
 const THUMB_ASSET = { airplane: 'body', helicopter: 'cabin', paraglider: 'canopy', balloon: 'gore', blimp: 'envelope' }
 
-// Same-origin AvioWeave Hangar (both are project sites on one origin): '../avioweave-hangar/', or ?hangar=<url>,
+// Same-origin AvioWeave Hangar (both are project sites on one origin): '../hangar/', or ?hangar=<url>,
 // or ?hangar=off to use only the simple shapes.
 const hangarParam = params.get('hangar')
-const hangarBase = hangarParam === 'off' ? null : new URL(hangarParam || '../avioweave-hangar/', location.href).href
+const hangarBase = hangarParam === 'off' ? null : new URL(hangarParam || '../hangar/', location.href).href
 
 const state = {
   catalog: null, catalogURL: null, built: false, list: [], entry: null,

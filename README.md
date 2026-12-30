@@ -2,6 +2,9 @@
 
 # AvioWeave Liveries
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 ![AvioWeave Liveries: From browser to cockpit](docs/social-preview-640.jpg)
 
 AvioWeave Liveries. Part of the AvioWeave family of browser-based flight simulator peripherals. AvioWeave is a
